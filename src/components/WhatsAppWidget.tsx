@@ -9,7 +9,7 @@ const WhatsAppWidget: React.FC = () => {
   const { siteContent } = useStore();
 
   // Dynamic Phone Number
-  let rawPhone = siteContent.contact.phone.replace(/[^0-9]/g, '') || '923104811010';
+  let rawPhone = siteContent.contact.phone.replace(/[^0-9]/g, '') || '923104811011';
   if (rawPhone.startsWith('0')) {
     rawPhone = '92' + rawPhone.substring(1);
   } else if (!rawPhone.startsWith('92') && rawPhone.length === 10) {

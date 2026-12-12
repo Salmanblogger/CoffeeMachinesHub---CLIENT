@@ -45,8 +45,14 @@ export const INITIAL_CATEGORIES = [
   }
 ];
 
+// Commercial brands
 export const BRAND_LOGOS = [
-  'La Marzocco', 'Nuova Simonelli', 'Gaggia', 'Mahlkonig', 'Baratza', 'PUQpress'
+  'La Marzocco', 'Nuova Simonelli', 'Victoria Arduino', 'Faema', 'Sanremo', 'Rancilio', 'Mahlkönig', 'Fiorenzato', 'PUQpress'
+];
+
+// Domestic (home) brands
+export const DOMESTIC_BRANDS = [
+  'Gaggia', 'Breville', 'De\'Longhi', 'Lelit', 'Rocket Espresso', 'Baratza'
 ];
 
 export const FAQS: FAQItem[] = [

@@ -3,6 +3,7 @@
 Storefront and admin dashboard for **Coffee Machines Hub**, Lahore — espresso machines, commercial coffee machines, coffee grinders, barista equipment and technical support across Pakistan.
 
 Live site: https://www.coffeemachineshub.com
+Phone / WhatsApp: +92 310 481 1011
 Shop: G-22, City Star Shopping Centre, Model Town Link Rd, Lahore · Open daily 11 AM – 11 PM
 
 ## Stack

@@ -10,10 +10,10 @@ export const DEFAULT_DESCRIPTION =
 export const DEFAULT_IMAGE =
   'https://images.unsplash.com/photo-1517686469429-8bdb88b9f907?auto=format&fit=crop&q=80&w=1200';
 
-// Verified public business details (Google listing). Phone is intentionally
-// left out of structured data until the owner confirms the correct number.
+// Verified public business details (Google listing).
 export const BUSINESS = {
   name: SITE_NAME,
+  telephone: '+923104811011',
   streetAddress: 'G-22, City Star Shopping Centre, Model Town Link Rd',
   addressLocality: 'Lahore',
   addressRegion: 'Punjab',
@@ -203,7 +203,7 @@ export const isPlayableVideo = (url?: string | null): url is string =>
 
 // ---------- WhatsApp helper ----------
 
-export const toWhatsAppNumber = (phone: string | undefined, fallback = '923104811010'): string => {
+export const toWhatsAppNumber = (phone: string | undefined, fallback = '923104811011'): string => {
   let raw = (phone || '').replace(/[^0-9]/g, '') || fallback;
   if (raw.startsWith('0')) raw = '92' + raw.substring(1);
   else if (!raw.startsWith('92') && raw.length === 10) raw = '92' + raw;

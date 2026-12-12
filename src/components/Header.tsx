@@ -22,14 +22,16 @@ const Header: React.FC = () => {
   const navigate = useNavigate();
 
   // Dynamic Phone Number Cleaning
-  const contactPhone = siteContent.contact?.phone || "03104811010";
+  const contactPhone = siteContent.contact?.phone || "+923104811011";
   
-  // Format visual display (e.g. 0310 481 1010)
+  // Format visual display (e.g. +92 310 481 1011)
   const rawDigits = contactPhone.replace(/[^0-9]/g, '');
   // Default to 11 digits format for PK numbers starting with 03
   let displayPhone = contactPhone;
   if (rawDigits.length === 11 && rawDigits.startsWith('03')) {
       displayPhone = rawDigits.replace(/(\d{4})(\d{3})(\d{4})/, '$1 $2 $3');
+  } else if (rawDigits.length === 12 && rawDigits.startsWith('923')) {
+      displayPhone = '+' + rawDigits.replace(/(\d{2})(\d{3})(\d{3})(\d{4})/, '$1 $2 $3 $4');
   }
   
   // Format for WhatsApp (strip non-digits, handle leading 0 for PK)

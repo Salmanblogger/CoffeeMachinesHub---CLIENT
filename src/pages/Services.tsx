@@ -9,7 +9,7 @@ const Services: React.FC = () => {
   const content = siteContent.services;
   
   // Fallback if list is empty in DB
-  const points = content.section1List || ["Machine Selection & Setup", "Volume Pricing for Businesses", "Nationwide Delivery"];
+  const points = content.section1List || ["Free Delivery & Installation in Lahore and Islamabad", "Machine Selection & Setup", "Volume Pricing for Businesses"];
 
   useSeo({
     title: 'Coffee Machine Installation, Repair & Barista Training in Lahore | Coffee Machines Hub',

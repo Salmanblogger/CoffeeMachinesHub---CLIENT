@@ -1,7 +1,7 @@
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { Product, BlogPost, Order, User, SiteContent, NavCategory, Testimonial, Message, CartItem } from '../types';
-import { BRAND_LOGOS, INITIAL_CATEGORIES, FAQS } from '../constants';
+import { BRAND_LOGOS, DOMESTIC_BRANDS, INITIAL_CATEGORIES, FAQS } from '../constants';
 import { supabase } from '../supabase';
 import { useToast } from './ToastContext';
 
@@ -57,13 +57,14 @@ const defaultSiteContent: SiteContent = {
   },
   home: { 
     brands: BRAND_LOGOS, 
+    domesticBrands: DOMESTIC_BRANDS, 
     collectionTitle: "Collections", 
     collectionSubtitle: "Curated Excellence", 
     featuredTitle: "Espresso & Commercial Coffee Machines", 
     favoritesTitle: "Essentials", 
     favoritesSubtitle: "Barista Equipment & Favourites", 
     partnersText: "Trusted Partners & Global Brands", 
-    marqueeText: "Espresso Machines • Commercial Coffee Machines • Coffee Grinders • Barista Equipment • Installation & Technical Support Across Pakistan",
+    marqueeText: "Free Delivery & Installation in Lahore and Islamabad • Espresso Machines • Commercial Coffee Machines • Coffee Grinders • Barista Equipment • Technical Support Across Pakistan",
     trendingTags: ['Espresso Machines', 'Commercial', 'Grinders', 'Accessories']
   },
   shop: { 
@@ -72,12 +73,12 @@ const defaultSiteContent: SiteContent = {
   },
   services: { 
     heroTitle: "Elevate Your \n Coffee Business", 
-    heroSubtitle: "Coffee machine sourcing, installation, barista training and technical support for cafés, offices and homes across Pakistan.", 
+    heroSubtitle: "Coffee machine sourcing, free delivery and installation in Lahore and Islamabad, barista training and technical support for cafés, offices and homes across Pakistan.", 
     heroImage: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=80&w=1600", 
     section1Title: "Café & Business Equipment", 
-    section1Text: "Opening or upgrading a café, restaurant or office? We help you choose the right espresso machine, grinder and barista tools for your volume and budget.", 
+    section1Text: "Opening or upgrading a café, restaurant or office? We help you choose the right espresso machine, grinder and barista tools for your volume and budget, with free delivery and installation in Lahore and Islamabad.", 
     section1Image: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&q=80&w=800",
-    section1List: ["Machine Selection & Setup", "Volume Pricing for Businesses", "Nationwide Delivery"],
+    section1List: ["Free Delivery & Installation in Lahore and Islamabad", "Machine Selection & Setup", "Volume Pricing for Businesses"],
     section2Title: "Barista Training", 
     section2Text: "Empower your staff with the knowledge and skills to pull the perfect shot every time.", 
     section2Image: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&q=80&w=800", 
@@ -96,7 +97,7 @@ const defaultSiteContent: SiteContent = {
   contact: { 
     address: "G-22, City Star Shopping Centre, Model Town Link Rd, Lahore, Pakistan", 
     email: "info@coffeemachineshub.com", 
-    phone: "03104811010", 
+    phone: "+923104811011", 
     faqs: FAQS 
   },
   footer: { 

@@ -127,6 +127,7 @@ export interface SiteContent {
   };
   home: {
     brands: string[];
+    domesticBrands?: string[];
     collectionTitle: string;
     collectionSubtitle: string;
     featuredTitle: string;

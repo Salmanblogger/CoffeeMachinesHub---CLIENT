@@ -3,6 +3,7 @@ import ProductCard from '../components/ProductCard';
 import { useStore } from '../context/StoreContext';
 import { useSearchParams, Link, useParams } from 'react-router-dom';
 import { ChevronDown, SlidersHorizontal, X, Search, Check } from 'lucide-react';
+import { useSeo, breadcrumbLd } from '../utils/seo';
 
 type SortOption = 'featured' | 'newest' | 'price-low' | 'price-high';
 
@@ -12,12 +13,25 @@ const Shop: React.FC = () => {
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [isSortOpen, setIsSortOpen] = useState(false);
   const [sortBy, setSortBy] = useState<SortOption>('featured');
-  const { products, categories, siteContent } = useStore();
+  const { products, categories, siteContent, dataLoading } = useStore();
 
   // Derived state from URL
   const categoryParam = searchParams.get('category');
   const subcategoryParam = searchParams.get('subcategory');
   const searchParam = searchParams.get('search');
+
+  useSeo({
+    title: categoryParam
+      ? categoryParam + ' in Pakistan | Shop Coffee Machines Hub'
+      : 'Shop Coffee Machines in Pakistan | Espresso, Commercial & Grinders | Coffee Machines Hub',
+    description: categoryParam
+      ? 'Browse ' + categoryParam + ' at Coffee Machines Hub, Lahore. Ask for prices and availability on WhatsApp, with delivery across Pakistan.'
+      : 'Shop espresso machines, automatic and commercial coffee machines, coffee grinders and barista accessories in Pakistan. Ask for prices on WhatsApp. Coffee Machines Hub, Lahore.',
+    // Filtered and search views all point at the main shop page to avoid duplicate URLs.
+    path: '/shop',
+    noindex: !!searchParam,
+    jsonLd: breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Shop', path: '/shop' }]),
+  });
 
   // Categories from context (Navigation structure)
   const allCategories = categories;
@@ -126,7 +140,7 @@ const Shop: React.FC = () => {
   const getPageSubtitle = () => {
       if (searchParam) return `Found ${filteredProducts.length} items matching your search.`;
       if (categoryParam) return `Browse our selection of ${categoryParam}.`;
-      return siteContent.shop?.heroSubtitle || "Explore our complete collection of premium coffee and gear.";
+      return siteContent.shop?.heroSubtitle || "Espresso machines, commercial coffee machines, grinders and barista accessories for homes, offices and cafés in Pakistan.";
   };
 
   return (
@@ -139,11 +153,9 @@ const Shop: React.FC = () => {
         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-nomad-gold/20 rounded-full blur-[120px] pointer-events-none translate-x-1/3 -translate-y-1/3"></div>
 
         <div className="container mx-auto px-6 md:px-12 text-center md:text-left relative z-10">
-           <span className="block text-nomad-gold text-xs font-bold tracking-[0.3em] uppercase mb-4 md:mb-6 animate-slide-up">
-             Collection
-           </span>
-           <h1 className="text-4xl md:text-6xl lg:text-7xl font-serif font-medium mb-4 md:mb-6 animate-slide-up leading-none" style={{ animationDelay: '0.1s' }}>
-             {getPageTitle()}
+           <h1 className="font-serif font-medium mb-4 md:mb-6">
+             <span className="block font-sans text-nomad-gold text-xs font-bold tracking-[0.3em] uppercase mb-4 md:mb-6 animate-slide-up">Coffee Machines in Pakistan</span>
+             <span className="block text-4xl md:text-6xl lg:text-7xl animate-slide-up leading-none" style={{ animationDelay: '0.1s' }}>{getPageTitle()}</span>
            </h1>
            <p className="text-gray-400 text-sm md:text-lg max-w-xl animate-slide-up font-light mx-auto md:mx-0 leading-relaxed" style={{ animationDelay: '0.2s' }}>
              {getPageSubtitle()}
@@ -225,7 +237,17 @@ const Shop: React.FC = () => {
           {/* --- Product Grid --- */}
           <div className="container mx-auto px-6 md:px-12">
             <div className="fade-up" style={{ transitionDelay: '0.2s' }}>
-                 {filteredProducts.length > 0 ? (
+                 {dataLoading && products.length === 0 ? (
+                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-12 md:gap-x-8 md:gap-y-16" aria-hidden="true">
+                      {[0, 1, 2, 3].map(i => (
+                        <div key={i} className="animate-pulse">
+                          <div className="aspect-[4/5] rounded-2xl bg-white mb-5"></div>
+                          <div className="h-4 w-2/3 bg-white rounded mb-2"></div>
+                          <div className="h-3 w-1/3 bg-white rounded"></div>
+                        </div>
+                      ))}
+                   </div>
+                 ) : filteredProducts.length > 0 ? (
                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-12 md:gap-x-8 md:gap-y-16">
                       {filteredProducts.map(product => (
                         <ProductCard key={product.id} product={product} variant="poster" />
@@ -238,7 +260,7 @@ const Shop: React.FC = () => {
                      </div>
                      <h3 className="text-3xl font-serif font-bold mb-4 text-nomad-black">No matches found</h3>
                      <p className="text-gray-500 mb-8 max-w-md mx-auto">
-                        We couldn't find any products matching your selection. Try checking for typos or browse our full collection.
+                        We couldn't find a match. Try another search, browse the full collection, or message us on WhatsApp and we'll help you find the right coffee machine.
                      </p>
                      <Link to="/shop" onClick={clearFilters} className="bg-nomad-black text-white px-10 py-4 rounded-full text-xs font-bold tracking-widest uppercase hover:bg-nomad-gold transition-colors shadow-lg">
                         Clear Filters

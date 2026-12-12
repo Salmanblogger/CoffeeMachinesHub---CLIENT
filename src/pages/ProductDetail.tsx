@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import ProductCard from '../components/ProductCard';
 import { Product, Feature } from '../types';
+import { useSeo, productLd, breadcrumbLd, truncate } from '../utils/seo';
 
 // Icon mapping for features
 const IconMap = {
@@ -26,7 +27,7 @@ const IconMap = {
 
 const ProductDetail = () => {
   const { id } = useParams() as { id: string };
-  const { toggleWishlist, addToCart, currentUser, products } = useStore();
+  const { toggleWishlist, addToCart, currentUser, products, dataLoading } = useStore();
   const product = products.find(p => p.id === id);
   const [openFeatureIndex, setOpenFeatureIndex] = useState<number | null>(0);
   const [showToast, setShowToast] = useState(false);
@@ -38,10 +39,42 @@ const ProductDetail = () => {
     .filter(p => p.id !== id && product?.category && p.category === product.category)
     .slice(0, 3);
 
+  useSeo(product ? {
+    title: product.title + (product.category ? ' | ' + product.category + ' in Pakistan' : ' in Pakistan'),
+    description: truncate(product.description || product.subtitle || (product.title + ' at Coffee Machines Hub, Lahore. Ask for the price on WhatsApp, with delivery and technical support across Pakistan.')),
+    path: '/product/' + encodeURIComponent(product.id),
+    image: product.image,
+    type: 'product',
+    jsonLd: [
+      productLd(product),
+      breadcrumbLd([
+        { name: 'Home', path: '/' },
+        { name: 'Shop', path: '/shop' },
+        { name: product.title, path: '/product/' + encodeURIComponent(product.id) },
+      ]),
+    ],
+  } : { title: 'Coffee Machine', path: '/product/' + id, noindex: !dataLoading });
+
+  if (!product && dataLoading) {
+    return (
+      <div className="pt-28 md:pt-32 pb-20 bg-nomad-paper min-h-screen" aria-busy="true">
+        <div className="container mx-auto px-6 md:px-12 max-w-7xl flex flex-col lg:flex-row gap-12 animate-pulse">
+          <div className="w-full lg:w-[55%] aspect-square md:aspect-[4/5] rounded-[2rem] bg-white"></div>
+          <div className="w-full lg:w-[45%] space-y-4">
+            <div className="h-4 w-1/4 bg-white rounded"></div>
+            <div className="h-12 w-3/4 bg-white rounded"></div>
+            <div className="h-4 w-full bg-white rounded"></div>
+            <div className="h-4 w-5/6 bg-white rounded"></div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   if (!product) {
     return (
       <div className="h-[80vh] flex flex-col items-center justify-center bg-nomad-paper">
-        <h2 className="text-3xl font-serif font-bold mb-4">Product Not Found</h2>
+        <h1 className="text-3xl font-serif font-bold mb-4">Product Not Found</h1>
         <Link to="/shop" className="text-nomad-gold underline uppercase tracking-widest text-xs font-bold">Return to Shop</Link>
       </div>
     );
@@ -77,32 +110,6 @@ const ProductDetail = () => {
     // If specific features exist (from Admin), use them
     if (prod.features && prod.features.length > 0) return prod.features;
 
-    // Fallbacks based on category
-    if (prod.category === 'Coffee') {
-       return [
-         { 
-           title: 'Roast Profile', 
-           icon: 'flame', 
-           content: prod.roastLevel ? `${prod.roastLevel} roast. Carefully developed to highlight the bean's natural characteristics while ensuring body and sweetness.` : 'Expertly roasted for a balanced cup.' 
-         },
-         { 
-           title: 'Origin & Sourcing', 
-           icon: 'map', 
-           content: prod.origin ? `Sourced from ${prod.origin}. We work directly with farmers to ensure fair wages and sustainable practices.` : 'Sustainably sourced from top growing regions.' 
-         },
-         { 
-           title: 'Tasting Notes', 
-           icon: 'droplet', 
-           content: prod.subtitle ? `Expect distinct notes of ${prod.subtitle}. A complex flavor profile perfect for black coffee or with milk.` : 'Rich and complex flavor profile.' 
-         },
-         { 
-           title: 'Brewing Recommendations', 
-           icon: 'coffee', 
-           content: 'We recommend a 1:16 ratio (60g coffee per 1L water). Ideal for Pour Over, French Press, or Espresso. Water temperature should be around 93°C.' 
-         }
-       ];
-    }
-
     // Default for Gear
     return [
        { 
@@ -118,12 +125,12 @@ const ProductDetail = () => {
        { 
          title: 'Design & Aesthetics', 
          icon: 'award', 
-         content: 'A thoughtful design that looks as good as it performs. Minimalist aesthetics that complement any modern brew bar.' 
+         content: 'A thoughtful design that looks as good as it performs, at home, in the office or behind a café counter.' 
        },
        { 
          title: 'Warranty & Support', 
          icon: 'box', 
-         content: 'Includes a 1-year manufacturer warranty against defects. Our team of experts is also available for lifetime technical support.' 
+         content: 'Covered by the manufacturer warranty terms for this model. Our technical team in Lahore provides installation guidance, servicing and after-sales support across Pakistan.' 
        }
     ];
   };
@@ -162,7 +169,7 @@ const ProductDetail = () => {
           {/* Left Side: Image Gallery */}
           <div className="w-full lg:w-[55%] flex flex-col gap-4 md:gap-6">
              <div className="bg-[#F9F9F9] rounded-[2rem] overflow-hidden w-full aspect-square md:aspect-[4/5] lg:aspect-[4/5] relative group shadow-sm">
-                <img src={currentImage} alt={product.title} className="w-full h-full object-cover transition-transform duration-700" />
+                <img src={currentImage} alt={product.title + (product.category ? ' - ' + product.category : '') + ' at Coffee Machines Hub Pakistan'} className="w-full h-full object-cover transition-transform duration-700" />
                 {product.soldOut && (
                   <div className="absolute top-6 left-6 bg-white/90 backdrop-blur px-4 py-2 text-[10px] font-bold uppercase tracking-widest border border-gray-100">
                     Sold Out
@@ -179,7 +186,7 @@ const ProductDetail = () => {
                             onClick={() => setActiveImage(img)}
                             className={`bg-[#F9F9F9] rounded-xl overflow-hidden aspect-square cursor-pointer border-2 transition-all ${currentImage === img ? 'border-nomad-gold' : 'border-transparent hover:border-gray-200'}`}
                         >
-                            <img src={img} alt={`Detail ${idx}`} className="w-full h-full object-cover" />
+                            <img src={img} alt={`${product.title} - view ${idx + 1}`} className="w-full h-full object-cover" />
                         </button>
                     ))}
                 </div>

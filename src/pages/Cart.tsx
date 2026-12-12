@@ -4,9 +4,11 @@ import { Link } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
 import { ShoppingBag, ArrowRight, Trash, Plus, Minus, CheckCircle, MessageCircle } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
+import { useSeo, whatsAppUrl } from '../utils/seo';
 
 const Cart: React.FC = () => {
   const { cart, removeFromCart, updateCartQuantity, clearCart, createOrder, currentUser, products, siteContent } = useStore();
+  useSeo({ title: 'Your Quote Request', path: '/cart', noindex: true });
   const [checkoutStep, setCheckoutStep] = useState<'cart' | 'details' | 'success'>('cart');
   const [formData, setFormData] = useState({
       name: '',
@@ -51,18 +53,11 @@ const Cart: React.FC = () => {
           }))
       });
 
-      // Send WhatsApp - Dynamic Phone Number
-      let contactPhone = siteContent.contact.phone.replace(/[^0-9]/g, '') || '923104811010';
-      if (contactPhone.startsWith('0')) {
-        contactPhone = '92' + contactPhone.substring(1);
-      } else if (!contactPhone.startsWith('92') && contactPhone.length === 10) {
-        contactPhone = '92' + contactPhone;
-      }
-
-      const itemsList = cart.map(i => `${i.quantity}x ${i.title}`).join('%0A');
-      const waMsg = `Hi, I would like to inquire about an order:%0AOrder ID: ${orderId}%0A%0AItems:%0A${itemsList}%0A%0ACustomer: ${formData.name}%0AAddress: ${formData.address}`;
+      // Send WhatsApp with a properly encoded message
+      const itemsList = cart.map(i => `${i.quantity}x ${i.title}`).join('\n');
+      const waMsg = `Hi, I would like to inquire about an order:\nOrder ID: ${orderId}\n\nItems:\n${itemsList}\n\nCustomer: ${formData.name}\nAddress: ${formData.address}`;
       
-      window.open(`https://wa.me/${contactPhone}?text=${waMsg}`, '_blank');
+      window.open(whatsAppUrl(siteContent.contact?.phone, waMsg), '_blank');
 
       clearCart();
       setCheckoutStep('success');

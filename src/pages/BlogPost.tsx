@@ -2,13 +2,26 @@ import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useStore } from '../context/StoreContext';
 import { ArrowLeft, Loader2, Link as LinkIcon } from 'lucide-react';
+import { useSeo, breadcrumbLd, articleLd } from '../utils/seo';
 
 const BlogPost: React.FC = () => {
   const { id } = useParams() as { id: string };
-  const { blogPosts, loading } = useStore();
+  const { blogPosts, dataLoading } = useStore();
   const post = blogPosts.find(p => p.id === id);
 
-  if (loading) {
+  useSeo(post ? {
+    title: post.title,
+    description: post.excerpt || post.title,
+    path: '/blogs/' + encodeURIComponent(post.id),
+    image: post.image,
+    type: 'article',
+    jsonLd: [
+      articleLd(post),
+      breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blogs' }, { name: post.title, path: '/blogs/' + encodeURIComponent(post.id) }]),
+    ],
+  } : { title: 'Article', path: '/blogs/' + id, noindex: !dataLoading });
+
+  if (dataLoading && !post) {
       return (
         <div className="h-[60vh] flex items-center justify-center bg-nomad-paper">
             <Loader2 size={40} className="animate-spin text-nomad-gold" />

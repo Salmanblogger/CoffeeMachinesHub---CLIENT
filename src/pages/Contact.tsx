@@ -1,9 +1,12 @@
 import React, { useState } from 'react';
 import { MapPin, Mail, Phone, Clock, Send, ChevronDown, Map } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
+import { useToast } from '../context/ToastContext';
+import { useSeo, breadcrumbLd, faqLd, whatsAppUrl } from '../utils/seo';
 
 const Contact: React.FC = () => {
   const { siteContent, addMessage } = useStore();
+  const { showToast } = useToast();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -13,6 +16,16 @@ const Contact: React.FC = () => {
 
   // Fallback if FAQs haven't been saved to DB yet
   const faqs = siteContent.contact.faqs || [];
+
+  useSeo({
+    title: 'Contact Coffee Machines Hub | Coffee Machine Shop in Model Town Link Rd, Lahore',
+    description: 'Visit Coffee Machines Hub at G-22, City Star Shopping Centre, Model Town Link Rd, Lahore (open daily 11 AM–11 PM) or message us on WhatsApp about coffee machines.',
+    path: '/contact',
+    jsonLd: [
+      breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }]),
+      ...(faqs.length > 0 ? [faqLd(faqs)] : []),
+    ],
+  });
 
   const toggleFaq = (index: number) => {
     setOpenFaqIndex(openFaqIndex === index ? null : index);
@@ -25,23 +38,15 @@ const Contact: React.FC = () => {
         name: formData.name,
         email: formData.email,
         message: formData.message
-    });
+    }).catch(() => { /* error toast is shown by the store */ });
     
-    // 2. Open WhatsApp - Clean number
-    let rawPhone = siteContent.contact.phone.replace(/[^0-9]/g, '') || '923104811010';
-    if (rawPhone.startsWith('0')) {
-      rawPhone = '92' + rawPhone.substring(1);
-    } else if (!rawPhone.startsWith('92') && rawPhone.length === 10) {
-      rawPhone = '92' + rawPhone;
-    }
-
-    const whatsappMessage = `Name: ${formData.name}%0AEmail: ${formData.email}%0AMessage: ${formData.message}`;
-    window.open(`https://wa.me/${rawPhone}?text=${whatsappMessage}`, '_blank');
+    // 2. Open WhatsApp with a properly encoded message
+    const whatsappMessage = `Name: ${formData.name}\nEmail: ${formData.email}\nMessage: ${formData.message}`;
+    window.open(whatsAppUrl(siteContent.contact?.phone, whatsappMessage), '_blank');
     
     // Reset
     setFormData({ name: '', email: '', message: '' });
-    // Optional: show a toast or alert. The store might handle logic, but here we just alert.
-    alert('Message sent! We will get back to you shortly.');
+    showToast('Message sent! We will get back to you shortly.', 'success');
   };
 
   return (
@@ -50,15 +55,13 @@ const Contact: React.FC = () => {
       {/* 1. HERO HEADER */}
       <div className="pt-32 md:pt-40 pb-12 md:pb-20 container mx-auto px-6 md:px-12 max-w-7xl">
         <div className="text-center mb-16 md:mb-32 fade-up">
-            <span className="text-nomad-gold text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase mb-4 md:mb-6 block">
-                Customer Support
-            </span>
-            <h1 className="text-4xl md:text-7xl lg:text-9xl font-serif font-bold mb-6 md:mb-8 text-nomad-black leading-[0.9]">
-                Get In Touch
+            <h1 className="font-serif font-bold mb-6 md:mb-8 text-nomad-black">
+                <span className="block font-sans text-nomad-gold text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase mb-4 md:mb-6">Contact Coffee Machines Hub, Lahore</span>
+                <span className="block text-4xl md:text-7xl lg:text-9xl leading-[0.9]">Get In Touch</span>
             </h1>
             <div className="w-16 md:w-24 h-1 bg-nomad-gold mx-auto mb-6 md:mb-8 opacity-50"></div>
             <p className="text-base md:text-2xl font-serif italic text-gray-500 max-w-2xl mx-auto leading-relaxed px-4">
-                Have questions about our machines or need brewing advice? We're here to help.
+                Questions about espresso machines, commercial coffee machines, servicing or prices? Visit our Lahore shop or message us on WhatsApp.
             </p>
         </div>
 

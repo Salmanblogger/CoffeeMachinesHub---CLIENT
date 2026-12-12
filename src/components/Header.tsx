@@ -216,7 +216,7 @@ const Header: React.FC = () => {
                                   <div className="aspect-[4/3] rounded-xl overflow-hidden mb-4 relative">
                                       <img 
                                         src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&q=80&w=600" 
-                                        alt="Professional Setup" 
+                                        alt="Professional espresso machine setup for a café or home coffee bar" 
                                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
                                       />
                                       <div className="absolute inset-0 bg-black/5 group-hover:bg-transparent transition-colors"></div>

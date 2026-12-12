@@ -3,8 +3,8 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useStore } from '../context/StoreContext';
 import { useToast } from '../context/ToastContext';
-import { supabase } from '../supabase';
 import { Loader2, Mail, Lock, User as UserIcon, ArrowRight } from 'lucide-react';
+import { useSeo } from '../utils/seo';
 
 const Login: React.FC = () => {
   const [isRegister, setIsRegister] = useState(false);
@@ -13,7 +13,26 @@ const Login: React.FC = () => {
   const [name, setName] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   
-  const { login, register, currentUser } = useStore();
+  const { login, register, requestPasswordReset, currentUser } = useStore();
+  const [isResetting, setIsResetting] = useState(false);
+
+  useSeo({ title: 'Sign In', path: '/login', noindex: true });
+
+  const handleForgotPassword = async () => {
+    if (!email.trim()) {
+      showToast('Enter your email address first, then tap Forgot?', 'info');
+      return;
+    }
+    setIsResetting(true);
+    try {
+      await requestPasswordReset(email.trim());
+      showToast('Password reset link sent. Please check your email.', 'success');
+    } catch (err: any) {
+      showToast(err?.message || 'Could not send the reset email. Please try again.', 'error');
+    } finally {
+      setIsResetting(false);
+    }
+  };
   const { showToast } = useToast();
   const navigate = useNavigate();
 
@@ -34,10 +53,9 @@ const Login: React.FC = () => {
         showToast("Account created! Please sign in.", "success");
         setIsRegister(false);
         setPassword('');
-        setIsSubmitting(false);
       } else {
-        await login(email, password);
-        // Navigating away will be handled by the useEffect watching currentUser
+        const profile = await login(email, password);
+        if (profile) navigate(profile.role === 'admin' ? '/admin' : '/profile');
       }
     } catch (err: any) {
       console.error(err);
@@ -106,7 +124,11 @@ const Login: React.FC = () => {
           <div className="space-y-3">
             <div className="flex justify-between items-center ml-1">
                 <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400">Password</label>
-                {!isRegister && <a href="#" className="text-[10px] font-bold uppercase tracking-wider text-nomad-gold hover:text-nomad-black transition-colors">Forgot?</a>}
+                {!isRegister && (
+                  <button type="button" onClick={handleForgotPassword} disabled={isResetting} className="text-[10px] font-bold uppercase tracking-wider text-nomad-gold hover:text-nomad-black transition-colors disabled:opacity-50">
+                    {isResetting ? 'Sending…' : 'Forgot?'}
+                  </button>
+                )}
             </div>
             <div className="relative">
               <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={18} />

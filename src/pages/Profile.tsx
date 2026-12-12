@@ -2,10 +2,12 @@ import React, { useState } from 'react';
 import { useStore } from '../context/StoreContext';
 import { Navigate } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
-import { User, Package, Heart, Settings, MapPin, Phone, LogOut } from 'lucide-react';
+import { User, Package, Heart, Settings, MapPin, Phone, LogOut, Loader2 } from 'lucide-react';
+import { useSeo } from '../utils/seo';
 
 const Profile: React.FC = () => {
-  const { currentUser, orders, products, logout, updateUserProfile } = useStore();
+  const { currentUser, orders, products, logout, updateUserProfile, loading } = useStore();
+  useSeo({ title: 'My Account', path: '/profile', noindex: true });
   const [activeTab, setActiveTab] = useState<'orders' | 'wishlist' | 'settings'>('orders');
   
   // Settings Form State
@@ -16,7 +18,14 @@ const Profile: React.FC = () => {
       city: currentUser?.city || ''
   });
 
-  if (!currentUser) return <Navigate to="/login" />;
+  if (!currentUser && loading) {
+    return (
+      <div className="min-h-[60vh] flex items-center justify-center bg-nomad-paper pt-32" aria-busy="true">
+        <Loader2 size={32} className="animate-spin text-nomad-gold" />
+      </div>
+    );
+  }
+  if (!currentUser) return <Navigate to="/login" replace />;
 
   // Filter orders for current user (matched by email for historical orders, or just generic user linking)
   const myOrders = orders.filter(o => o.email === currentUser.email);

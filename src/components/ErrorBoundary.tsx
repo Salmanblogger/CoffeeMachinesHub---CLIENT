@@ -19,12 +19,8 @@ class ErrorBoundary extends Component<Props, State> {
     error: null
   };
 
-  // Explicitly define props to prevent TS errors in some environments
-  public readonly props: Readonly<Props> & Readonly<{ children?: ReactNode }>;
-
   constructor(props: Props) {
     super(props);
-    this.props = props;
   }
 
   public static getDerivedStateFromError(error: Error): State {

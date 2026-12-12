@@ -19,8 +19,6 @@ export interface Product {
   isFeatured?: boolean; 
   isRecommended?: boolean;
   subtitle?: string; 
-  roastLevel?: string;
-  origin?: string;
   description?: string;
   features?: Feature[];
 }

@@ -9,7 +9,15 @@ const Footer: React.FC = () => {
   const { siteContent, categories } = useStore();
   
   // Safe fallback
-  const description = siteContent.footer?.description || "Purveyors of the finest coffee gear and sustainably sourced beans.";
+  const description = siteContent.footer?.description || "Espresso machines, commercial coffee machines, grinders and barista equipment, with technical support in Lahore and across Pakistan.";
+  // Only render social icons that point at a real profile (not a bare homepage).
+  const isRealProfile = (url?: string) => !!url && /^https?:\/\/[^/]+\/[^/\s]+/i.test(url);
+  const socials = [
+    { href: siteContent.socials?.instagram, label: 'Instagram', Icon: Instagram },
+    { href: siteContent.socials?.facebook, label: 'Facebook', Icon: Facebook },
+    { href: siteContent.socials?.youtube, label: 'YouTube', Icon: Youtube },
+    { href: siteContent.socials?.twitter, label: 'X (Twitter)', Icon: AtSign },
+  ].filter(s => isRealProfile(s.href));
   const companyLinks = siteContent.footer?.companyLinks || [
     { label: "Our Story", href: "/about" },
     { label: "Services", href: "/services" },
@@ -34,12 +42,16 @@ const Footer: React.FC = () => {
                 <div className="mb-6 inline-block">
                     <Logo className="h-24 md:h-32 w-auto text-nomad-gold" />
                 </div>
-                <h2 className="text-2xl font-serif font-bold text-nomad-gold mb-4">
+                <p className="text-2xl font-serif font-bold text-nomad-gold mb-4">
                   Coffee Machines Hub
-                </h2>
+                </p>
                 <p className="text-nomad-paper/80 text-sm leading-relaxed max-w-xs">
                    {description}
                 </p>
+                <address className="not-italic text-nomad-paper/60 text-xs leading-relaxed mt-4 max-w-xs">
+                   G-22, City Star Shopping Centre, Model Town Link Rd, Lahore, Pakistan<br />
+                   Open daily 11 AM – 11 PM
+                </address>
             </div>
 
             {/* Links Column 1: Dynamic Categories */}
@@ -78,12 +90,13 @@ const Footer: React.FC = () => {
               © {new Date().getFullYear()} Coffee Machines Hub. All rights reserved.
             </p>
             
-            <div className="flex space-x-8 order-1 md:order-2">
-                <a href={siteContent.socials.instagram} target="_blank" rel="noreferrer" className="text-nomad-paper/60 hover:text-nomad-gold transition-colors" aria-label="Instagram"><Instagram size={20} /></a>
-                <a href={siteContent.socials.facebook} target="_blank" rel="noreferrer" className="text-nomad-paper/60 hover:text-nomad-gold transition-colors" aria-label="Facebook"><Facebook size={20} /></a>
-                <a href={siteContent.socials.youtube} target="_blank" rel="noreferrer" className="text-nomad-paper/60 hover:text-nomad-gold transition-colors" aria-label="YouTube"><Youtube size={20} /></a>
-                <a href={siteContent.socials.twitter} target="_blank" rel="noreferrer" className="text-nomad-paper/60 hover:text-nomad-gold transition-colors" aria-label="Twitter"><AtSign size={20} /></a>
-            </div>
+            {socials.length > 0 && (
+              <div className="flex space-x-8 order-1 md:order-2">
+                {socials.map(({ href, label, Icon }) => (
+                  <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="text-nomad-paper/60 hover:text-nomad-gold transition-colors" aria-label={label}><Icon size={20} /></a>
+                ))}
+              </div>
+            )}
         </div>
       </div>
     </footer>

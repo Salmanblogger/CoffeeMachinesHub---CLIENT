@@ -7,7 +7,7 @@ const FeaturesBanner: React.FC = () => {
   
   const brands = siteContent.home?.brands && siteContent.home.brands.length > 0 
     ? siteContent.home.brands 
-    : ['La Marzocco', 'Nuova Simonelli', 'Mahlkönig', 'Hario', 'Fellow', 'AeroPress', 'Comandante', 'Baratza'];
+    : ['La Marzocco', 'Nuova Simonelli', 'Gaggia', 'Mahlkönig', 'Baratza', 'PUQpress'];
 
   return (
     <div className="w-full bg-nomad-paper rounded-b-[3rem] md:rounded-b-[5rem] relative z-10 pt-24 pb-32 shadow-[0_20px_60px_rgba(0,0,0,0.15)]">
@@ -41,7 +41,7 @@ const FeaturesBanner: React.FC = () => {
           
           <div className="w-full md:w-1/3 px-4 md:px-12 flex flex-col items-center justify-center pt-8 md:pt-0 pb-8 md:pb-0 first:pt-0 last:pb-0">
             <span className="text-lg md:text-xl font-medium tracking-wide text-nomad-black font-sans">
-                Freshly Roasted
+                Expert Technical Support
             </span>
           </div>
 
@@ -53,7 +53,7 @@ const FeaturesBanner: React.FC = () => {
 
           <div className="w-full md:w-1/3 px-4 md:px-12 flex flex-col items-center justify-center pt-8 md:pt-0 pb-8 md:pb-0 last:pb-0">
              <span className="text-lg md:text-xl font-medium tracking-wide text-nomad-black font-sans">
-                One-Stop Shop for Coffee + Gear
+                One-Stop Shop for Coffee Machines
              </span>
           </div>
 

@@ -8,6 +8,7 @@
 //   1. Numbered step (consecutive lines form one list; "1. **Title:** text" for tutorial steps)
 //   - Bullet item
 //   | Col A | Col B |   (first row = header, "| --- |" separator row is skipped)
+//   ![alt text](/images/photo.jpg)  (figure with caption; only /images/... or https://... sources)
 //   > **Pro Tip:** text  /  > **Warning:** text  /  > **Note:** text   (callout cards)
 //   anything else = paragraph
 // Inline: **bold** and [label](/path | https://... | mailto: | tel: | #anchor)
@@ -22,6 +23,8 @@ export const slugify = (text) =>
     .replace(/^-+|-+$/g, '') || 'section';
 
 const SAFE_HREF = /^(\/(?!\/)|#|https?:\/\/|mailto:|tel:)/i;
+const SAFE_IMG = /^(\/images\/[A-Za-z0-9._\/-]+|https:\/\/[^\s)]+)$/i;
+export const safeImageSrc = (src) => { const s = String(src).trim(); return SAFE_IMG.test(s) && !s.includes('..') ? s : null; };
 export const safeHref = (href) => (SAFE_HREF.test(String(href).trim()) ? String(href).trim() : null);
 
 /** Inline tokens: { t: 'text', v } | { t: 'bold', children } | { t: 'link', label, href } */
@@ -58,6 +61,7 @@ const calloutVariant = (label) => {
  * Blocks:
  *  { type: 'h2' | 'h3', text, id } | { type: 'p', text } | { type: 'ul', items }
  *  { type: 'ol', items: [{ title, text }] } | { type: 'table', head, rows }
+ *  { type: 'img', src, alt }
  *  { type: 'callout', variant: 'tip' | 'warning' | 'note', label, text }
  */
 export const parseBlocks = (content) => {
@@ -75,7 +79,11 @@ export const parseBlocks = (content) => {
     const line = raw.trim();
     if (!line) { flush(); continue; }
     let m;
-    if ((m = /^(#{2,3})\s+(.*)$/.exec(line))) {
+    if ((m = /^!\[([^\]]*)\]\(([^)\s]+)\)$/.exec(line))) {
+      flush();
+      const src = safeImageSrc(m[2]);
+      if (src) blocks.push({ type: 'img', src, alt: m[1] });
+    } else if ((m = /^(#{2,3})\s+(.*)$/.exec(line))) {
       flush();
       blocks.push({ type: m[1].length === 2 ? 'h2' : 'h3', text: m[2], id: uniqueId(m[2]) });
     } else if ((m = /^\d+[.)]\s+(.*)$/.exec(line))) {
@@ -110,7 +118,7 @@ export const stripInline = (text) =>
 
 /** Word count of the article body, ignoring markup symbols. */
 export const countWords = (content) =>
-  stripInline(content).split(/\s+/).filter((w) => /[a-z0-9]/i.test(w)).length;
+  stripInline(String(content || '').split('\n').filter((l) => !/^!\[/.test(l.trim())).join('\n')).split(/\s+/).filter((w) => /[a-z0-9]/i.test(w)).length;
 
 /** Reading time in minutes (~200 words per minute, plus a minute for tables and steps). */
 export const readTime = (content) => Math.max(1, Math.round(countWords(content) / 200) + 1);

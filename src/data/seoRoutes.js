@@ -5,16 +5,16 @@ export const SEO_ROUTES = {
   "home": {
     "path": "/",
     "title": "Coffee Machine Price in Pakistan | Coffee Machines Hub",
-    "description": "Commercial & home espresso machines in Pakistan: La Marzocco, Nuova Simonelli, Breville, De'Longhi, Gaggia. Free delivery & installation in Lahore, Islamabad.",
-    "h1": "Commercial & Home Espresso Machines in Pakistan",
-    "intro": "Coffee Machines Hub in Lahore supplies commercial coffee machines, home espresso machines, coffee grinders and barista equipment, with free delivery and installation in Lahore and Islamabad, plus repair and technical support across Pakistan."
+    "description": "Commercial coffee machines in Pakistan: La Marzocco, Nuova Simonelli, Victoria Arduino, Rancilio and automatic coffee grinders. Free delivery & installation in Lahore, Islamabad.",
+    "h1": "Commercial Coffee Machines in Pakistan",
+    "intro": "Coffee Machines Hub in Lahore supplies commercial coffee machines, commercial espresso machines, automatic coffee grinders and barista equipment, with free delivery and installation in Lahore and Islamabad, plus repair and technical support across Pakistan."
   },
   "shop": {
     "path": "/shop",
     "title": "Espresso Machine Price in Pakistan | Coffee Machines Hub",
-    "description": "Compare espresso machine prices in Pakistan: commercial & home machines and grinders. Free delivery & installation in Lahore and Islamabad. Ask on WhatsApp.",
-    "h1": "Espresso, Commercial & Home Coffee Machines in Pakistan",
-    "intro": "Shop commercial espresso machines, home coffee machines, coffee grinders and barista accessories. Ask for current coffee machine prices on WhatsApp +923104811011."
+    "description": "Compare commercial coffee machine prices in Pakistan: espresso machines, automatic coffee grinders and barista equipment. Free delivery & installation in Lahore, Islamabad.",
+    "h1": "Commercial Coffee Machines & Automatic Grinders in Pakistan",
+    "intro": "Shop commercial coffee machines, commercial espresso machines, automatic coffee grinders and barista equipment. Ask for current coffee machine prices on WhatsApp +923104811011."
   },
   "services": {
     "path": "/services",
@@ -26,16 +26,16 @@ export const SEO_ROUTES = {
   "about": {
     "path": "/about",
     "title": "Coffee Machine Supplier in Lahore, Pakistan | Coffee Machines Hub",
-    "description": "Lahore coffee machine supplier on Model Town Link Road: commercial and home espresso machines, grinders and barista equipment, supplied across Pakistan.",
+    "description": "Lahore coffee machine supplier on Model Town Link Road: commercial coffee machines, automatic coffee grinders and barista equipment, supplied across Pakistan.",
     "h1": "Coffee Machine Supplier in Lahore, Pakistan",
-    "intro": "Coffee Machines Hub supplies commercial and domestic espresso machines, grinders and barista equipment from our Model Town Link Road showroom in Lahore."
+    "intro": "Coffee Machines Hub supplies commercial coffee machines, automatic coffee grinders and barista equipment from our Model Town Link Road showroom in Lahore."
   },
   "blogs": {
     "path": "/blogs",
     "title": "Coffee Machine Buying Guides Pakistan | Coffee Machines Hub",
-    "description": "Coffee machine buying guides for Pakistan: commercial coffee machine price, best home espresso machines, grinders, descaling and café equipment advice.",
+    "description": "Coffee machine buying guides for Pakistan: commercial coffee machine price, café equipment planning, automatic coffee grinders, descaling and installation advice.",
     "h1": "Coffee Machine Buying Guides & Café Equipment Advice for Pakistan",
-    "intro": "Practical guides on commercial coffee machine prices, home espresso machines, grinders, water filtration and maintenance in Pakistan."
+    "intro": "Practical guides on commercial coffee machine prices, café equipment, automatic coffee grinders, water filtration and maintenance in Pakistan."
   },
   "contact": {
     "path": "/contact",

@@ -6,8 +6,10 @@ export type Block =
   | { type: 'ul'; items: string[] }
   | { type: 'ol'; items: OlItem[] }
   | { type: 'table'; head: string[]; rows: string[][] }
+  | { type: 'img'; src: string; alt: string }
   | { type: 'callout'; variant: 'tip' | 'warning' | 'note'; label: string; text: string };
 export function slugify(text: string): string;
+export function safeImageSrc(src: string): string | null;
 export function safeHref(href: string): string | null;
 export function parseInline(text: string): InlineToken[];
 export function parseBlocks(content: string): Block[];

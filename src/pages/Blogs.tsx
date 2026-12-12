@@ -28,7 +28,7 @@ const Blogs: React.FC = () => {
           </h1>
           <div className="w-16 md:w-24 h-1 bg-nomad-gold mx-auto mb-6 md:mb-8 opacity-50"></div>
           <p className="text-base md:text-2xl font-serif italic text-gray-500 max-w-2xl mx-auto leading-relaxed px-4">
-            Commercial coffee machine prices, the best home espresso machines, grinders, water filtration and maintenance, written for buyers in Lahore, Islamabad, Karachi and across Pakistan.
+            Commercial coffee machine prices, café equipment planning, automatic coffee grinders, water filtration and maintenance, written for buyers in Lahore, Islamabad, Karachi and across Pakistan.
           </p>
         </div>
 

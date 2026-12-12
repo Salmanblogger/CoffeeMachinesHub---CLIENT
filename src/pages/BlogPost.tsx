@@ -79,6 +79,13 @@ const renderBlock = (b: Block, idx: number): React.ReactNode => {
           </table>
         </div>
       );
+    case 'img':
+      return (
+        <figure key={idx} className="my-10">
+          <img src={b.src} alt={b.alt} loading="lazy" decoding="async" width={1600} height={900} className="w-full h-auto rounded-2xl md:rounded-3xl shadow-md object-cover aspect-video" />
+          {b.alt && <figcaption className="mt-3 text-center text-sm italic text-gray-500">{b.alt}</figcaption>}
+        </figure>
+      );
     case 'callout': {
       const s = CALLOUT_STYLES[b.variant];
       return (

@@ -2,7 +2,7 @@
 import React, { createContext, useContext, useState, useEffect, useMemo } from 'react';
 import { Product, BlogPost, Order, User, SiteContent, NavCategory, Testimonial, Message, CartItem } from '../types';
 import { DEFAULT_BLOG_POSTS } from '../data/defaultBlogs';
-import { BRAND_LOGOS, DOMESTIC_BRANDS, INITIAL_CATEGORIES, FAQS } from '../constants';
+import { BRAND_LOGOS, INITIAL_CATEGORIES, FAQS } from '../constants';
 import { supabase } from '../supabase';
 import { useToast } from './ToastContext';
 
@@ -55,29 +55,28 @@ interface StoreContextType {
 const defaultSiteContent: SiteContent = {
   hero: { 
     title: "Coffee Machines Hub", 
-    subtitle: "Commercial coffee machines and home espresso machines from La Marzocco, Nuova Simonelli, Breville, De'Longhi and more, with free delivery and installation in Lahore and Islamabad.", 
+    subtitle: "Commercial coffee machines, automatic coffee grinders and barista equipment from La Marzocco, Nuova Simonelli, Victoria Arduino and more, with free delivery and installation in Lahore and Islamabad.", 
     videoUrl: "", 
     buttonText: "Shop Now" 
   },
   home: { 
     brands: BRAND_LOGOS, 
-    domesticBrands: DOMESTIC_BRANDS, 
     collectionTitle: "Collections", 
     collectionSubtitle: "Shop Coffee Machines by Category", 
-    featuredTitle: "Espresso & Commercial Coffee Machines", 
+    featuredTitle: "Commercial Coffee Machines", 
     favoritesTitle: "Essentials", 
     favoritesSubtitle: "Barista Equipment & Favourites", 
     partnersText: "Trusted Partners & Global Brands", 
-    marqueeText: "Free Delivery & Installation in Lahore and Islamabad • Espresso Machines • Commercial Coffee Machines • Coffee Grinders • Barista Equipment • Technical Support Across Pakistan",
-    trendingTags: ['Espresso Machines', 'Commercial', 'Grinders', 'Accessories']
+    marqueeText: "Free Delivery & Installation in Lahore and Islamabad • Commercial Coffee Machines • Commercial Espresso Machines • Automatic Coffee Grinders • Barista Equipment • Technical Support Across Pakistan",
+    trendingTags: ['Commercial Machines', 'Espresso Machines', 'Grinders', 'Accessories']
   },
   shop: { 
-    heroTitle: "Espresso, Commercial & Home Coffee Machines", 
-    heroSubtitle: "Compare espresso machine prices in Pakistan: commercial machines from La Marzocco, Nuova Simonelli and Rancilio, home machines from Breville, De'Longhi and Gaggia, plus grinders. Free delivery & installation in Lahore and Islamabad." 
+    heroTitle: "Commercial Coffee Machines & Grinders", 
+    heroSubtitle: "Compare commercial coffee machine prices in Pakistan: La Marzocco, Nuova Simonelli, Victoria Arduino and Rancilio machines, Mahlkönig and Fiorenzato automatic coffee grinders and barista equipment. Free delivery & installation in Lahore and Islamabad." 
   },
   services: { 
     heroTitle: "Installation, Repair \n & Barista Training", 
-    heroSubtitle: "Coffee machine sourcing, free delivery and installation in Lahore and Islamabad, barista training and technical support for cafés, offices and homes across Pakistan.", 
+    heroSubtitle: "Coffee machine sourcing, free delivery and installation in Lahore and Islamabad, barista training and technical support for cafés, restaurants and offices across Pakistan.", 
     heroImage: "/images/services-tech.jpg", 
     section1Title: "Café & Business Equipment", 
     section1Text: "Opening or upgrading a café, restaurant or office? We help you choose the right espresso machine, grinder and barista tools for your volume and budget, with free delivery and installation in Lahore and Islamabad.", 
@@ -92,10 +91,10 @@ const defaultSiteContent: SiteContent = {
   },
   about: { 
     heroTitle: "The Pursuit of \n Excellence", 
-    heroSubtitle: "Commercial and home espresso machines, grinders and barista equipment, supplied, installed and supported from our Model Town Link Road showroom in Lahore.", 
+    heroSubtitle: "Commercial coffee machines, automatic coffee grinders and barista equipment, supplied, installed and supported from our Model Town Link Road showroom in Lahore.", 
     heroImage: "/images/about-showroom.jpg", 
     storyTitle: "Your Coffee Machine Specialist in Lahore", 
-    storyText: "Coffee Machines Hub is a Lahore-based coffee machine specialist supplying espresso machines, commercial coffee machines, grinders and barista equipment to homes, offices and cafés across Pakistan.", 
+    storyText: "Coffee Machines Hub is a Lahore-based coffee machine specialist supplying commercial coffee machines, commercial espresso machines, automatic coffee grinders and barista equipment to cafés, restaurants, hotels and offices across Pakistan.", 
     values: [{ title: "Quality", text: "We never compromise on the quality of our machines and equipment." }] 
   },
   contact: { 
@@ -105,7 +104,7 @@ const defaultSiteContent: SiteContent = {
     faqs: FAQS 
   },
   footer: { 
-    description: "Espresso machines, commercial coffee machines, grinders and barista equipment, with technical support in Lahore and across Pakistan.",
+    description: "Commercial coffee machines, automatic coffee grinders and barista equipment, with technical support in Lahore and across Pakistan.",
     companyLinks: [
       { label: "Our Story", href: "/about" },
       { label: "Services", href: "/services" },

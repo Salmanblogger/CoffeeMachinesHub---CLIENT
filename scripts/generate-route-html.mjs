@@ -55,6 +55,7 @@ const articleHtml = (content) => {
     else if (b.type === 'ul') html += '<ul>' + b.items.map((li) => '<li>' + inline(li) + '</li>').join('') + '</ul>';
     else if (b.type === 'ol') html += '<ol>' + b.items.map((li) => '<li>' + (li.title ? '<strong>' + inline(li.title) + ':</strong> ' : '') + inline(li.text) + '</li>').join('') + '</ol>';
     else if (b.type === 'table') html += '<div style="overflow-x:auto"><table><thead><tr>' + b.head.map((h) => '<th>' + inline(h) + '</th>').join('') + '</tr></thead><tbody>' + b.rows.map((r) => '<tr>' + r.map((c) => '<td>' + inline(c) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
+    else if (b.type === 'img') html += '<figure><img src="' + esc(b.src) + '" alt="' + esc(b.alt) + '" loading="lazy" style="max-width:100%;height:auto;border-radius:16px">' + (b.alt ? '<figcaption>' + escText(b.alt) + '</figcaption>' : '') + '</figure>';
     else if (b.type === 'callout') html += '<aside><p>' + (b.label ? '<strong>' + escText(b.label) + ':</strong> ' : '') + inline(b.text) + '</p></aside>';
     else html += '<p>' + inline(b.text) + '</p>';
   }

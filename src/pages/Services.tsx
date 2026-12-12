@@ -7,7 +7,7 @@ import { SEO_ROUTES } from '../data/seoRoutes';
 
 const SERVICE_FAQS = [
   { question: 'Do you offer free delivery and installation for coffee machines?', answer: 'Yes. Coffee Machines Hub offers free delivery and installation in Lahore and Islamabad. We also support customers across Pakistan, including Karachi, with delivery and technical guidance.' },
-  { question: 'How often should I descale my espresso machine in Pakistan?', answer: 'Pakistani tap water is often hard. Unless you use a filter or softener, home machines usually need descaling every 2 to 4 weeks of regular use, and commercial machines need regular technician servicing. Always follow your machine manual.' },
+  { question: 'How often should I descale a commercial espresso machine in Pakistan?', answer: 'Pakistani tap water is often hard. Unless you use a filter or softener, untreated water can scale commercial machines within weeks, so fit a water filter and book regular technician descaling. Always follow your machine manual.' },
   { question: 'Can you help set up a commercial espresso machine for my café?', answer: 'Yes. We help you choose a machine and grinder for your daily volume, check power and plumbing, install the machine and train your baristas.' },
   { question: 'Do you provide barista training in Lahore?', answer: 'Yes. We train café and office teams on dosing, tamping, milk steaming and daily machine care so every drink is consistent.' },
 ];

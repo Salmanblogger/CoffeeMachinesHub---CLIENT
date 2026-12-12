@@ -218,13 +218,13 @@ const Header: React.FC = () => {
                                   <div className="aspect-[4/3] rounded-xl overflow-hidden mb-4 relative">
                                       <img 
                                         src="/images/hero-machines.jpg" 
-                                        alt="Professional espresso machine setup for a café or home coffee bar" 
+                                        alt="Commercial espresso machine setup for a café or restaurant bar" 
                                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
                                       />
                                       <div className="absolute inset-0 bg-black/5 group-hover:bg-transparent transition-colors"></div>
                                   </div>
                                   <h4 className="font-serif font-bold text-xl text-nomad-black mb-2">Professional Setup</h4>
-                                  <p className="text-xs text-gray-500 mb-4 leading-relaxed line-clamp-2">Everything you need for a café-quality espresso bar at home.</p>
+                                  <p className="text-xs text-gray-500 mb-4 leading-relaxed line-clamp-2">Commercial machines, automatic grinders and barista equipment for your café.</p>
                                   <span className="text-[10px] font-bold uppercase tracking-widest text-nomad-gold border-b border-nomad-gold/30 pb-1 group-hover:text-nomad-black group-hover:border-nomad-black transition-colors">
                                       Explore Now
                                   </span>

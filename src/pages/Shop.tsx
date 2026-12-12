@@ -74,8 +74,9 @@ const Shop: React.FC = () => {
 
     // 3. Main Category Filter
     if (categoryParam) {
-      const matchCat = product.category === categoryParam;
-      const matchTag = product.tags?.includes(categoryParam);
+      const wanted = categoryParam.toLowerCase();
+      const matchCat = product.category?.toLowerCase() === wanted;
+      const matchTag = product.tags?.some(t => t.toLowerCase() === wanted);
       if (!matchCat && !matchTag) return false;
     }
 
@@ -135,13 +136,13 @@ const Shop: React.FC = () => {
     if (searchParam) return `Results for "${searchParam}"`;
     if (collectionId && collectionId !== 'all') return collectionId.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
     if (categoryParam) return categoryParam;
-    return siteContent.shop?.heroTitle || 'Espresso, Commercial & Home Coffee Machines';
+    return siteContent.shop?.heroTitle || 'Commercial Coffee Machines & Grinders';
   };
 
   const getPageSubtitle = () => {
       if (searchParam) return `Found ${filteredProducts.length} items matching your search.`;
       if (categoryParam) return `Browse our selection of ${categoryParam}.`;
-      return siteContent.shop?.heroSubtitle || "Compare espresso machine prices in Pakistan: commercial machines from La Marzocco, Nuova Simonelli and Rancilio, home machines from Breville, De'Longhi and Gaggia, plus grinders. Free delivery & installation in Lahore and Islamabad.";
+      return siteContent.shop?.heroSubtitle || "Compare commercial coffee machine prices in Pakistan: La Marzocco, Nuova Simonelli, Victoria Arduino and Rancilio machines, Mahlkönig and Fiorenzato automatic coffee grinders and barista equipment. Free delivery & installation in Lahore and Islamabad.";
   };
 
   return (
@@ -292,7 +293,7 @@ const Shop: React.FC = () => {
                     <h3 className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-4">Categories</h3>
                     <div className="space-y-2">
                         {allCategories.map(cat => {
-                           const isSelected = categoryParam === cat.title;
+                           const isSelected = categoryParam?.toLowerCase() === cat.title.toLowerCase();
                            
                            return (
                              <div key={cat.title} className="space-y-1">

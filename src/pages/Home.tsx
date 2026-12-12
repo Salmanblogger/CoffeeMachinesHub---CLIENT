@@ -72,7 +72,7 @@ const Home: React.FC = () => {
   };
 
   const trendingTerms = siteContent.home.trendingTags || ['Espresso Machines', 'Commercial', 'Grinders', 'Accessories'];
-  const marqueeText = siteContent.home.marqueeText || "Espresso Machines • Commercial Coffee Machines • Coffee Grinders • Barista Equipment • Technical Support Across Pakistan";
+  const marqueeText = siteContent.home.marqueeText || "Commercial Coffee Machines • Commercial Espresso Machines • Automatic Coffee Grinders • Barista Equipment • Technical Support Across Pakistan";
   const contactWhatsApp = whatsAppUrl(siteContent.contact?.phone, "Hi, I'm looking for a coffee machine. Can you help me choose?");
   
   // Categorization
@@ -117,7 +117,7 @@ const Home: React.FC = () => {
                 <div className="w-full max-w-7xl mx-auto space-y-8 animate-slide-up">
                     <h1 className="font-serif font-bold leading-[1.1] tracking-tight drop-shadow-2xl">
                         <span className="block text-4xl sm:text-5xl md:text-7xl lg:text-[5.5rem] xl:text-[6.5rem]">{hero.title}</span>
-                        <span className="block mt-4 font-sans text-sm sm:text-base md:text-xl font-bold uppercase tracking-[0.2em] text-white/90">Commercial &amp; Home Espresso Machines in Pakistan</span>
+                        <span className="block mt-4 font-sans text-sm sm:text-base md:text-xl font-bold uppercase tracking-[0.2em] text-white/90">Commercial Coffee Machines in Pakistan</span>
                     </h1>
                     
                     <p className="text-lg md:text-2xl font-light text-white/90 tracking-wide max-w-2xl mx-auto">
@@ -368,10 +368,10 @@ const Home: React.FC = () => {
               <div className="max-w-3xl mb-12 md:mb-16">
                 <span className="text-nomad-gold text-xs font-bold tracking-[0.3em] uppercase mb-4 block">Buying Guide</span>
                 <h2 className="text-3xl md:text-5xl font-serif font-bold text-nomad-black leading-tight mb-6">
-                  Coffee Machine Price in Pakistan: Commercial &amp; Home Espresso Machines
+                  Commercial Coffee Machine Price in Pakistan
                 </h2>
                 <p className="text-gray-600 text-base md:text-lg leading-relaxed">
-                  Whether you are opening a café in Lahore, equipping an office in Islamabad or buying your first home espresso machine, Coffee Machines Hub helps you compare prices, brands and sizes, with free delivery and installation in Lahore and Islamabad and support across Pakistan.
+                  Whether you are opening a café in Lahore, equipping a restaurant or hotel, or setting up an office in Islamabad, Coffee Machines Hub helps you compare prices, brands and sizes, with free delivery and installation in Lahore and Islamabad and support across Pakistan.
                 </p>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 mb-14">
@@ -383,11 +383,11 @@ const Home: React.FC = () => {
                   <Link to="/blogs/commercial-coffee-machine-price-in-pakistan" className="text-xs font-bold uppercase tracking-widest text-nomad-gold border-b border-nomad-gold/40 pb-1">Commercial coffee machine price guide</Link>
                 </div>
                 <div>
-                  <h3 className="text-xl md:text-2xl font-serif font-bold text-nomad-black mb-3">Home &amp; office espresso machines</h3>
+                  <h3 className="text-xl md:text-2xl font-serif font-bold text-nomad-black mb-3">Automatic coffee grinders &amp; barista equipment</h3>
                   <p className="text-gray-600 leading-relaxed mb-4">
-                    Espresso machines and grinders from Gaggia, Breville, De'Longhi, Lelit, Rocket Espresso and Baratza, from first-time machines to enthusiast setups, plus repair, descaling and installation support.
+                    Commercial automatic coffee grinders from Mahlkönig and Fiorenzato, PUQpress automatic tampers and barista tools, plus installation, descaling and repair support in Lahore and Islamabad.
                   </p>
-                  <Link to="/blogs/best-espresso-machine-for-home-in-pakistan" className="text-xs font-bold uppercase tracking-widest text-nomad-gold border-b border-nomad-gold/40 pb-1">Best espresso machine for home in Pakistan</Link>
+                  <Link to="/shop?category=Grinders" className="text-xs font-bold uppercase tracking-widest text-nomad-gold border-b border-nomad-gold/40 pb-1">Shop automatic coffee grinders</Link>
                 </div>
               </div>
               <div className="border-t border-nomad-black/10 pt-10">

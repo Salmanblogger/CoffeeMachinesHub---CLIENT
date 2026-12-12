@@ -1,8 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Coffee } from 'lucide-react';
+import { useSeo } from '../utils/seo';
 
 const NotFound: React.FC = () => {
+  useSeo({ title: 'Page Not Found', description: 'This page could not be found. Browse coffee machines, espresso machines and barista equipment at Coffee Machines Hub.', noindex: true });
   return (
     <div className="h-[80vh] flex flex-col items-center justify-center bg-nomad-paper text-center px-6">
       <div className="bg-gray-100 p-6 rounded-full mb-6 animate-fade-in">

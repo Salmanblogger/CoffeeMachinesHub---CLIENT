@@ -4,6 +4,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { LayoutDashboard, ShoppingBag, ShoppingCart, FileText, Settings, LogOut, Coffee, List, BookOpen, Menu, X, Loader2, MessageSquare } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import Logo from '../components/Logo';
+import { useSeo } from '../utils/seo';
 
 interface AdminLayoutProps {
   children: React.ReactNode;
@@ -14,6 +15,7 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
   const navigate = useNavigate();
   const { logout, currentUser, loading } = useStore();
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  useSeo({ title: 'Admin', path: location.pathname, noindex: true });
   const [showExit, setShowExit] = useState(false);
 
   // Show exit button after 6 seconds if still loading

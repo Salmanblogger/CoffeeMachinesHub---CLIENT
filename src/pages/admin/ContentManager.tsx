@@ -42,6 +42,7 @@ const ContentManager: React.FC = () => {
   const [heroForm, setHeroForm] = useState(siteContent.hero);
   const [homeTextForm, setHomeTextForm] = useState(siteContent.home);
   const [brands, setBrands] = useState(siteContent.home?.brands || []);
+  const [domesticBrands, setDomesticBrands] = useState(siteContent.home?.domesticBrands || []);
   const [trendingTags, setTrendingTags] = useState(siteContent.home?.trendingTags || []);
   
   const [shopForm, setShopForm] = useState(siteContent.shop || { heroTitle: '', heroSubtitle: '' });
@@ -60,6 +61,7 @@ const ContentManager: React.FC = () => {
     setHeroForm(siteContent.hero);
     setHomeTextForm(siteContent.home);
     setBrands(siteContent.home?.brands || []);
+    setDomesticBrands(siteContent.home?.domesticBrands || []);
     setTrendingTags(siteContent.home?.trendingTags || []);
     setShopForm(siteContent.shop || { heroTitle: '', heroSubtitle: '' });
     setServiceForm(siteContent.services);
@@ -73,7 +75,7 @@ const ContentManager: React.FC = () => {
 
   // Save Handlers
   const saveHomeHero = async () => { await updateSiteContent('hero', heroForm); };
-  const saveHomeText = async () => { await updateSiteContent('home', { ...homeTextForm, brands, trendingTags }); };
+  const saveHomeText = async () => { await updateSiteContent('home', { ...homeTextForm, brands, domesticBrands, trendingTags }); };
   const saveShop = async () => { await updateSiteContent('shop', shopForm); };
   const saveServices = async () => { await updateSiteContent('services', serviceForm); };
   const saveAbout = async () => { await updateSiteContent('about', aboutForm); };
@@ -343,7 +345,10 @@ const ContentManager: React.FC = () => {
                 {subTab === 'brands' && (
                     <div className="space-y-4 animate-fade-in">
                         <p className="text-gray-500 text-sm">Enter brand names separated by comma.</p>
-                        <AutoTextarea className="w-full border p-4 rounded-xl" minRows={5} value={brands.join(', ')} onChange={(e: any) => setBrands(e.target.value.split(',').map((s: string) => s.trim()))} />
+                        <label className="block text-xs font-bold uppercase tracking-widest text-gray-500">Commercial Brands</label>
+                        <AutoTextarea className="w-full border p-4 rounded-xl" minRows={3} value={brands.join(', ')} onChange={(e: any) => setBrands(e.target.value.split(',').map((s: string) => s.trim()))} />
+                        <label className="block text-xs font-bold uppercase tracking-widest text-gray-500">Domestic Brands</label>
+                        <AutoTextarea className="w-full border p-4 rounded-xl" minRows={3} value={domesticBrands.join(', ')} onChange={(e: any) => setDomesticBrands(e.target.value.split(',').map((s: string) => s.trim()))} />
                         <SaveButton onClick={saveHomeText} />
                     </div>
                 )}

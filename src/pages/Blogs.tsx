@@ -1,10 +1,18 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useStore } from '../context/StoreContext';
-import { Loader2, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import { useSeo, breadcrumbLd } from '../utils/seo';
 
 const Blogs: React.FC = () => {
-  const { blogPosts, loading } = useStore();
+  const { blogPosts, dataLoading } = useStore();
+
+  useSeo({
+    title: 'Coffee Machine Guides & Buying Advice for Pakistan | Coffee Machines Hub Blog',
+    description: 'Coffee machine buying guides, espresso machine maintenance tips and café equipment advice for homes and businesses in Pakistan.',
+    path: '/blogs',
+    jsonLd: breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blogs' }]),
+  });
 
   return (
     <div className="animate-fade-in bg-nomad-paper min-h-screen">
@@ -12,25 +20,30 @@ const Blogs: React.FC = () => {
       {/* Header Section */}
       <div className="pt-32 md:pt-40 pb-12 md:pb-20 container mx-auto px-6 md:px-12 max-w-7xl">
         <div className="text-center mb-16 md:mb-32 fade-up">
-          <span className="text-nomad-gold text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase mb-4 md:mb-6 block">
-            Coffee Culture
-          </span>
-          <h1 className="text-4xl md:text-7xl lg:text-9xl font-serif font-bold mb-6 md:mb-8 text-nomad-black leading-[0.9]">
-            The Journal
+          <h1 className="font-serif font-bold mb-6 md:mb-8 text-nomad-black">
+            <span className="block font-sans text-nomad-gold text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase mb-4 md:mb-6">Coffee Machine Guides &amp; Buying Advice</span>
+            <span className="block text-4xl md:text-7xl lg:text-9xl leading-[0.9]">The Journal</span>
           </h1>
           <div className="w-16 md:w-24 h-1 bg-nomad-gold mx-auto mb-6 md:mb-8 opacity-50"></div>
           <p className="text-base md:text-2xl font-serif italic text-gray-500 max-w-2xl mx-auto leading-relaxed px-4">
-            Stories, brewing guides, and news from the world of specialty coffee.
+            Coffee machine buying guides, maintenance tips and café equipment advice for Pakistan.
           </p>
         </div>
 
-        {loading ? (
-            <div className="flex justify-center py-32">
-                <Loader2 size={40} className="animate-spin text-nomad-gold" />
+        {dataLoading && blogPosts.length === 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" aria-hidden="true">
+                {[0, 1, 2].map(i => (
+                    <div key={i} className="animate-pulse">
+                        <div className="rounded-[2rem] bg-white aspect-[4/5] mb-6"></div>
+                        <div className="h-6 w-3/4 bg-white rounded mb-3"></div>
+                        <div className="h-4 w-1/2 bg-white rounded"></div>
+                    </div>
+                ))}
             </div>
         ) : blogPosts.length === 0 ? (
             <div className="text-center py-32 border-t border-b border-nomad-black/5">
-                <p className="text-2xl font-serif italic text-gray-400">No articles published yet.</p>
+                <p className="text-2xl font-serif italic text-gray-500 mb-4">New coffee machine guides are on the way.</p>
+                <Link to="/shop" className="text-xs font-bold uppercase tracking-[0.2em] border-b border-nomad-black/30 pb-1 hover:text-nomad-gold">Browse coffee machines</Link>
             </div>
         ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12 lg:gap-y-24">
@@ -43,6 +56,7 @@ const Blogs: React.FC = () => {
                     <img 
                       src={post.image} 
                       alt={post.title} 
+                      loading="lazy" 
                       className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-[1.5s] ease-[cubic-bezier(0.19,1,0.22,1)]"
                     />
                     

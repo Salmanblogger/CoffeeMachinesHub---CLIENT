@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Coffee } from 'lucide-react';
 import { DEFAULT_PRODUCT_IMAGE } from '../constants';
+import { isPlayableVideo } from '../utils/seo';
 
 interface CategoryCardProps {
   title?: string;
@@ -29,7 +29,7 @@ const CategoryCard: React.FC<CategoryCardProps> = ({ title, image, video }) => {
       <div className="absolute inset-0 z-0 transition-transform duration-[1.5s] ease-out group-hover:scale-110">
          <img 
             src={imgSrc} 
-            alt={title} 
+            alt={title ? title + ' - coffee machines and equipment at Coffee Machines Hub' : 'Coffee Machines Hub collection'} 
             onLoad={() => setImageLoaded(true)}
             onError={() => setImgSrc(DEFAULT_PRODUCT_IMAGE)}
             className={`w-full h-full object-cover transition-opacity duration-1000 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
@@ -38,7 +38,7 @@ const CategoryCard: React.FC<CategoryCardProps> = ({ title, image, video }) => {
          <div className="absolute inset-0 bg-gradient-to-t from-nomad-black/95 via-nomad-black/30 to-transparent opacity-90 group-hover:opacity-60 transition-opacity duration-700"></div>
       </div>
 
-      {video && (
+      {isPlayableVideo(video) && (
         <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 z-10">
            <video 
              ref={videoRef}

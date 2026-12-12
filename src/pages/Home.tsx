@@ -6,13 +6,16 @@ import CategoryCard from '../components/CategoryCard';
 import { useStore } from '../context/StoreContext';
 import { ArrowRight, Search, Quote } from 'lucide-react';
 import { Product } from '../types';
+import { useSeo, DEFAULT_TITLE, DEFAULT_DESCRIPTION, isPlayableVideo, whatsAppUrl } from '../utils/seo';
 
 const Home: React.FC = () => {
   const [heroSearch, setHeroSearch] = useState('');
   const [suggestions, setSuggestions] = useState<Product[]>([]);
   const [activeTestimonial, setActiveTestimonial] = useState(0);
   const navigate = useNavigate();
-  const { products, siteContent, testimonials, categories } = useStore();
+  const { products, siteContent, testimonials, categories, dataLoading } = useStore();
+
+  useSeo({ title: DEFAULT_TITLE, description: DEFAULT_DESCRIPTION, path: '/' });
 
   useEffect(() => {
     if (testimonials.length > 0) {
@@ -67,8 +70,9 @@ const Home: React.FC = () => {
     }
   };
 
-  const trendingTerms = siteContent.home.trendingTags || ['Espresso', 'Grinder', 'Roast', 'Accessories'];
-  const marqueeText = siteContent.home.marqueeText || "Free Shipping on Orders Over Rs. 5000 • Direct Import from Italy";
+  const trendingTerms = siteContent.home.trendingTags || ['Espresso Machines', 'Commercial', 'Grinders', 'Accessories'];
+  const marqueeText = siteContent.home.marqueeText || "Espresso Machines • Commercial Coffee Machines • Coffee Grinders • Barista Equipment • Technical Support Across Pakistan";
+  const contactWhatsApp = whatsAppUrl(siteContent.contact?.phone, "Hi, I'm looking for a coffee machine. Can you help me choose?");
   
   // Categorization
   const mainCategory = categories.find(c => c.title.toLowerCase().includes('machine')) || categories[0] || { title: 'Machines' };
@@ -89,21 +93,30 @@ const Home: React.FC = () => {
             className="fixed top-0 left-0 w-full h-screen min-h-[600px] flex items-center justify-center overflow-hidden bg-nomad-black z-0 pointer-events-none md:pointer-events-auto transition-opacity duration-500"
           >
             <div className="absolute inset-0 z-0">
-                <video 
-                    autoPlay muted loop playsInline
-                    className="w-full h-full object-cover brightness-[0.65]"
-                    poster="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=60&w=1200"
-                >
-                    <source src={hero.videoUrl} type="video/mp4" />
-                </video>
+                {isPlayableVideo(hero.videoUrl) ? (
+                    <video 
+                        autoPlay muted loop playsInline
+                        className="w-full h-full object-cover brightness-[0.65]"
+                        poster="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=60&w=1200"
+                    >
+                        <source src={hero.videoUrl} type="video/mp4" />
+                    </video>
+                ) : (
+                    <img
+                        src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=60&w=1600"
+                        alt="Espresso machine brewing coffee at Coffee Machines Hub, Lahore"
+                        className="w-full h-full object-cover brightness-[0.65]"
+                    />
+                )}
                 <div className="absolute inset-0 bg-black/20"></div>
             </div>
 
             {/* Content Container */}
             <div className="relative z-10 container mx-auto px-4 md:px-6 text-center text-white h-full flex flex-col justify-center items-center pt-20 pb-32">
                 <div className="w-full max-w-7xl mx-auto space-y-8 animate-slide-up">
-                    <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-[5.5rem] xl:text-[6.5rem] font-serif font-bold leading-[1.1] tracking-tight drop-shadow-2xl whitespace-nowrap">
-                        {hero.title}
+                    <h1 className="font-serif font-bold leading-[1.1] tracking-tight drop-shadow-2xl">
+                        <span className="block text-4xl sm:text-5xl md:text-7xl lg:text-[5.5rem] xl:text-[6.5rem]">{hero.title}</span>
+                        <span className="block mt-4 font-sans text-sm sm:text-base md:text-xl font-bold uppercase tracking-[0.2em] text-white/90">Coffee Machines &amp; Espresso Equipment in Pakistan</span>
                     </h1>
                     
                     <p className="text-lg md:text-2xl font-light text-white/90 tracking-wide max-w-2xl mx-auto">
@@ -116,7 +129,8 @@ const Home: React.FC = () => {
                                 type="text"
                                 value={heroSearch}
                                 onChange={(e) => setHeroSearch(e.target.value)}
-                                placeholder="Search machines, beans..."
+                                placeholder="Search espresso machines, grinders..."
+                                aria-label="Search coffee machines"
                                 className="w-full bg-white/10 backdrop-blur-xl border border-white/30 rounded-full py-4 px-6 md:py-5 md:px-12 text-white placeholder:text-white/70 focus:outline-none focus:bg-white/20 focus:border-white transition-all text-base md:text-lg shadow-2xl"
                             />
                             <button 
@@ -237,8 +251,17 @@ const Home: React.FC = () => {
                       <ProductCard product={product} variant="poster" />
                     </div>
                   ))}
-                  {machineProducts.length === 0 && (
-                      <p className="text-gray-400 italic">No products currently featured.</p>
+                  {machineProducts.length === 0 && dataLoading && [0, 1, 2].map(i => (
+                      <div key={i} className="min-w-[260px] md:min-w-[360px] animate-pulse" aria-hidden="true">
+                          <div className="aspect-[4/5] rounded-2xl bg-gray-100 mb-5"></div>
+                          <div className="h-4 w-2/3 bg-gray-100 rounded mb-2"></div>
+                          <div className="h-3 w-1/3 bg-gray-100 rounded"></div>
+                      </div>
+                  ))}
+                  {machineProducts.length === 0 && !dataLoading && (
+                      <p className="text-gray-500">
+                          New machines are being added. <Link to="/shop" className="underline hover:text-nomad-gold">Browse the full shop</Link> or <a href={contactWhatsApp} target="_blank" rel="noreferrer" className="underline hover:text-nomad-gold">ask us on WhatsApp</a>.
+                      </p>
                   )}
                </div>
             </div>
@@ -267,9 +290,17 @@ const Home: React.FC = () => {
                             </div>
                          </div>
                     ))}
-                    {favoriteProducts.length === 0 && (
-                        <div className="col-span-full text-center text-gray-500 italic py-10">
-                            No featured items selected yet. Go to Admin &gt; Products and star some items!
+                    {favoriteProducts.length === 0 && dataLoading && [0, 1, 2, 3].map(i => (
+                        <div key={i} className="animate-pulse" aria-hidden="true">
+                            <div className="aspect-square rounded-2xl bg-white/5 mb-4"></div>
+                            <div className="h-4 w-2/3 bg-white/10 rounded"></div>
+                        </div>
+                    ))}
+                    {favoriteProducts.length === 0 && !dataLoading && (
+                        <div className="col-span-full text-center text-nomad-paper/70 py-10">
+                            Looking for a specific espresso machine, grinder or barista tool?{' '}
+                            <Link to="/shop" className="underline hover:text-nomad-gold">Browse the shop</Link> or{' '}
+                            <a href={contactWhatsApp} target="_blank" rel="noreferrer" className="underline hover:text-nomad-gold">message our team on WhatsApp</a>.
                         </div>
                     )}
                 </div>
@@ -310,7 +341,7 @@ const Home: React.FC = () => {
                     {testimonials.length === 0 && (
                          <div className="absolute inset-0 flex flex-col items-center justify-center">
                             <p className="text-2xl md:text-5xl font-serif italic text-gray-400 mb-12 leading-[1.3] px-4 md:px-10">
-                                "Excellence in every cup."
+                                "Expert advice, quality machines and reliable after-sales support."
                             </p>
                             <h4 className="text-sm md:text-base font-bold uppercase tracking-[0.3em] text-nomad-black">Coffee Machines Hub</h4>
                          </div>

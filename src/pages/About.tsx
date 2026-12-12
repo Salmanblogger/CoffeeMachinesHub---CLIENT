@@ -1,5 +1,6 @@
 import React from 'react';
 import { useStore } from '../context/StoreContext';
+import { useSeo, breadcrumbLd } from '../utils/seo';
 
 const About: React.FC = () => {
   const { siteContent } = useStore();
@@ -7,17 +8,22 @@ const About: React.FC = () => {
   const team = siteContent.team;
   const values = content.values || [];
 
+  useSeo({
+    title: 'About Coffee Machines Hub | Coffee Machine Specialists in Lahore, Pakistan',
+    description: 'Coffee Machines Hub is a Lahore coffee machine specialist at City Star Shopping Centre, Model Town Link Road, supplying espresso and commercial coffee machines across Pakistan.',
+    path: '/about',
+    jsonLd: breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }]),
+  });
+
   return (
     <div className="animate-fade-in bg-nomad-paper min-h-screen">
       
       {/* 1. HERO HEADER */}
       <div className="pt-32 md:pt-40 pb-12 md:pb-20 container mx-auto px-6 md:px-12 max-w-7xl">
         <div className="text-center mb-16 md:mb-32 fade-up">
-            <span className="text-nomad-gold text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase mb-4 md:mb-6 block">
-                Est. 2026
-            </span>
-            <h1 className="text-4xl md:text-7xl lg:text-9xl font-serif font-bold mb-6 md:mb-8 text-nomad-black whitespace-pre-line leading-[0.9]">
-                {content.heroTitle}
+            <h1 className="font-serif font-bold mb-6 md:mb-8 text-nomad-black">
+                <span className="block font-sans text-nomad-gold text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase mb-4 md:mb-6">About Coffee Machines Hub, Lahore</span>
+                <span className="block text-4xl md:text-7xl lg:text-9xl whitespace-pre-line leading-[0.9]">{content.heroTitle}</span>
             </h1>
             <div className="w-16 md:w-24 h-1 bg-nomad-gold mx-auto mb-6 md:mb-8 opacity-50"></div>
             <p className="text-base md:text-2xl font-serif italic text-gray-500 max-w-3xl mx-auto leading-relaxed px-4">
@@ -29,7 +35,7 @@ const About: React.FC = () => {
         <div className="w-full aspect-video md:h-[70vh] overflow-hidden rounded-[2rem] md:rounded-[4rem] mb-20 md:mb-32 shadow-2xl fade-up relative group">
            <img 
              src={content.heroImage} 
-             alt="About Hero" 
+             alt="Coffee Machines Hub espresso machines and barista equipment in Lahore" 
              className="w-full h-full object-cover transition-transform duration-[2s] ease-out group-hover:scale-105"
            />
            <div className="absolute inset-0 bg-black/10"></div>
@@ -46,7 +52,7 @@ const About: React.FC = () => {
                <div className="prose prose-base md:prose-lg text-gray-600 leading-relaxed space-y-6">
                    <p>{content.storyText}</p>
                    <p>
-                       We believe that great coffee is an experience, not just a routine. From sourcing the finest beans to providing top-tier machinery, our mission is to elevate every sip you take.
+                       We believe great coffee starts with the right equipment. From helping you choose the right espresso or commercial coffee machine to installation, barista training and after-sales technical support, our mission is to keep homes, offices and cafés across Pakistan brewing reliably.
                    </p>
                </div>
             </div>
@@ -66,12 +72,13 @@ const About: React.FC = () => {
                          </div>
                       </li>
                   ))}
-                  {values.length === 0 && <p className="text-gray-400 italic">No values defined yet.</p>}
+                  
                </ul>
             </div>
         </div>
 
         {/* 4. TEAM SECTION */}
+        {team.length > 0 && (
         <div className="mb-20 md:mb-24 fade-up">
             <div className="text-center mb-12 md:mb-20">
                 <span className="text-nomad-gold text-[10px] md:text-xs font-bold tracking-[0.2em] uppercase mb-4 block">The Experts</span>
@@ -95,13 +102,10 @@ const About: React.FC = () => {
                        <p className="text-nomad-gold text-[10px] md:text-xs font-bold uppercase tracking-[0.2em]">{member.role}</p>
                    </div>
                ))}
-               {team.length === 0 && (
-                   <div className="col-span-full text-center py-12 text-gray-400">
-                       <p>Team members will be added soon.</p>
-                   </div>
-               )}
+
             </div>
         </div>
+        )}
 
       </div>
     </div>

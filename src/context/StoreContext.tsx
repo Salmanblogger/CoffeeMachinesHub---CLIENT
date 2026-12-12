@@ -1,7 +1,7 @@
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { Product, BlogPost, Order, User, SiteContent, NavCategory, Testimonial, Message, CartItem } from '../types';
-import { BRAND_LOGOS, INITIAL_CATEGORIES, FAQS } from '../constants';
+import { BRAND_LOGOS, DOMESTIC_BRANDS, INITIAL_CATEGORIES, FAQS } from '../constants';
 import { supabase } from '../supabase';
 import { useToast } from './ToastContext';
 
@@ -10,9 +10,13 @@ interface StoreContextType {
   categories: NavCategory[];
   siteContent: SiteContent;
   currentUser: User | null;
+  /** True until both public data and the auth session have been checked. */
   loading: boolean;
+  /** True until products, blogs and content have loaded. */
+  dataLoading: boolean;
   cart: CartItem[];
-  login: (e: string, p: string) => Promise<void>;
+  login: (e: string, p: string) => Promise<User | null>;
+  requestPasswordReset: (e: string) => Promise<void>;
   register: (e: string, p: string, n: string) => Promise<void>;
   logout: () => Promise<void>;
   addToCart: (p: Product) => void;
@@ -47,38 +51,39 @@ interface StoreContextType {
 const defaultSiteContent: SiteContent = {
   hero: { 
     title: "Coffee Machines Hub", 
-    subtitle: "Premium Coffee Gear & Beans.", 
-    videoUrl: "https://videos.pexels.com/video-files/3053787/3053787-uhd_2560_1440_25fps.mp4", 
+    subtitle: "Espresso machines, commercial coffee machines, grinders and barista equipment, with technical support in Lahore and across Pakistan.", 
+    videoUrl: "", 
     buttonText: "Shop Now" 
   },
   home: { 
     brands: BRAND_LOGOS, 
+    domesticBrands: DOMESTIC_BRANDS, 
     collectionTitle: "Collections", 
     collectionSubtitle: "Curated Excellence", 
-    featuredTitle: "Top Rated Machines", 
+    featuredTitle: "Espresso & Commercial Coffee Machines", 
     favoritesTitle: "Essentials", 
-    favoritesSubtitle: "Curated Favorites", 
+    favoritesSubtitle: "Barista Equipment & Favourites", 
     partnersText: "Trusted Partners & Global Brands", 
-    marqueeText: "Free Shipping on Orders Over Rs. 5000 • Direct Import from Italy",
-    trendingTags: ['Espresso', 'Grinder', 'Roast', 'Accessories']
+    marqueeText: "Free Delivery & Installation in Lahore and Islamabad • Espresso Machines • Commercial Coffee Machines • Coffee Grinders • Barista Equipment • Technical Support Across Pakistan",
+    trendingTags: ['Espresso Machines', 'Commercial', 'Grinders', 'Accessories']
   },
   shop: { 
-    heroTitle: "All Products", 
-    heroSubtitle: "Explore our complete collection." 
+    heroTitle: "Coffee Machines & Equipment", 
+    heroSubtitle: "Espresso machines, commercial coffee machines, grinders and barista accessories for homes, offices and cafés in Pakistan." 
   },
   services: { 
     heroTitle: "Elevate Your \n Coffee Business", 
-    heroSubtitle: "Comprehensive consulting and equipment solutions for cafes and homes.", 
+    heroSubtitle: "Coffee machine sourcing, free delivery and installation in Lahore and Islamabad, barista training and technical support for cafés, offices and homes across Pakistan.", 
     heroImage: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=80&w=1600", 
-    section1Title: "Wholesale Partner", 
-    section1Text: "Consistency is key to keeping your customers coming back. We offer tailored wholesale programs.", 
+    section1Title: "Café & Business Equipment", 
+    section1Text: "Opening or upgrading a café, restaurant or office? We help you choose the right espresso machine, grinder and barista tools for your volume and budget, with free delivery and installation in Lahore and Islamabad.", 
     section1Image: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&q=80&w=800",
-    section1List: ["Custom Roasting Profiles", "Volume Discounts", "Reliable Logistics"],
+    section1List: ["Free Delivery & Installation in Lahore and Islamabad", "Machine Selection & Setup", "Volume Pricing for Businesses"],
     section2Title: "Barista Training", 
     section2Text: "Empower your staff with the knowledge and skills to pull the perfect shot every time.", 
     section2Image: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&q=80&w=800", 
-    section3Title: "Tech Support", 
-    section3Text: "Minimizing downtime is crucial. Our certified technicians are just a call away.", 
+    section3Title: "Technical Support & Servicing", 
+    section3Text: "Minimising downtime is crucial. Our technicians help with installation, descaling, servicing and repairs for espresso and commercial coffee machines.", 
     section3Image: "https://images.unsplash.com/photo-1522923985141-860e65383563?auto=format&fit=crop&q=80&w=800" 
   },
   about: { 
@@ -86,17 +91,17 @@ const defaultSiteContent: SiteContent = {
     heroSubtitle: "Every cup tells a story. Ours began with a simple love for the craft.", 
     heroImage: "https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&q=80&w=1600", 
     storyTitle: "Our Origins", 
-    storyText: "Started as a passion project, Coffee Machines Hub has grown into a premier destination for coffee enthusiasts.", 
-    values: [{ title: "Quality", text: "We never compromise on the quality of our machines or beans." }] 
+    storyText: "Coffee Machines Hub is a Lahore-based coffee machine specialist supplying espresso machines, commercial coffee machines, grinders and barista equipment to homes, offices and cafés across Pakistan.", 
+    values: [{ title: "Quality", text: "We never compromise on the quality of our machines and equipment." }] 
   },
   contact: { 
-    address: "Lahore, Pakistan", 
+    address: "G-22, City Star Shopping Centre, Model Town Link Rd, Lahore, Pakistan", 
     email: "info@coffeemachineshub.com", 
-    phone: "03104811010", 
+    phone: "+923104811011", 
     faqs: FAQS 
   },
   footer: { 
-    description: "Purveyors of the finest coffee gear and sustainably sourced beans.",
+    description: "Espresso machines, commercial coffee machines, grinders and barista equipment, with technical support in Lahore and across Pakistan.",
     companyLinks: [
       { label: "Our Story", href: "/about" },
       { label: "Services", href: "/services" },
@@ -111,13 +116,51 @@ const defaultSiteContent: SiteContent = {
     ]
   },
   socials: { 
-    instagram: "https://instagram.com", 
-    facebook: "https://facebook.com", 
-    youtube: "https://youtube.com", 
-    twitter: "https://twitter.com" 
+    instagram: "", 
+    facebook: "", 
+    youtube: "", 
+    twitter: "" 
   },
   team: []
 };
+
+// Coffee Machines Hub does not sell coffee beans. Saved CMS text (Admin > Content)
+// may still contain old bean/roast copy; fall back to the default for any such
+// field so it never reaches customers or search engines.
+const UNWANTED_COPY = /\b(beans?|roast(ed|ing|s)?|arabica|robusta)\b/i;
+
+const scrubUnwantedCopy = (value: any, fallback: any): any => {
+  if (typeof value === 'string') return UNWANTED_COPY.test(value) ? fallback : value;
+  if (Array.isArray(value)) {
+    if (value.every(v => typeof v === 'string')) {
+      const kept = value.filter(v => !UNWANTED_COPY.test(v));
+      return kept.length > 0 ? kept : fallback;
+    }
+    return value.map((v, i) => scrubUnwantedCopy(v, Array.isArray(fallback) ? fallback[i] : undefined));
+  }
+  if (value && typeof value === 'object') {
+    const out: any = { ...value };
+    Object.keys(out).forEach(k => {
+      out[k] = scrubUnwantedCopy(out[k], fallback && typeof fallback === 'object' ? fallback[k] : undefined);
+      if (out[k] === undefined) delete out[k];
+    });
+    return out;
+  }
+  return value;
+};
+
+const mergeContentSection = (key: string, current: any, data: any) =>
+  ({ ...current, ...scrubUnwantedCopy(data, (defaultSiteContent as any)[key]) });
+
+// Supabase auth calls can hang if the auth lock is held; never wait forever.
+const withTimeout = <T,>(p: PromiseLike<T>, ms: number, message: string): Promise<T> =>
+  new Promise<T>((resolve, reject) => {
+    const t = setTimeout(() => reject(new Error(message)), ms);
+    Promise.resolve(p).then(
+      v => { clearTimeout(t); resolve(v); },
+      e => { clearTimeout(t); reject(e); }
+    );
+  });
 
 const StoreContext = createContext<StoreContextType | undefined>(undefined);
 
@@ -174,7 +217,7 @@ export const StoreProvider = ({ children }: { children?: React.ReactNode }) => {
                     if (key === 'navigation') {
                         if (data.categories) setCategoriesState(data.categories);
                     } else {
-                        newContent[key] = { ...newContent[key], ...data };
+                        newContent[key] = mergeContentSection(key, newContent[key], data);
                     }
                 });
                 setSiteContent(newContent);
@@ -248,7 +291,7 @@ export const StoreProvider = ({ children }: { children?: React.ReactNode }) => {
             if (key === 'navigation') {
                 if (data.categories) setCategoriesState(data.categories);
             } else {
-                setSiteContent(prev => ({ ...prev, [key]: { ...prev[key as keyof SiteContent], ...data } }));
+                setSiteContent(prev => ({ ...prev, [key]: mergeContentSection(key, prev[key as keyof SiteContent], data) }));
             }
         })
         .subscribe();
@@ -258,19 +301,40 @@ export const StoreProvider = ({ children }: { children?: React.ReactNode }) => {
     };
   }, []);
 
+  // Load (or create) the profile row for a signed-in auth user.
+  const loadProfile = async (authUser: { id: string; email?: string; user_metadata?: any }): Promise<User | null> => {
+    const { data: userData, error } = await supabase.from('users').select('*').eq('id', authUser.id).single();
+    if (userData && !error) {
+      const u = { ...userData } as User;
+      setCurrentUser(u);
+      if (Array.isArray(userData.cart)) setCart(userData.cart);
+      return u;
+    }
+    if (error && error.code === 'PGRST116') {
+      const newUser: User = {
+        id: authUser.id,
+        email: authUser.email || '',
+        name: authUser.user_metadata?.full_name || authUser.email?.split('@')[0] || 'User',
+        role: 'customer',
+        wishlist: [],
+        cart: []
+      };
+      const { error: upsertError } = await supabase.from('users').upsert(newUser);
+      if (upsertError) console.error("Profile create error:", upsertError);
+      setCurrentUser(newUser);
+      return newUser;
+    }
+    if (error) console.error("Profile load error:", error);
+    return null;
+  };
+
   useEffect(() => {
     let mounted = true;
-    
+
     const initSession = async () => {
         try {
-            const { data: { session } } = await supabase.auth.getSession();
-            if (session?.user && mounted) {
-                const { data: userData, error } = await supabase.from('users').select('*').eq('id', session.user.id).single();
-                if (userData && !error && mounted) {
-                    setCurrentUser({ ...userData } as User);
-                    if (userData.cart && Array.isArray(userData.cart)) setCart(userData.cart);
-                }
-            }
+            const { data: { session } } = await withTimeout(supabase.auth.getSession(), 8000, 'Session check timed out');
+            if (session?.user && mounted) await loadProfile(session.user);
         } catch (err) {
             console.error("Initial Session Error:", err);
         } finally {
@@ -280,31 +344,17 @@ export const StoreProvider = ({ children }: { children?: React.ReactNode }) => {
 
     initSession();
 
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, session) => {
+    // IMPORTANT: this callback must stay synchronous. Awaiting Supabase calls
+    // inside onAuthStateChange holds the auth lock, which made
+    // signInWithPassword() resolve on the server (HTTP 200) but never return in
+    // the browser, leaving the admin login spinner stuck. Defer the work.
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
         if (event === 'SIGNED_IN' && session?.user) {
-            try {
-                const { data: userData, error } = await supabase.from('users').select('*').eq('id', session.user.id).single();
-                
-                if (userData && !error) {
-                    if (mounted) {
-                        setCurrentUser({ ...userData } as User);
-                        if (userData.cart && Array.isArray(userData.cart)) setCart(userData.cart);
-                    }
-                } else if (error && error.code === 'PGRST116') {
-                    const newUser: User = {
-                        id: session.user.id,
-                        email: session.user.email || '',
-                        name: session.user.user_metadata?.full_name || session.user.email?.split('@')[0] || 'User',
-                        role: 'customer',
-                        wishlist: [],
-                        cart: []
-                    };
-                    await supabase.from('users').upsert(newUser);
-                    if (mounted) setCurrentUser(newUser);
-                }
-            } catch (err) {
-                console.error("Auth Change Error:", err);
-            }
+            const authUser = session.user;
+            setTimeout(() => {
+                if (!mounted) return;
+                loadProfile(authUser).catch(err => console.error("Auth Change Error:", err));
+            }, 0);
         } else if (event === 'SIGNED_OUT') {
             if (mounted) {
                 setCurrentUser(null);
@@ -330,7 +380,7 @@ export const StoreProvider = ({ children }: { children?: React.ReactNode }) => {
     }
   }, [cart, currentUser]);
 
-  const wrapDbOp = async (op: Promise<any>, successMsg?: string) => {
+  const wrapDbOp = async (op: PromiseLike<{ error: any }>, successMsg?: string) => {
       try {
           const { error } = await op;
           if (error) throw error;
@@ -354,10 +404,31 @@ export const StoreProvider = ({ children }: { children?: React.ReactNode }) => {
   const updateCartQuantity = (id: string, d: number) => setCart(prev => prev.map(x => x.id === id ? { ...x, quantity: Math.max(1, x.quantity + d) } : x));
   const clearCart = () => setCart([]);
 
-  const login = async (e: string, p: string) => { 
-      const { error } = await supabase.auth.signInWithPassword({ email: e, password: p });
+  const login = async (e: string, p: string): Promise<User | null> => { 
+      const { data, error } = await withTimeout(
+          supabase.auth.signInWithPassword({ email: e, password: p }),
+          20000,
+          'Sign-in is taking too long. Please check your connection and try again.'
+      );
       if (error) throw error;
+      let profile: User | null = null;
+      if (data?.user) {
+          try {
+              profile = await withTimeout(loadProfile(data.user), 10000, 'Profile check timed out');
+          } catch (err) {
+              console.error("Profile check after login failed:", err);
+          }
+      }
+      setAuthLoaded(true);
       showToast("Welcome back!");
+      return profile;
+  };
+
+  const requestPasswordReset = async (e: string) => {
+      const { error } = await supabase.auth.resetPasswordForEmail(e, {
+          redirectTo: window.location.origin + '/login'
+      });
+      if (error) throw error;
   };
   
   const logout = async () => { 
@@ -488,8 +559,8 @@ export const StoreProvider = ({ children }: { children?: React.ReactNode }) => {
 
   return (
     <StoreContext.Provider value={{
-      products, categories, siteContent, currentUser, loading, cart,
-      login, register, logout, addToCart, removeFromCart, updateCartQuantity, clearCart,
+      products, categories, siteContent, currentUser, loading, dataLoading: !dataLoaded, cart,
+      login, requestPasswordReset, register, logout, addToCart, removeFromCart, updateCartQuantity, clearCart,
       createOrder, updateOrderStatus, addMessage, markMessageRead, deleteMessage, toggleWishlist, updateUserProfile, uploadFile,
       updateSiteContent, setCategories, blogPosts, 
       addBlogPost, updateBlogPost, removeBlogPost,

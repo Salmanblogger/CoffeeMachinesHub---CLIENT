@@ -1,7 +1,7 @@
 
 import React, { useEffect, Suspense, useRef, useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
-import { StoreProvider, useStore } from './context/StoreContext';
+import { StoreProvider } from './context/StoreContext';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import WhatsAppWidget from './components/WhatsAppWidget';
@@ -146,31 +146,11 @@ const LayoutWithHeaderFooter = ({ children }: { children?: React.ReactNode }) =>
   );
 };
 
+// The app shell (header, page, footer) renders immediately. There is no
+// full-screen loading splash any more: it hid all content from visitors and
+// search engines (Google indexed "Preparing your premium brewing experience...").
+// Pages show their own lightweight skeletons while Supabase data loads.
 const AppContent = () => {
-  const { loading } = useStore();
-
-  if (loading) {
-    return (
-      <div className="fixed inset-0 bg-nomad-paper z-[100] flex flex-col items-center justify-center p-6 text-center animate-fade-in">
-          <div className="relative w-24 h-24 mb-10">
-              <div className="absolute inset-0 border-t-2 border-nomad-gold rounded-full animate-spin"></div>
-              <div className="absolute inset-4 border-b-2 border-nomad-black rounded-full animate-spin-reverse opaicty-40"></div>
-              <div className="absolute inset-0 flex items-center justify-center">
-                  <span className="text-nomad-gold text-[10px] font-bold tracking-[0.3em] animate-pulse">HUB</span>
-              </div>
-          </div>
-          <h2 className="text-2xl font-serif font-medium text-nomad-black mb-3">Coffee Machines Hub</h2>
-          <p className="text-gray-400 text-xs font-bold uppercase tracking-[0.2em] max-w-xs leading-loose">
-              Preparing your premium <br/> brewing experience...
-          </p>
-          
-          <div className="absolute bottom-12 text-[8px] font-bold uppercase tracking-[0.4em] text-gray-300">
-              Direct Import • Quality Guaranteed
-          </div>
-      </div>
-    );
-  }
-
   return (
     <Router>
       <PageWrapper>

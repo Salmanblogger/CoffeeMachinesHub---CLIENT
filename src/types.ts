@@ -19,8 +19,6 @@ export interface Product {
   isFeatured?: boolean; 
   isRecommended?: boolean;
   subtitle?: string; 
-  roastLevel?: string;
-  origin?: string;
   description?: string;
   features?: Feature[];
 }
@@ -129,6 +127,7 @@ export interface SiteContent {
   };
   home: {
     brands: string[];
+    domesticBrands?: string[];
     collectionTitle: string;
     collectionSubtitle: string;
     featuredTitle: string;

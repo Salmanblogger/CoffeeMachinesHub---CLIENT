@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { MessageCircle } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { DEFAULT_PRODUCT_IMAGE } from '../constants';
+import { isPlayableVideo, whatsAppUrl } from '../utils/seo';
 
 interface ProductCardProps {
   product: Product;
@@ -16,6 +17,8 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, variant = 'simple' }
   const { siteContent } = useStore();
   const [imgSrc, setImgSrc] = useState(product.image || DEFAULT_PRODUCT_IMAGE);
   const [hoverImgSrc, setHoverImgSrc] = useState(product.hoverImage || product.image || DEFAULT_PRODUCT_IMAGE);
+
+  const hasVideo = isPlayableVideo(product.hoverVideo);
 
   const handleMouseEnter = () => {
     setIsHovered(true);
@@ -36,17 +39,9 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, variant = 'simple' }
     e.preventDefault();
     e.stopPropagation();
     
-    // Clean phone number: remove non-digits, ensure starts with country code if needed (default to PK 92)
-    let rawPhone = siteContent.contact.phone.replace(/[^0-9]/g, '') || '923104811010';
-    if (rawPhone.startsWith('0')) {
-      rawPhone = '92' + rawPhone.substring(1);
-    } else if (!rawPhone.startsWith('92') && rawPhone.length === 10) {
-      rawPhone = '92' + rawPhone;
-    }
-    
     const productUrl = `${window.location.origin}/product/${product.id}`;
     const message = `Hi, I'm interested in ${product.title}. What is the price? ${productUrl}`;
-    window.open(`https://wa.me/${rawPhone}?text=${encodeURIComponent(message)}`, '_blank');
+    window.open(whatsAppUrl(siteContent.contact?.phone, message), '_blank');
   };
 
   return (
@@ -70,11 +65,11 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, variant = 'simple' }
               alt={product.title}
               onError={() => setImgSrc(DEFAULT_PRODUCT_IMAGE)}
               loading="lazy"
-              className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] ${isHovered && (product.hoverImage || product.hoverVideo) ? 'opacity-0' : 'scale-100 group-hover:scale-110'}`}
+              className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] ${isHovered && (product.hoverImage || hasVideo) ? 'opacity-0' : 'scale-100 group-hover:scale-110'}`}
             />
             
             {/* Hover Video */}
-            {product.hoverVideo && (
+            {isPlayableVideo(product.hoverVideo) && (
                <video 
                  ref={videoRef}
                  src={product.hoverVideo}
@@ -86,10 +81,10 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, variant = 'simple' }
             )}
 
             {/* Hover Image (Fallback if no video, or if video fails to load) */}
-            {!product.hoverVideo && product.hoverImage && (
+            {!isPlayableVideo(product.hoverVideo) && product.hoverImage && (
               <img 
                   src={hoverImgSrc} 
-                  alt={`${product.title} alternate`}
+                  alt={`${product.title} - alternate view`}
                   onError={() => setHoverImgSrc(DEFAULT_PRODUCT_IMAGE)}
                   loading="lazy"
                   className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] ${isHovered ? 'opacity-100' : 'opacity-0'}`}

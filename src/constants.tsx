@@ -23,13 +23,13 @@ export const INITIAL_CATEGORIES = [
     title: 'Machines',
     items: ['Espresso Machines', 'Commercial Systems', 'Automatic', 'Manual Lever'],
     image: `https://images.unsplash.com/photo-1517686469429-8bdb88b9f907?${OPT}`,
-    video: 'https://videos.pexels.com/video-files/3053787/3053787-uhd_2560_1440_25fps.mp4'
+    video: ''
   },
   {
     title: 'Grinders',
     items: ['Domestic Grinders', 'Commercial Grinders', 'Burr Sets', 'Accessories'],
     image: `https://images.unsplash.com/photo-1618116523910-1840b2f69830?${OPT}`,
-    video: 'https://videos.pexels.com/video-files/4443026/4443026-uhd_2560_1440_25fps.mp4'
+    video: ''
   },
   {
     title: 'Blenders',
@@ -41,22 +41,35 @@ export const INITIAL_CATEGORIES = [
     title: 'Accessories',
     items: ['Barista Tools', 'Cleaning Supplies', 'Parts & Spares', 'Drinkware'],
     image: `https://images.unsplash.com/photo-1544655615-5654316d2e61?${OPT}`,
-    video: 'https://videos.pexels.com/video-files/6803738/6803738-uhd_2560_1440_25fps.mp4'
+    video: ''
   }
 ];
 
+// Commercial brands
 export const BRAND_LOGOS = [
-  'Technivorm', 'Bialetti', 'Gaggia', 'La Marzocco', 'Fellow', 'PUQpress', 'AeroPress',
-  'Toddy', 'Mahlkonig', 'Baratza', 'Hario', 'Nuova Simonelli', 'Commandante'
+  'La Marzocco', 'Nuova Simonelli', 'Victoria Arduino', 'Faema', 'Sanremo', 'Rancilio', 'Mahlkönig', 'Fiorenzato', 'PUQpress'
+];
+
+// Domestic (home) brands
+export const DOMESTIC_BRANDS = [
+  'Gaggia', 'Breville', 'De\'Longhi', 'Lelit', 'Rocket Espresso', 'Baratza'
 ];
 
 export const FAQS: FAQItem[] = [
   {
     question: 'How do I choose the right espresso machine?',
-    answer: 'Consider your daily volume, space, and whether you prefer manual control or automated convenience. Our team is available via WhatsApp for personalized advice.'
+    answer: 'Consider your daily volume, space, and whether you prefer manual control or automated convenience. Our team in Lahore is available on WhatsApp for personalised advice on home, office and commercial coffee machines.'
   },
   {
     question: 'Do you offer warranty on equipment?',
-    answer: 'Yes, all our machines come with a 1-year manufacturer warranty and lifetime technical support from our certified team.'
+    answer: 'Yes. Machines are covered by the warranty terms of each brand, and our technical team provides installation, servicing and after-sales support in Lahore and across Pakistan.'
+  },
+  {
+    question: 'Do you deliver coffee machines across Pakistan?',
+    answer: 'Yes. We deliver espresso machines, commercial coffee machines, grinders and barista equipment nationwide. Message us on WhatsApp for prices, stock and delivery times to your city.'
+  },
+  {
+    question: 'Where is Coffee Machines Hub located?',
+    answer: 'Our shop is at G-22, City Star Shopping Centre, Model Town Link Rd, Lahore, and is open daily from 11 AM to 11 PM.'
   }
 ];

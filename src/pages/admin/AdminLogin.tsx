@@ -2,8 +2,8 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useStore } from '../../context/StoreContext';
-import { supabase } from '../../supabase';
 import { Loader2, Lock, ShieldCheck, ArrowRight } from 'lucide-react';
+import { useSeo } from '../../utils/seo';
 
 const AdminLogin: React.FC = () => {
   const [email, setEmail] = useState('');
@@ -14,16 +14,13 @@ const AdminLogin: React.FC = () => {
   const { login, logout, currentUser } = useStore();
   const navigate = useNavigate();
 
+  useSeo({ title: 'Admin Portal', path: '/admin/login', noindex: true });
+
   // Handle Auth State Changes via effect
+  // Already signed in as admin (e.g. returning visitor): go straight to the dashboard.
   useEffect(() => {
-    if (currentUser) {
-      if (currentUser.role === 'admin') {
-        if (window.location.pathname === '/admin/login') {
-             navigate('/admin');
-        }
-      } else {
-        setError('Access Denied: You do not have administrator privileges.');
-      }
+    if (currentUser?.role === 'admin') {
+      navigate('/admin', { replace: true });
     }
   }, [currentUser, navigate]);
 
@@ -32,11 +29,19 @@ const AdminLogin: React.FC = () => {
     setIsSubmitting(true);
     setError('');
     try {
-      await login(email, password);
-      // Correct role check and redirection will be handled by the useEffect watching currentUser
+      const profile = await login(email, password);
+      if (profile?.role === 'admin') {
+        navigate('/admin', { replace: true });
+      } else if (profile) {
+        setError('Access denied: this account does not have administrator privileges.');
+        await logout().catch(() => {});
+      } else {
+        setError('Signed in, but your profile could not be loaded. Please try again.');
+      }
     } catch (err: any) {
       console.error(err);
-      setError('Invalid credentials.');
+      const msg = String(err?.message || '');
+      setError(/invalid login credentials/i.test(msg) ? 'Invalid email or password.' : (msg || 'Sign-in failed. Please try again.'));
     } finally {
       setIsSubmitting(false);
     }

@@ -1,10 +1,11 @@
 import React, { useRef, useState } from 'react';
 import { Product } from '../types';
 import { Link } from 'react-router-dom';
-import { MessageCircle } from 'lucide-react';
+import { MessageCircle, Tag } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { DEFAULT_PRODUCT_IMAGE } from '../constants';
 import { isPlayableVideo, whatsAppUrl } from '../utils/seo';
+import { isQuoteProduct } from '../data/defaultProducts';
 
 interface ProductCardProps {
   product: Product;
@@ -19,6 +20,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, variant = 'simple' }
   const [hoverImgSrc, setHoverImgSrc] = useState(product.hoverImage || product.image || DEFAULT_PRODUCT_IMAGE);
 
   const hasVideo = isPlayableVideo(product.hoverVideo);
+  const isQuote = isQuoteProduct(product);
 
   const handleMouseEnter = () => {
     setIsHovered(true);
@@ -105,13 +107,26 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, variant = 'simple' }
           <p className="text-xs text-gray-500 font-medium tracking-wide">{product.subtitle}</p>
         )}
         
-        <button 
-          onClick={handleWhatsAppClick}
-          className="flex items-center gap-2 text-xs font-bold text-green-600 pt-2 hover:text-green-700 transition-colors uppercase tracking-wider"
-        >
-          <MessageCircle size={16} />
-          WhatsApp for Price
-        </button>
+        {isQuote ? (
+          <div className="flex flex-wrap items-center gap-3 pt-2">
+            <span className="text-[10px] font-bold uppercase tracking-widest text-nomad-gold bg-nomad-gold/10 px-3 py-1.5 rounded-full">Price on Request</span>
+            <Link
+              to={`/product/${product.id}?tab=price`}
+              className="inline-flex items-center gap-2 bg-nomad-black text-white text-[11px] font-bold uppercase tracking-widest px-5 py-2.5 rounded-full hover:bg-nomad-gold transition-colors"
+            >
+              <Tag size={14} />
+              Get Price
+            </Link>
+          </div>
+        ) : (
+          <button 
+            onClick={handleWhatsAppClick}
+            className="flex items-center gap-2 text-xs font-bold text-green-600 pt-2 hover:text-green-700 transition-colors uppercase tracking-wider"
+          >
+            <MessageCircle size={16} />
+            WhatsApp for Price
+          </button>
+        )}
       </div>
     </div>
   );

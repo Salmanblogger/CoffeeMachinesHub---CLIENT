@@ -1,13 +1,18 @@
-import React, { useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import React, { useState, useEffect, useRef } from 'react';
+import { useParams, Link, useSearchParams } from 'react-router-dom';
 import { useStore } from '../context/StoreContext';
 import { 
   Heart, ShieldCheck, Coffee, CheckCircle, Star, 
-  Flame, MapPin, Droplet, Settings, Award, Cpu, Wifi, Layers, Thermometer, Box, ChevronDown, MessageCircle, ShoppingBag
+  Flame, MapPin, Droplet, Settings, Award, Cpu, Wifi, Layers, Thermometer, Box, ChevronDown, MessageCircle, ShoppingBag, Phone, Tag
 } from 'lucide-react';
 import ProductCard from '../components/ProductCard';
 import { Product, Feature } from '../types';
-import { useSeo, productLd, breadcrumbLd, truncate } from '../utils/seo';
+import { useSeo, productLd, breadcrumbLd, truncate, whatsAppUrl } from '../utils/seo';
+import { isQuoteProduct } from '../data/defaultProducts';
+
+const CMH_PHONE = '+923104811011';
+const CMH_SHOWROOM = 'G-22, City Star Shopping Centre, Model Town Link Rd, Lahore';
+type DetailTab = 'overview' | 'price';
 
 // Icon mapping for features
 const IconMap = {
@@ -33,6 +38,30 @@ const ProductDetail = () => {
   const [showToast, setShowToast] = useState(false);
   const [toastMessage, setToastMessage] = useState('');
   const [activeImage, setActiveImage] = useState('');
+  const [searchParams] = useSearchParams();
+  const tabParam = searchParams.get('tab');
+  const [activeTab, setActiveTab] = useState<DetailTab>(tabParam === 'price' ? 'price' : 'overview');
+  const tabsRef = useRef<HTMLDivElement>(null);
+
+  const scrollToTabs = () => {
+    window.setTimeout(() => tabsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+  };
+
+  // Open the Price tab straight from a ?tab=price link (e.g. the Get Price button on a product card).
+  useEffect(() => {
+    if (tabParam === 'price') {
+      setActiveTab('price');
+      if (product) scrollToTabs();
+    } else {
+      setActiveTab('overview');
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tabParam, id, !!product]);
+
+  const handleGetPrice = () => {
+    setActiveTab('price');
+    scrollToTabs();
+  };
 
   // Suggest similar products based on category, excluding current
   const relatedProducts = products
@@ -136,6 +165,10 @@ const ProductDetail = () => {
   };
 
   const features = getFeatures(product);
+  const isQuote = isQuoteProduct(product);
+  const quoteMessage = 'Hi Coffee Machines Hub, please share the current price and availability for the ' + product.title + '.';
+  const quoteUrl = whatsAppUrl(CMH_PHONE, quoteMessage);
+  const phoneHref = 'tel:' + CMH_PHONE;
 
   return (
     <div className="pt-28 md:pt-32 pb-20 animate-fade-in bg-nomad-paper min-h-screen">
@@ -207,10 +240,17 @@ const ProductDetail = () => {
                 <h1 className="text-3xl md:text-5xl lg:text-6xl font-serif font-medium mb-4 md:mb-6 text-nomad-black leading-none">{product.title}</h1>
                 
                 <div className="flex flex-wrap items-center gap-4 md:gap-6 mb-6 md:mb-8 border-b border-gray-100 pb-6 md:pb-8">
-                  <div className="flex items-center gap-2 text-base md:text-xl font-bold text-green-600 uppercase tracking-wider">
-                      <MessageCircle size={20} className="md:w-6 md:h-6" />
-                      WhatsApp for Price
-                  </div>
+                  {isQuote ? (
+                    <div className="flex items-center gap-2 text-base md:text-xl font-bold text-nomad-gold uppercase tracking-wider">
+                        <Tag size={20} className="md:w-6 md:h-6" />
+                        Price on Request
+                    </div>
+                  ) : (
+                    <div className="flex items-center gap-2 text-base md:text-xl font-bold text-green-600 uppercase tracking-wider">
+                        <MessageCircle size={20} className="md:w-6 md:h-6" />
+                        WhatsApp for Price
+                    </div>
+                  )}
                   {product.soldOut ? (
                        <span className="text-red-500 text-xs font-bold uppercase tracking-widest px-3 py-1 bg-red-50 rounded-full">Out of Stock</span>
                   ) : (
@@ -234,13 +274,23 @@ const ProductDetail = () => {
                 {!product.soldOut && (
                   <>
                     <div className="flex flex-col sm:flex-row gap-4 mb-8 md:mb-12">
-                        <button 
-                            onClick={handleAddToCart}
-                            className="flex-grow bg-nomad-black text-white py-4 md:py-5 rounded-full text-xs font-bold tracking-[0.2em] uppercase hover:bg-nomad-gold transition-all shadow-lg hover:shadow-xl hover:-translate-y-1 active:scale-95 duration-200 flex items-center justify-center gap-3"
-                        >
-                            <ShoppingBag size={20} />
-                            Add to Inquiry
-                        </button>
+                        {isQuote ? (
+                          <button 
+                              onClick={handleGetPrice}
+                              className="flex-grow bg-nomad-black text-white py-4 md:py-5 rounded-full text-xs font-bold tracking-[0.2em] uppercase hover:bg-nomad-gold transition-all shadow-lg hover:shadow-xl hover:-translate-y-1 active:scale-95 duration-200 flex items-center justify-center gap-3"
+                          >
+                              <Tag size={20} />
+                              Get Price
+                          </button>
+                        ) : (
+                          <button 
+                              onClick={handleAddToCart}
+                              className="flex-grow bg-nomad-black text-white py-4 md:py-5 rounded-full text-xs font-bold tracking-[0.2em] uppercase hover:bg-nomad-gold transition-all shadow-lg hover:shadow-xl hover:-translate-y-1 active:scale-95 duration-200 flex items-center justify-center gap-3"
+                          >
+                              <ShoppingBag size={20} />
+                              Add to Inquiry
+                          </button>
+                        )}
                         <button 
                             onClick={handleWishlistClick}
                             className={`w-full sm:w-14 h-14 py-4 sm:py-0 flex items-center justify-center border rounded-full transition-colors active:scale-95 ${
@@ -296,6 +346,107 @@ const ProductDetail = () => {
 
              </div>
           </div>
+        </div>
+
+        {/* Tabs: Overview & Specs / Price */}
+        <div ref={tabsRef} id="product-tabs" className="mb-16 md:mb-24 scroll-mt-28">
+          <div role="tablist" className="flex gap-2 border-b border-gray-200 mb-8 overflow-x-auto">
+            {([['overview', 'Overview & Specs'], ['price', 'Price']] as [DetailTab, string][]).map(([key, label]) => (
+              <button
+                key={key}
+                role="tab"
+                aria-selected={activeTab === key}
+                onClick={() => setActiveTab(key)}
+                className={`px-6 py-4 text-xs font-bold uppercase tracking-[0.2em] whitespace-nowrap border-b-2 -mb-px transition-colors ${activeTab === key ? 'border-nomad-gold text-nomad-black' : 'border-transparent text-gray-400 hover:text-nomad-black'}`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          {activeTab === 'overview' && (
+            <div role="tabpanel" className="grid lg:grid-cols-5 gap-8 lg:gap-12">
+              <div className="lg:col-span-3 space-y-6">
+                <h2 className="text-2xl md:text-3xl font-serif font-bold">{product.title} – Overview</h2>
+                {product.description && <p className="text-gray-600 leading-relaxed">{product.description}</p>}
+                {product.specs && product.specs.length > 0 && (
+                  <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden">
+                    <table className="w-full text-sm">
+                      <caption className="sr-only">{product.title} technical specifications</caption>
+                      <tbody>
+                        {product.specs.map(row => (
+                          <tr key={row.label} className="border-b border-gray-100 last:border-0 align-top">
+                            <th scope="row" className="text-left font-bold text-nomad-black px-5 py-3 w-2/5 bg-nomad-paper/40">{row.label}</th>
+                            <td className="px-5 py-3 text-gray-600">{row.value}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </div>
+              <div className="lg:col-span-2 space-y-6">
+                {product.pairings && product.pairings.length > 0 && (
+                  <div className="bg-white border border-gray-200 rounded-2xl p-6">
+                    <h3 className="font-serif font-bold text-xl mb-4">Recommended Commercial Pairings</h3>
+                    <ul className="space-y-3">
+                      {product.pairings.map(item => (
+                        <li key={item} className="flex gap-3 text-sm text-gray-600"><CheckCircle size={18} className="text-nomad-gold shrink-0 mt-0.5" />{item}</li>
+                      ))}
+                    </ul>
+                    <Link to="/shop" className="inline-block mt-5 text-xs font-bold uppercase tracking-widest text-nomad-gold border-b border-nomad-gold/40 pb-1">Browse all commercial equipment</Link>
+                  </div>
+                )}
+                {isQuote && (
+                  <button onClick={handleGetPrice} className="w-full bg-nomad-black text-white py-4 rounded-full text-xs font-bold tracking-[0.2em] uppercase hover:bg-nomad-gold transition-colors flex items-center justify-center gap-3">
+                    <Tag size={18} /> Get Price
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
+
+          {activeTab === 'price' && (
+            <div role="tabpanel" className="grid lg:grid-cols-5 gap-8 lg:gap-12">
+              <div className="lg:col-span-3 space-y-8">
+                <section className="bg-white border border-gray-200 rounded-2xl p-6 md:p-8">
+                  <span className="text-nomad-gold text-xs font-bold tracking-[0.2em] uppercase">Model &amp; Configuration</span>
+                  <h2 className="text-2xl md:text-3xl font-serif font-bold mt-2 mb-4">{product.title}</h2>
+                  <p className="text-gray-600 leading-relaxed mb-3">
+                    {isQuote ? 'Price on request. ' : ''}Configuration quoted: <strong>3-Group flagship</strong> (2-Group availability upon request). Commercial espresso machine pricing in Pakistan is quoted based on configuration, finish and the current import exchange rate, so we share a current written quote instead of a fixed list price.
+                  </p>
+                  {!isQuote && <p className="text-lg font-bold text-nomad-black">Indicative price: Rs. {product.price.toLocaleString()} <span className="text-xs font-normal text-gray-500">(confirm current price on WhatsApp)</span></p>}
+                </section>
+
+                <section className="bg-white border border-gray-200 rounded-2xl p-6 md:p-8">
+                  <h3 className="font-serif font-bold text-xl mb-5">What's Included with Coffee Machines Hub</h3>
+                  <ul className="space-y-4 text-gray-600">
+                    <li className="flex gap-3"><CheckCircle size={20} className="text-nomad-gold shrink-0 mt-0.5" /><span><strong className="text-nomad-black">Free Delivery &amp; Installation in Lahore and Islamabad</strong> (nationwide delivery and technician dispatch available across Pakistan)</span></li>
+                    <li className="flex gap-3"><CheckCircle size={20} className="text-nomad-gold shrink-0 mt-0.5" /><span>Pre-installation electrical, plumbing and water filtration consultation</span></li>
+                    <li className="flex gap-3"><CheckCircle size={20} className="text-nomad-gold shrink-0 mt-0.5" /><span>On-site pressure and temperature calibration plus barista handover</span></li>
+                    <li className="flex gap-3"><CheckCircle size={20} className="text-nomad-gold shrink-0 mt-0.5" /><span>Warranty coverage and ongoing technical support with genuine Italian spare parts</span></li>
+                  </ul>
+                </section>
+              </div>
+
+              <div className="lg:col-span-2">
+                <section className="bg-nomad-black text-white rounded-2xl p-6 md:p-8 lg:sticky lg:top-32">
+                  <h3 className="font-serif font-bold text-xl mb-2">How to Get Your Exact Quote</h3>
+                  <p className="text-sm text-gray-300 leading-relaxed mb-6">Message us the model and your café details and we will reply with the current price and availability.</p>
+                  <a href={quoteUrl} target="_blank" rel="noopener noreferrer" className="w-full bg-green-600 hover:bg-green-500 text-white py-4 rounded-full text-xs font-bold tracking-[0.15em] uppercase transition-colors flex items-center justify-center gap-3 mb-3">
+                    <MessageCircle size={18} /> Get Exact Price on WhatsApp
+                  </a>
+                  <a href={phoneHref} className="w-full border border-white/30 hover:border-nomad-gold hover:text-nomad-gold text-white py-4 rounded-full text-xs font-bold tracking-[0.15em] uppercase transition-colors flex items-center justify-center gap-3">
+                    <Phone size={18} /> Call {CMH_PHONE}
+                  </a>
+                  <div className="mt-6 pt-6 border-t border-white/10 flex gap-3 text-sm text-gray-300">
+                    <MapPin size={20} className="text-nomad-gold shrink-0 mt-0.5" />
+                    <p><strong className="text-white">Visit our showroom:</strong> {CMH_SHOWROOM}. Open daily 11 AM–11 PM.</p>
+                  </div>
+                </section>
+              </div>
+            </div>
+          )}
         </div>
 
         {/* You May Also Like */}

@@ -152,6 +152,8 @@ interface ProductLike {
   images?: string[];
   category?: string;
   price?: number;
+  priceOnRequest?: boolean;
+  brand?: string;
   soldOut?: boolean;
 }
 
@@ -167,11 +169,11 @@ export const productLd = (p: ProductLike) => {
     description: truncate(p.description || p.subtitle || p.title + ' available at Coffee Machines Hub, Lahore, Pakistan.', 500),
     sku: p.id,
     category: p.category,
-    brand: { '@type': 'Brand', name: SITE_NAME },
+    brand: { '@type': 'Brand', name: p.brand || SITE_NAME },
   };
   // Only publish an Offer when a real price is stored, so we never publish a
   // fake or zero price.
-  if (typeof p.price === 'number' && p.price > 0) {
+  if (!p.priceOnRequest && typeof p.price === 'number' && p.price > 0) {
     data.offers = {
       '@type': 'Offer',
       url,

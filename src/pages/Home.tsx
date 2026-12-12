@@ -8,6 +8,7 @@ import { ArrowRight, Search, Quote } from 'lucide-react';
 import { Product } from '../types';
 import { useSeo, DEFAULT_TITLE, DEFAULT_DESCRIPTION, isPlayableVideo, whatsAppUrl } from '../utils/seo';
 import { DEFAULT_BLOG_POSTS } from '../data/defaultBlogs';
+import { isQuoteProduct } from '../data/defaultProducts';
 
 const Home: React.FC = () => {
   const [heroSearch, setHeroSearch] = useState('');
@@ -287,7 +288,12 @@ const Home: React.FC = () => {
                                 </Link>
                                 <h3 className="text-sm md:text-lg font-bold font-serif mb-1 group-hover:text-nomad-gold transition-colors line-clamp-2">{product.title}</h3>
                                 <p className="text-nomad-gold text-[10px] md:text-sm uppercase tracking-wider mb-2">{product.category}</p>
-                                <Link to={`/product/${product.id}`} className="text-[10px] font-bold uppercase tracking-widest border-b border-nomad-gold/30 pb-1 hover:text-nomad-gold transition-colors">View Details</Link>
+                                <div className="flex flex-wrap items-center gap-3">
+                                  {isQuoteProduct(product) && (
+                                    <Link to={`/product/${product.id}?tab=price`} className="inline-flex items-center bg-nomad-gold text-white text-[10px] font-bold uppercase tracking-widest px-4 py-2 rounded-full hover:bg-white hover:text-nomad-black transition-colors">Get Price</Link>
+                                  )}
+                                  <Link to={`/product/${product.id}`} className="text-[10px] font-bold uppercase tracking-widest border-b border-nomad-gold/30 pb-1 hover:text-nomad-gold transition-colors">View Details</Link>
+                                </div>
                             </div>
                          </div>
                     ))}

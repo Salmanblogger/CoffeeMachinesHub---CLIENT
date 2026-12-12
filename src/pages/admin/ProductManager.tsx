@@ -28,7 +28,7 @@ const ICON_OPTIONS = [
 ];
 
 const ProductManager: React.FC = () => {
-  const { products, addProduct, updateProduct, removeProduct, categories, uploadFile } = useStore();
+  const { products, builtInProductIds, addProduct, updateProduct, removeProduct, categories, uploadFile } = useStore();
   const [searchTerm, setSearchTerm] = useState('');
   
   // Filtering
@@ -241,10 +241,11 @@ const ProductManager: React.FC = () => {
                             <td className="px-6 py-4"><img src={product.image} alt="" className="w-12 h-12 rounded-lg object-cover bg-gray-100 shadow-sm" /></td>
                             <td className="px-6 py-4">
                                 <div className="font-bold text-nomad-black">{product.title}</div>
-                                <div className="text-xs text-gray-400">Rs. {product.price.toLocaleString()}</div>
+                                <div className="text-xs text-gray-400">{product.price > 0 ? 'Rs. ' + product.price.toLocaleString() : 'Price on Request'}</div>
                             </td>
                             <td className="px-6 py-4 text-gray-500">{product.category}</td>
                             <td className="px-6 py-4">
+                                {builtInProductIds.includes(product.id) && <span className="bg-nomad-gold/15 text-nomad-gold px-2 py-1 rounded text-xs font-bold mr-2">Built-in</span>}
                                 {product.soldOut ? (
                                     <span className="bg-red-100 text-red-600 px-2 py-1 rounded text-xs font-bold">Sold Out</span>
                                 ) : (
@@ -253,8 +254,14 @@ const ProductManager: React.FC = () => {
                             </td>
                             <td className="px-6 py-4 text-right">
                                 <div className="flex justify-end gap-2">
-                                    <button onClick={() => handleOpenModal(product)} className="p-2 text-gray-400 hover:text-nomad-black"><Edit size={18} /></button>
-                                    <button onClick={() => { if(confirm('Delete?')) removeProduct(product.id) }} className="p-2 text-gray-400 hover:text-red-500"><Trash size={18} /></button>
+                                    {builtInProductIds.includes(product.id) ? (
+                                        <span className="text-xs text-gray-400 py-2" title="Built-in featured product. Add a product with the same name in Admin to replace it.">Built-in</span>
+                                    ) : (
+                                        <>
+                                            <button onClick={() => handleOpenModal(product)} className="p-2 text-gray-400 hover:text-nomad-black"><Edit size={18} /></button>
+                                            <button onClick={() => { if(confirm('Delete?')) removeProduct(product.id) }} className="p-2 text-gray-400 hover:text-red-500"><Trash size={18} /></button>
+                                        </>
+                                    )}
                                 </div>
                             </td>
                         </tr>

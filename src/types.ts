@@ -21,6 +21,13 @@ export interface Product {
   subtitle?: string; 
   description?: string;
   features?: Feature[];
+  /** Quote-based commercial machine: show Price on Request + Get Price instead of a price. */
+  priceOnRequest?: boolean;
+  brand?: string;
+  /** Technical specification rows shown in the Overview & Specs tab. */
+  specs?: { label: string; value: string }[];
+  /** Recommended commercial pairings (grinders, tampers, filtration). */
+  pairings?: string[];
 }
 
 export interface CartItem extends Product {

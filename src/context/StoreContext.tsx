@@ -2,12 +2,15 @@
 import React, { createContext, useContext, useState, useEffect, useMemo } from 'react';
 import { Product, BlogPost, Order, User, SiteContent, NavCategory, Testimonial, Message, CartItem } from '../types';
 import { DEFAULT_BLOG_POSTS } from '../data/defaultBlogs';
+import { DEFAULT_PRODUCTS, mergeWithDefaultProducts } from '../data/defaultProducts';
 import { BRAND_LOGOS, INITIAL_CATEGORIES, FAQS } from '../constants';
 import { supabase } from '../supabase';
 import { useToast } from './ToastContext';
 
 interface StoreContextType {
   products: Product[];
+  /** Ids of built-in products that are not (yet) saved in Supabase; the admin cannot edit these. */
+  builtInProductIds: string[];
   categories: NavCategory[];
   siteContent: SiteContent;
   currentUser: User | null;
@@ -183,7 +186,10 @@ const StoreContext = createContext<StoreContextType | undefined>(undefined);
 
 export const StoreProvider = ({ children }: { children?: React.ReactNode }) => {
   const { showToast } = useToast();
-  const [products, setProducts] = useState<Product[]>([]);
+  const [savedProducts, setProducts] = useState<Product[]>([]);
+  // Built-in featured machines + products saved in Supabase. Saved products win on matching id or name, so nothing is duplicated.
+  const products = useMemo<Product[]>(() => mergeWithDefaultProducts(savedProducts), [savedProducts]);
+  const builtInProductIds = useMemo<string[]>(() => { const have = new Set(products.map(p => p.id)); const saved = new Set(savedProducts.map(p => p.id)); return DEFAULT_PRODUCTS.filter(p => have.has(p.id) && !saved.has(p.id)).map(p => p.id); }, [products, savedProducts]);
   const [categories, setCategoriesState] = useState<NavCategory[]>(INITIAL_CATEGORIES);
   const [siteContent, setSiteContent] = useState<SiteContent>(defaultSiteContent);
   const [currentUser, setCurrentUser] = useState<User | null>(null);
@@ -583,7 +589,7 @@ export const StoreProvider = ({ children }: { children?: React.ReactNode }) => {
 
   return (
     <StoreContext.Provider value={{
-      products, categories, siteContent, currentUser, loading, dataLoading: !dataLoaded, cart,
+      products, builtInProductIds, categories, siteContent, currentUser, loading, dataLoading: !dataLoaded, cart,
       login, requestPasswordReset, register, logout, addToCart, removeFromCart, updateCartQuantity, clearCart,
       createOrder, updateOrderStatus, addMessage, markMessageRead, deleteMessage, toggleWishlist, updateUserProfile, uploadFile,
       updateSiteContent, setCategories, blogPosts, publishedBlogPosts,

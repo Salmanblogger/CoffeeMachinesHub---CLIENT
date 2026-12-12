@@ -4,6 +4,7 @@ import { useStore } from '../context/StoreContext';
 import { useSearchParams, Link, useParams } from 'react-router-dom';
 import { ChevronDown, SlidersHorizontal, X, Search, Check } from 'lucide-react';
 import { useSeo, breadcrumbLd } from '../utils/seo';
+import { SEO_ROUTES } from '../data/seoRoutes';
 
 type SortOption = 'featured' | 'newest' | 'price-low' | 'price-high';
 
@@ -23,10 +24,10 @@ const Shop: React.FC = () => {
   useSeo({
     title: categoryParam
       ? categoryParam + ' in Pakistan | Shop Coffee Machines Hub'
-      : 'Shop Coffee Machines in Pakistan | Espresso, Commercial & Grinders | Coffee Machines Hub',
+      : SEO_ROUTES.shop.title,
     description: categoryParam
       ? 'Browse ' + categoryParam + ' at Coffee Machines Hub, Lahore. Ask for prices and availability on WhatsApp, with delivery across Pakistan.'
-      : 'Shop espresso machines, automatic and commercial coffee machines, coffee grinders and barista accessories in Pakistan. Ask for prices on WhatsApp. Coffee Machines Hub, Lahore.',
+      : SEO_ROUTES.shop.description,
     // Filtered and search views all point at the main shop page to avoid duplicate URLs.
     path: '/shop',
     noindex: !!searchParam,
@@ -134,13 +135,13 @@ const Shop: React.FC = () => {
     if (searchParam) return `Results for "${searchParam}"`;
     if (collectionId && collectionId !== 'all') return collectionId.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
     if (categoryParam) return categoryParam;
-    return siteContent.shop?.heroTitle || 'All Products';
+    return siteContent.shop?.heroTitle || 'Espresso, Commercial & Home Coffee Machines';
   };
 
   const getPageSubtitle = () => {
       if (searchParam) return `Found ${filteredProducts.length} items matching your search.`;
       if (categoryParam) return `Browse our selection of ${categoryParam}.`;
-      return siteContent.shop?.heroSubtitle || "Espresso machines, commercial coffee machines, grinders and barista accessories for homes, offices and cafés in Pakistan.";
+      return siteContent.shop?.heroSubtitle || "Compare espresso machine prices in Pakistan: commercial machines from La Marzocco, Nuova Simonelli and Rancilio, home machines from Breville, De'Longhi and Gaggia, plus grinders. Free delivery & installation in Lahore and Islamabad.";
   };
 
   return (
@@ -154,7 +155,7 @@ const Shop: React.FC = () => {
 
         <div className="container mx-auto px-6 md:px-12 text-center md:text-left relative z-10">
            <h1 className="font-serif font-medium mb-4 md:mb-6">
-             <span className="block font-sans text-nomad-gold text-xs font-bold tracking-[0.3em] uppercase mb-4 md:mb-6 animate-slide-up">Coffee Machines in Pakistan</span>
+             <span className="block font-sans text-nomad-gold text-xs font-bold tracking-[0.3em] uppercase mb-4 md:mb-6 animate-slide-up">Buy Coffee Machines in Pakistan</span>
              <span className="block text-4xl md:text-6xl lg:text-7xl animate-slide-up leading-none" style={{ animationDelay: '0.1s' }}>{getPageTitle()}</span>
            </h1>
            <p className="text-gray-400 text-sm md:text-lg max-w-xl animate-slide-up font-light mx-auto md:mx-0 leading-relaxed" style={{ animationDelay: '0.2s' }}>

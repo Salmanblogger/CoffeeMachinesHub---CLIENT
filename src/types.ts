@@ -49,6 +49,11 @@ export interface BlogPost {
   image: string;
   author: string;
   sourceLink?: string;
+  /** Optional SEO fields used by the built-in guides. */
+  seoTitle?: string;
+  description?: string;
+  isoDate?: string;
+  keywords?: string;
 }
 
 export interface FAQItem {

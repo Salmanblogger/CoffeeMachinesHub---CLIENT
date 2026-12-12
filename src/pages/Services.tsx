@@ -2,7 +2,15 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { useStore } from '../context/StoreContext';
 import { Check } from 'lucide-react';
-import { useSeo, breadcrumbLd } from '../utils/seo';
+import { useSeo, breadcrumbLd, faqLd } from '../utils/seo';
+import { SEO_ROUTES } from '../data/seoRoutes';
+
+const SERVICE_FAQS = [
+  { question: 'Do you offer free delivery and installation for coffee machines?', answer: 'Yes. Coffee Machines Hub offers free delivery and installation in Lahore and Islamabad. We also support customers across Pakistan, including Karachi, with delivery and technical guidance.' },
+  { question: 'How often should I descale my espresso machine in Pakistan?', answer: 'Pakistani tap water is often hard. Unless you use a filter or softener, home machines usually need descaling every 2 to 4 weeks of regular use, and commercial machines need regular technician servicing. Always follow your machine manual.' },
+  { question: 'Can you help set up a commercial espresso machine for my café?', answer: 'Yes. We help you choose a machine and grinder for your daily volume, check power and plumbing, install the machine and train your baristas.' },
+  { question: 'Do you provide barista training in Lahore?', answer: 'Yes. We train café and office teams on dosing, tamping, milk steaming and daily machine care so every drink is consistent.' },
+];
 
 const Services: React.FC = () => {
   const { siteContent } = useStore();
@@ -12,11 +20,12 @@ const Services: React.FC = () => {
   const points = content.section1List || ["Free Delivery & Installation in Lahore and Islamabad", "Machine Selection & Setup", "Volume Pricing for Businesses"];
 
   useSeo({
-    title: 'Coffee Machine Installation, Repair & Barista Training in Lahore | Coffee Machines Hub',
-    description: 'Café equipment sourcing, coffee machine installation, servicing and repair, plus barista training in Lahore and across Pakistan from Coffee Machines Hub.',
+    title: SEO_ROUTES.services.title,
+    description: SEO_ROUTES.services.description,
     path: '/services',
     jsonLd: [
       breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Services', path: '/services' }]),
+      faqLd(SERVICE_FAQS),
       {
         '@context': 'https://schema.org',
         '@type': 'Service',
@@ -34,7 +43,7 @@ const Services: React.FC = () => {
       <div className="pt-32 md:pt-40 pb-12 md:pb-20 container mx-auto px-6 md:px-12 max-w-7xl">
         <div className="text-center mb-16 md:mb-32 fade-up">
             <h1 className="font-serif font-bold mb-6 md:mb-8 text-nomad-black">
-                <span className="block font-sans text-nomad-gold text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase mb-4 md:mb-6">Coffee Machine Installation, Support &amp; Barista Training</span>
+                <span className="block font-sans text-nomad-gold text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase mb-4 md:mb-6">Coffee Machine Repair, Installation &amp; Barista Training in Lahore</span>
                 <span className="block text-4xl md:text-7xl lg:text-8xl whitespace-pre-line leading-[0.9]">{content.heroTitle}</span>
             </h1>
             <p className="text-base md:text-2xl font-serif italic text-gray-500 max-w-2xl mx-auto leading-relaxed px-4">
@@ -140,6 +149,22 @@ const Services: React.FC = () => {
         </div>
 
       </div>
+
+      {/* FAQ: service and maintenance questions */}
+      <section className="container mx-auto px-6 md:px-12 max-w-4xl pb-24 md:pb-32">
+        <h2 className="text-3xl md:text-5xl font-serif font-bold text-nomad-black mb-8 md:mb-12">Coffee Machine Service &amp; Installation FAQs</h2>
+        <div className="space-y-6">
+          {SERVICE_FAQS.map(f => (
+            <div key={f.question} className="border-b border-nomad-black/10 pb-6">
+              <h3 className="text-lg md:text-xl font-serif font-bold text-nomad-black mb-2">{f.question}</h3>
+              <p className="text-gray-600 leading-relaxed">{f.answer}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-10 text-gray-600">
+          Read our guide to <Link to="/blogs/espresso-machine-water-filtration-descaling-pakistan" className="text-nomad-gold underline">descaling and water filtration for espresso machines in Pakistan</Link>, or <Link to="/contact" className="text-nomad-gold underline">contact us</Link> to book a technician.
+        </p>
+      </section>
     </div>
   );
 };

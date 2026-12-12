@@ -1,6 +1,7 @@
 
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useMemo } from 'react';
 import { Product, BlogPost, Order, User, SiteContent, NavCategory, Testimonial, Message, CartItem } from '../types';
+import { DEFAULT_BLOG_POSTS } from '../data/defaultBlogs';
 import { BRAND_LOGOS, DOMESTIC_BRANDS, INITIAL_CATEGORIES, FAQS } from '../constants';
 import { supabase } from '../supabase';
 import { useToast } from './ToastContext';
@@ -33,7 +34,10 @@ interface StoreContextType {
   uploadFile: (f: File, bucket: string) => Promise<string>;
   updateSiteContent: (s: keyof SiteContent, d: any) => Promise<void>;
   setCategories: (c: NavCategory[]) => Promise<void>;
+  /** Blog posts saved in Supabase (used by the admin Blog manager). */
   blogPosts: BlogPost[];
+  /** Built-in SEO guides merged with saved posts, without duplicates (used by /blogs). */
+  publishedBlogPosts: BlogPost[];
   addBlogPost: (b: BlogPost) => Promise<void>;
   updateBlogPost: (b: BlogPost) => Promise<void>;
   removeBlogPost: (id: string) => Promise<void>;
@@ -51,7 +55,7 @@ interface StoreContextType {
 const defaultSiteContent: SiteContent = {
   hero: { 
     title: "Coffee Machines Hub", 
-    subtitle: "Espresso machines, commercial coffee machines, grinders and barista equipment, with technical support in Lahore and across Pakistan.", 
+    subtitle: "Commercial coffee machines and home espresso machines from La Marzocco, Nuova Simonelli, Breville, De'Longhi and more, with free delivery and installation in Lahore and Islamabad.", 
     videoUrl: "", 
     buttonText: "Shop Now" 
   },
@@ -59,7 +63,7 @@ const defaultSiteContent: SiteContent = {
     brands: BRAND_LOGOS, 
     domesticBrands: DOMESTIC_BRANDS, 
     collectionTitle: "Collections", 
-    collectionSubtitle: "Curated Excellence", 
+    collectionSubtitle: "Shop Coffee Machines by Category", 
     featuredTitle: "Espresso & Commercial Coffee Machines", 
     favoritesTitle: "Essentials", 
     favoritesSubtitle: "Barista Equipment & Favourites", 
@@ -68,11 +72,11 @@ const defaultSiteContent: SiteContent = {
     trendingTags: ['Espresso Machines', 'Commercial', 'Grinders', 'Accessories']
   },
   shop: { 
-    heroTitle: "Coffee Machines & Equipment", 
-    heroSubtitle: "Espresso machines, commercial coffee machines, grinders and barista accessories for homes, offices and cafés in Pakistan." 
+    heroTitle: "Espresso, Commercial & Home Coffee Machines", 
+    heroSubtitle: "Compare espresso machine prices in Pakistan: commercial machines from La Marzocco, Nuova Simonelli and Rancilio, home machines from Breville, De'Longhi and Gaggia, plus grinders. Free delivery & installation in Lahore and Islamabad." 
   },
   services: { 
-    heroTitle: "Elevate Your \n Coffee Business", 
+    heroTitle: "Installation, Repair \n & Barista Training", 
     heroSubtitle: "Coffee machine sourcing, free delivery and installation in Lahore and Islamabad, barista training and technical support for cafés, offices and homes across Pakistan.", 
     heroImage: "/images/services-tech.jpg", 
     section1Title: "Café & Business Equipment", 
@@ -80,7 +84,7 @@ const defaultSiteContent: SiteContent = {
     section1Image: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&q=80&w=800",
     section1List: ["Free Delivery & Installation in Lahore and Islamabad", "Machine Selection & Setup", "Volume Pricing for Businesses"],
     section2Title: "Barista Training", 
-    section2Text: "Empower your staff with the knowledge and skills to pull the perfect shot every time.", 
+    section2Text: "Barista training in Lahore for your café or office team: dosing, tamping, milk steaming and daily machine care, so every shot is consistent.", 
     section2Image: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&q=80&w=800", 
     section3Title: "Technical Support & Servicing", 
     section3Text: "Minimising downtime is crucial. Our technicians help with installation, descaling, servicing and repairs for espresso and commercial coffee machines.", 
@@ -88,9 +92,9 @@ const defaultSiteContent: SiteContent = {
   },
   about: { 
     heroTitle: "The Pursuit of \n Excellence", 
-    heroSubtitle: "Every cup tells a story. Ours began with a simple love for the craft.", 
+    heroSubtitle: "Commercial and home espresso machines, grinders and barista equipment, supplied, installed and supported from our Model Town Link Road showroom in Lahore.", 
     heroImage: "/images/about-showroom.jpg", 
-    storyTitle: "Our Origins", 
+    storyTitle: "Your Coffee Machine Specialist in Lahore", 
     storyText: "Coffee Machines Hub is a Lahore-based coffee machine specialist supplying espresso machines, commercial coffee machines, grinders and barista equipment to homes, offices and cafés across Pakistan.", 
     values: [{ title: "Quality", text: "We never compromise on the quality of our machines and equipment." }] 
   },
@@ -185,6 +189,13 @@ export const StoreProvider = ({ children }: { children?: React.ReactNode }) => {
   const [siteContent, setSiteContent] = useState<SiteContent>(defaultSiteContent);
   const [currentUser, setCurrentUser] = useState<User | null>(null);
   const [blogPosts, setBlogPosts] = useState<BlogPost[]>([]);
+  // Built-in SEO guides + posts saved in Supabase. Saved posts win on matching id or title, so nothing is duplicated.
+  const publishedBlogPosts = useMemo<BlogPost[]>(() => {
+    const norm = (s: string) => (s || '').trim().toLowerCase();
+    const ids = new Set(blogPosts.map(p => p.id));
+    const titles = new Set(blogPosts.map(p => norm(p.title)));
+    return [...blogPosts, ...DEFAULT_BLOG_POSTS.filter(p => !ids.has(p.id) && !titles.has(norm(p.title)))];
+  }, [blogPosts]);
   const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
   const [messages, setMessages] = useState<Message[]>([]);
   const [orders, setOrders] = useState<Order[]>([]);
@@ -576,7 +587,7 @@ export const StoreProvider = ({ children }: { children?: React.ReactNode }) => {
       products, categories, siteContent, currentUser, loading, dataLoading: !dataLoaded, cart,
       login, requestPasswordReset, register, logout, addToCart, removeFromCart, updateCartQuantity, clearCart,
       createOrder, updateOrderStatus, addMessage, markMessageRead, deleteMessage, toggleWishlist, updateUserProfile, uploadFile,
-      updateSiteContent, setCategories, blogPosts, 
+      updateSiteContent, setCategories, blogPosts, publishedBlogPosts,
       addBlogPost, updateBlogPost, removeBlogPost,
       testimonials, addTestimonial, updateTestimonial, removeTestimonial,
       messages, orders,

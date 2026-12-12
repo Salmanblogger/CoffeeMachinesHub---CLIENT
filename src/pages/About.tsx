@@ -1,6 +1,7 @@
 import React from 'react';
 import { useStore } from '../context/StoreContext';
 import { useSeo, breadcrumbLd } from '../utils/seo';
+import { SEO_ROUTES } from '../data/seoRoutes';
 
 const About: React.FC = () => {
   const { siteContent } = useStore();
@@ -9,8 +10,8 @@ const About: React.FC = () => {
   const values = content.values || [];
 
   useSeo({
-    title: 'About Coffee Machines Hub | Coffee Machine Specialists in Lahore, Pakistan',
-    description: 'Coffee Machines Hub is a Lahore coffee machine specialist at City Star Shopping Centre, Model Town Link Road, supplying espresso and commercial coffee machines across Pakistan.',
+    title: SEO_ROUTES.about.title,
+    description: SEO_ROUTES.about.description,
     path: '/about',
     jsonLd: breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }]),
   });
@@ -22,7 +23,7 @@ const About: React.FC = () => {
       <div className="pt-32 md:pt-40 pb-12 md:pb-20 container mx-auto px-6 md:px-12 max-w-7xl">
         <div className="text-center mb-16 md:mb-32 fade-up">
             <h1 className="font-serif font-bold mb-6 md:mb-8 text-nomad-black">
-                <span className="block font-sans text-nomad-gold text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase mb-4 md:mb-6">About Coffee Machines Hub, Lahore</span>
+                <span className="block font-sans text-nomad-gold text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase mb-4 md:mb-6">Coffee Machine Supplier in Lahore, Pakistan</span>
                 <span className="block text-4xl md:text-7xl lg:text-9xl whitespace-pre-line leading-[0.9]">{content.heroTitle}</span>
             </h1>
             <div className="w-16 md:w-24 h-1 bg-nomad-gold mx-auto mb-6 md:mb-8 opacity-50"></div>
@@ -53,6 +54,9 @@ const About: React.FC = () => {
                    <p>{content.storyText}</p>
                    <p>
                        We believe great coffee starts with the right equipment. From helping you choose the right espresso or commercial coffee machine to installation, barista training and after-sales technical support, our mission is to keep homes, offices and cafés across Pakistan brewing reliably.
+                   </p>
+                   <p>
+                       <strong>Commercial brands:</strong> La Marzocco, Nuova Simonelli, Victoria Arduino, Faema, Sanremo, Rancilio, Mahlkönig, Fiorenzato and PUQpress. <strong>Domestic brands:</strong> Gaggia, Breville, De'Longhi, Lelit, Rocket Espresso and Baratza. Enjoy free delivery and installation in Lahore and Islamabad, and visit our showroom at G-22, City Star Shopping Centre, Model Town Link Road, Lahore.
                    </p>
                </div>
             </div>

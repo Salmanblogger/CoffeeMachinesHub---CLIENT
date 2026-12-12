@@ -3,13 +3,15 @@ import { Link } from 'react-router-dom';
 import { useStore } from '../context/StoreContext';
 import { ArrowRight } from 'lucide-react';
 import { useSeo, breadcrumbLd } from '../utils/seo';
+import { SEO_ROUTES } from '../data/seoRoutes';
+import { readTimeMinutes } from '../utils/readTime';
 
 const Blogs: React.FC = () => {
-  const { blogPosts, dataLoading } = useStore();
+  const { publishedBlogPosts: blogPosts, dataLoading } = useStore();
 
   useSeo({
-    title: 'Coffee Machine Guides & Buying Advice for Pakistan | Coffee Machines Hub Blog',
-    description: 'Coffee machine buying guides, espresso machine maintenance tips and café equipment advice for homes and businesses in Pakistan.',
+    title: SEO_ROUTES.blogs.title,
+    description: SEO_ROUTES.blogs.description,
     path: '/blogs',
     jsonLd: breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blogs' }]),
   });
@@ -21,12 +23,12 @@ const Blogs: React.FC = () => {
       <div className="pt-32 md:pt-40 pb-12 md:pb-20 container mx-auto px-6 md:px-12 max-w-7xl">
         <div className="text-center mb-16 md:mb-32 fade-up">
           <h1 className="font-serif font-bold mb-6 md:mb-8 text-nomad-black">
-            <span className="block font-sans text-nomad-gold text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase mb-4 md:mb-6">Coffee Machine Guides &amp; Buying Advice</span>
+            <span className="block font-sans text-nomad-gold text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase mb-4 md:mb-6">Coffee Machine Buying Guides &amp; Café Equipment Advice for Pakistan</span>
             <span className="block text-4xl md:text-7xl lg:text-9xl leading-[0.9]">The Journal</span>
           </h1>
           <div className="w-16 md:w-24 h-1 bg-nomad-gold mx-auto mb-6 md:mb-8 opacity-50"></div>
           <p className="text-base md:text-2xl font-serif italic text-gray-500 max-w-2xl mx-auto leading-relaxed px-4">
-            Coffee machine buying guides, maintenance tips and café equipment advice for Pakistan.
+            Commercial coffee machine prices, the best home espresso machines, grinders, water filtration and maintenance, written for buyers in Lahore, Islamabad, Karachi and across Pakistan.
           </p>
         </div>
 
@@ -72,6 +74,8 @@ const Blogs: React.FC = () => {
                         <span className="text-[10px] font-bold text-nomad-gold uppercase tracking-[0.2em]">Article</span>
                         <span className="w-1 h-1 bg-gray-300 rounded-full"></span>
                         <span className="text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em]">{post.author}</span>
+                        <span className="w-1 h-1 bg-gray-300 rounded-full"></span>
+                        <span className="text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em]">{readTimeMinutes(post.content)} min read</span>
                     </div>
                     
                     <h2 className="text-2xl md:text-3xl font-serif font-bold mb-3 md:mb-4 leading-tight text-nomad-black group-hover:text-nomad-gold transition-colors duration-300">

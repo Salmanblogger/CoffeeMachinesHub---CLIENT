@@ -1,17 +1,70 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useStore } from '../context/StoreContext';
-import { ArrowLeft, Loader2, Link as LinkIcon } from 'lucide-react';
-import { useSeo, breadcrumbLd, articleLd } from '../utils/seo';
+import { ArrowLeft, Loader2, Link as LinkIcon, ArrowRight } from 'lucide-react';
+import { readTimeMinutes } from '../utils/readTime';
+import { useSeo, breadcrumbLd, articleLd, whatsAppUrl } from '../utils/seo';
+
+// Inline [text](url) links. Internal paths use the SPA router.
+const renderInline = (text: string, keyPrefix: string): React.ReactNode[] => {
+  const nodes: React.ReactNode[] = [];
+  const re = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+  let last = 0;
+  let m: RegExpExecArray | null;
+  let i = 0;
+  while ((m = re.exec(text)) !== null) {
+    if (m.index > last) nodes.push(text.slice(last, m.index));
+    const [, label, href] = m;
+    const key = keyPrefix + '-' + i++;
+    nodes.push(
+      href.startsWith('/')
+        ? <Link key={key} to={href} className="text-nomad-gold underline underline-offset-2 hover:text-nomad-black">{label}</Link>
+        : <a key={key} href={href} target="_blank" rel="noopener noreferrer" className="text-nomad-gold underline underline-offset-2 hover:text-nomad-black">{label}</a>
+    );
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) nodes.push(text.slice(last));
+  return nodes;
+};
+
+// Content format: "## Heading", "- bullet", otherwise a paragraph (one block per line).
+const renderContent = (content: string): React.ReactNode[] => {
+  const out: React.ReactNode[] = [];
+  let bullets: string[] = [];
+  const flush = (idx: number) => {
+    if (bullets.length) {
+      out.push(
+        <ul key={'ul-' + idx} className="list-disc pl-6 mb-8 space-y-2">
+          {bullets.map((b, j) => <li key={j}>{renderInline(b, 'li-' + idx + '-' + j)}</li>)}
+        </ul>
+      );
+      bullets = [];
+    }
+  };
+  content.split('\n').forEach((raw, idx) => {
+    const line = raw.trim();
+    if (!line) return;
+    if (line.startsWith('- ')) { bullets.push(line.slice(2)); return; }
+    flush(idx);
+    if (line.startsWith('## ')) {
+      out.push(<h2 key={idx} className="text-2xl md:text-3xl font-serif font-bold text-nomad-black mt-12 mb-4 leading-tight">{line.slice(3)}</h2>);
+    } else {
+      out.push(<p key={idx} className="mb-6">{renderInline(line, 'p-' + idx)}</p>);
+    }
+  });
+  flush(content.split('\n').length);
+  return out;
+};
 
 const BlogPost: React.FC = () => {
   const { id } = useParams() as { id: string };
-  const { blogPosts, dataLoading } = useStore();
-  const post = blogPosts.find(p => p.id === id);
+  const { publishedBlogPosts, dataLoading } = useStore();
+  const post = publishedBlogPosts.find(p => p.id === id);
+  const related = publishedBlogPosts.filter(p => p.id !== id).slice(0, 3);
 
   useSeo(post ? {
-    title: post.title,
-    description: post.excerpt || post.title,
+    title: post.seoTitle || post.title,
+    description: post.description || post.excerpt || post.title,
     path: '/blogs/' + encodeURIComponent(post.id),
     image: post.image,
     type: 'article',
@@ -62,7 +115,7 @@ const BlogPost: React.FC = () => {
                 <ArrowLeft size={16} className="mr-2" /> Back to Journal
             </Link>
             
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-serif font-bold text-white mb-8 leading-tight drop-shadow-xl">
+            <h1 className="text-3xl md:text-5xl lg:text-6xl font-serif font-bold text-white mb-8 leading-tight drop-shadow-xl">
                 {post.title}
             </h1>
             
@@ -70,6 +123,8 @@ const BlogPost: React.FC = () => {
                  <span>{post.date}</span>
                  <span className="hidden md:block w-1 h-1 bg-white rounded-full"></span>
                  <span>By {post.author}</span>
+                 <span className="hidden md:block w-1 h-1 bg-white rounded-full"></span>
+                 <span>{readTimeMinutes(post.content)} min read</span>
             </div>
          </div>
       </div>
@@ -84,9 +139,7 @@ const BlogPost: React.FC = () => {
                     {post.excerpt}
                 </p>
             )}
-            {post.content.split('\n').map((paragraph, idx) => (
-              <p key={idx} className="mb-6 whitespace-pre-wrap">{paragraph}</p>
-            ))}
+            {renderContent(post.content)}
           </div>
 
           {post.sourceLink && (
@@ -96,6 +149,32 @@ const BlogPost: React.FC = () => {
                    <LinkIcon size={14} /> {post.sourceLink}
                 </a>
              </div>
+          )}
+
+          {/* Call to action */}
+          <div className="mt-12 rounded-3xl bg-nomad-paper p-8 md:p-10">
+            <h2 className="text-2xl font-serif font-bold text-nomad-black mb-3">Need help choosing a coffee machine?</h2>
+            <p className="text-gray-600 mb-6">Free delivery and installation in Lahore and Islamabad. Ask for current coffee machine prices, availability or a technician.</p>
+            <div className="flex flex-wrap gap-3">
+              <Link to="/shop" className="px-6 py-3 rounded-full bg-nomad-black text-white text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-nomad-gold transition-colors">Shop coffee machines</Link>
+              <Link to="/services" className="px-6 py-3 rounded-full border border-nomad-black/20 text-nomad-black text-[10px] font-bold uppercase tracking-[0.2em] hover:border-nomad-gold hover:text-nomad-gold transition-colors">Installation &amp; repair</Link>
+              <a href={whatsAppUrl('+923104811011', 'Hi Coffee Machines Hub, I read your guide "' + post.title + '" and need advice.')} target="_blank" rel="noreferrer" className="px-6 py-3 rounded-full border border-nomad-black/20 text-nomad-black text-[10px] font-bold uppercase tracking-[0.2em] hover:border-nomad-gold hover:text-nomad-gold transition-colors">WhatsApp +923104811011</a>
+            </div>
+          </div>
+
+          {related.length > 0 && (
+            <div className="mt-12">
+              <h2 className="text-sm font-bold uppercase tracking-[0.2em] text-nomad-black/60 mb-4">More coffee machine guides</h2>
+              <ul className="space-y-3">
+                {related.map(p => (
+                  <li key={p.id}>
+                    <Link to={'/blogs/' + p.id} className="group inline-flex items-start gap-2 font-serif text-lg text-nomad-black hover:text-nomad-gold transition-colors">
+                      <ArrowRight size={16} className="mt-1.5 shrink-0" /> {p.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           )}
           
           <div className="mt-16 pt-10 border-t border-gray-100 flex justify-between items-center">

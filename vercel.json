@@ -22,6 +22,26 @@
       "destination": "/contact.html"
     },
     {
+      "source": "/blogs/commercial-coffee-machine-price-in-pakistan",
+      "destination": "/blogs/commercial-coffee-machine-price-in-pakistan.html"
+    },
+    {
+      "source": "/blogs/best-espresso-machine-for-home-in-pakistan",
+      "destination": "/blogs/best-espresso-machine-for-home-in-pakistan.html"
+    },
+    {
+      "source": "/blogs/how-to-choose-coffee-machine-for-cafe-in-pakistan",
+      "destination": "/blogs/how-to-choose-coffee-machine-for-cafe-in-pakistan.html"
+    },
+    {
+      "source": "/blogs/espresso-machine-water-filtration-descaling-pakistan",
+      "destination": "/blogs/espresso-machine-water-filtration-descaling-pakistan.html"
+    },
+    {
+      "source": "/blogs/burr-grinder-vs-blade-grinder-pakistan",
+      "destination": "/blogs/burr-grinder-vs-blade-grinder-pakistan.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

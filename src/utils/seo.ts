@@ -1,12 +1,12 @@
 // Lightweight per-route SEO helper: title, description, canonical, Open Graph,
 // Twitter card, robots and JSON-LD. No dependencies.
 import { useEffect } from 'react';
+import { SEO_ROUTES } from '../data/seoRoutes';
 
 export const SITE_URL = 'https://www.coffeemachineshub.com';
 export const SITE_NAME = 'Coffee Machines Hub';
-export const DEFAULT_TITLE = 'Coffee Machines Hub | Espresso & Commercial Coffee Machines in Pakistan';
-export const DEFAULT_DESCRIPTION =
-  'Coffee Machines Hub, Lahore: espresso machines, commercial coffee machines, coffee grinders and barista equipment with installation and technical support across Pakistan.';
+export const DEFAULT_TITLE = SEO_ROUTES.home.title;
+export const DEFAULT_DESCRIPTION = SEO_ROUTES.home.description;
 export const DEFAULT_IMAGE =
   'https://www.coffeemachineshub.com/images/hero-machines.jpg';
 
@@ -184,12 +184,15 @@ export const productLd = (p: ProductLike) => {
   return data;
 };
 
-export const articleLd = (post: { id: string; title: string; excerpt?: string; image?: string; author?: string; date?: string }) => ({
+export const articleLd = (post: { id: string; title: string; excerpt?: string; image?: string; author?: string; date?: string; isoDate?: string }) => ({
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
   headline: post.title,
   description: truncate(post.excerpt || post.title, 300),
-  image: post.image ? [post.image] : undefined,
+  image: post.image ? [absoluteUrl(post.image)] : undefined,
+  datePublished: post.isoDate,
+  dateModified: post.isoDate,
+  inLanguage: 'en-PK',
   author: { '@type': 'Person', name: post.author || SITE_NAME },
   publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
   mainEntityOfPage: absoluteUrl('/blogs/' + encodeURIComponent(post.id)),

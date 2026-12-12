@@ -3,6 +3,7 @@ import { MapPin, Mail, Phone, Clock, Send, ChevronDown, Map } from 'lucide-react
 import { useStore } from '../context/StoreContext';
 import { useToast } from '../context/ToastContext';
 import { useSeo, breadcrumbLd, faqLd, whatsAppUrl } from '../utils/seo';
+import { SEO_ROUTES } from '../data/seoRoutes';
 
 const Contact: React.FC = () => {
   const { siteContent, addMessage } = useStore();
@@ -18,8 +19,8 @@ const Contact: React.FC = () => {
   const faqs = siteContent.contact.faqs || [];
 
   useSeo({
-    title: 'Contact Coffee Machines Hub | Coffee Machine Shop in Model Town Link Rd, Lahore',
-    description: 'Visit Coffee Machines Hub at G-22, City Star Shopping Centre, Model Town Link Rd, Lahore (open daily 11 AM–11 PM) or message us on WhatsApp about coffee machines.',
+    title: SEO_ROUTES.contact.title,
+    description: SEO_ROUTES.contact.description,
     path: '/contact',
     jsonLd: [
       breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }]),
@@ -56,12 +57,12 @@ const Contact: React.FC = () => {
       <div className="pt-32 md:pt-40 pb-12 md:pb-20 container mx-auto px-6 md:px-12 max-w-7xl">
         <div className="text-center mb-16 md:mb-32 fade-up">
             <h1 className="font-serif font-bold mb-6 md:mb-8 text-nomad-black">
-                <span className="block font-sans text-nomad-gold text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase mb-4 md:mb-6">Contact Coffee Machines Hub, Lahore</span>
+                <span className="block font-sans text-nomad-gold text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase mb-4 md:mb-6">Coffee Machine Shop in Model Town Link Rd, Lahore</span>
                 <span className="block text-4xl md:text-7xl lg:text-9xl leading-[0.9]">Get In Touch</span>
             </h1>
             <div className="w-16 md:w-24 h-1 bg-nomad-gold mx-auto mb-6 md:mb-8 opacity-50"></div>
             <p className="text-base md:text-2xl font-serif italic text-gray-500 max-w-2xl mx-auto leading-relaxed px-4">
-                Questions about espresso machines, commercial coffee machines, servicing or prices? Visit our Lahore shop or message us on WhatsApp.
+                Questions about coffee machine prices, commercial or home espresso machines, repair or installation? Visit our Lahore showroom or message us on WhatsApp +923104811011.
             </p>
         </div>
 

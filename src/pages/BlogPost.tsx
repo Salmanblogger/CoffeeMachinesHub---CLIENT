@@ -1,78 +1,142 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useStore } from '../context/StoreContext';
-import { ArrowLeft, Loader2, Link as LinkIcon, ArrowRight } from 'lucide-react';
-import { readTimeMinutes } from '../utils/readTime';
-import { useSeo, breadcrumbLd, articleLd, whatsAppUrl } from '../utils/seo';
+import { ArrowLeft, Loader2, Link as LinkIcon, ArrowRight, Lightbulb, AlertTriangle, Info, ListOrdered, Clock } from 'lucide-react';
+import { useSeo, breadcrumbLd, articleLd, faqLd, absoluteUrl, whatsAppUrl } from '../utils/seo';
+import { parseBlocks, parseInline, tableOfContents, howToSteps, readTime, slugify, type Block, type InlineToken } from '../data/blogMarkup';
 
-// Inline [text](url) links. Internal paths use the SPA router.
-const renderInline = (text: string, keyPrefix: string): React.ReactNode[] => {
-  const nodes: React.ReactNode[] = [];
-  const re = /\[([^\]]+)\]\(([^)\s]+)\)/g;
-  let last = 0;
-  let m: RegExpExecArray | null;
-  let i = 0;
-  while ((m = re.exec(text)) !== null) {
-    if (m.index > last) nodes.push(text.slice(last, m.index));
-    const [, label, href] = m;
-    const key = keyPrefix + '-' + i++;
-    nodes.push(
-      href.startsWith('/')
-        ? <Link key={key} to={href} className="text-nomad-gold underline underline-offset-2 hover:text-nomad-black">{label}</Link>
-        : <a key={key} href={href} target="_blank" rel="noopener noreferrer" className="text-nomad-gold underline underline-offset-2 hover:text-nomad-black">{label}</a>
-    );
-    last = m.index + m[0].length;
-  }
-  if (last < text.length) nodes.push(text.slice(last));
-  return nodes;
-};
+// Content is parsed into blocks/tokens by src/data/blogMarkup.js and rendered as
+// React elements only (no dangerouslySetInnerHTML), so admin-authored posts cannot
+// inject HTML or javascript: links.
 
-// Content format: "## Heading", "- bullet", otherwise a paragraph (one block per line).
-const renderContent = (content: string): React.ReactNode[] => {
-  const out: React.ReactNode[] = [];
-  let bullets: string[] = [];
-  const flush = (idx: number) => {
-    if (bullets.length) {
-      out.push(
-        <ul key={'ul-' + idx} className="list-disc pl-6 mb-8 space-y-2">
-          {bullets.map((b, j) => <li key={j}>{renderInline(b, 'li-' + idx + '-' + j)}</li>)}
+const linkClass = 'text-nomad-gold font-semibold underline underline-offset-2 decoration-nomad-gold/40 hover:text-nomad-black hover:decoration-nomad-black';
+
+const Inline: React.FC<{ tokens: InlineToken[] }> = ({ tokens }) => (
+  <>
+    {tokens.map((tok, i) => {
+      if (tok.t === 'text') return <React.Fragment key={i}>{tok.v}</React.Fragment>;
+      if (tok.t === 'bold') return <strong key={i} className="font-bold text-nomad-black"><Inline tokens={tok.children} /></strong>;
+      if (tok.href.startsWith('/')) return <Link key={i} to={tok.href} className={linkClass}>{tok.label}</Link>;
+      if (tok.href.startsWith('#')) return <a key={i} href={tok.href} className={linkClass}>{tok.label}</a>;
+      return <a key={i} href={tok.href} target="_blank" rel="noopener noreferrer" className={linkClass}>{tok.label}</a>;
+    })}
+  </>
+);
+
+const Text: React.FC<{ text: string }> = ({ text }) => <Inline tokens={parseInline(text)} />;
+
+const CALLOUT_STYLES = {
+  tip: { box: 'bg-emerald-50 border-emerald-500 text-emerald-950', icon: <Lightbulb size={20} className="text-emerald-600 shrink-0 mt-0.5" /> },
+  warning: { box: 'bg-amber-50 border-amber-500 text-amber-950', icon: <AlertTriangle size={20} className="text-amber-600 shrink-0 mt-0.5" /> },
+  note: { box: 'bg-sky-50 border-sky-500 text-sky-950', icon: <Info size={20} className="text-sky-600 shrink-0 mt-0.5" /> },
+} as const;
+
+const renderBlock = (b: Block, idx: number): React.ReactNode => {
+  switch (b.type) {
+    case 'h2':
+      return <h2 key={idx} id={b.id} className="scroll-mt-28 text-2xl md:text-3xl font-serif font-bold text-nomad-black mt-14 mb-5 leading-tight"><Text text={b.text} /></h2>;
+    case 'h3':
+      return <h3 key={idx} id={b.id} className="scroll-mt-28 text-xl md:text-2xl font-serif font-bold text-nomad-black mt-10 mb-3 leading-snug"><Text text={b.text} /></h3>;
+    case 'ul':
+      return (
+        <ul key={idx} className="mb-8 space-y-3">
+          {b.items.map((item, j) => (
+            <li key={j} className="flex gap-3 leading-relaxed">
+              <span className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-nomad-gold" aria-hidden="true"></span>
+              <span><Text text={item} /></span>
+            </li>
+          ))}
         </ul>
       );
-      bullets = [];
+    case 'ol':
+      return (
+        <ol key={idx} className="mb-10 space-y-4">
+          {b.items.map((item, j) => (
+            <li key={j} className="flex gap-4 rounded-2xl border border-gray-100 bg-nomad-paper/60 p-4 md:p-5">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-nomad-black text-sm font-bold text-white" aria-hidden="true">{j + 1}</span>
+              <div className="leading-relaxed pt-1">
+                {item.title && <span className="block font-bold text-nomad-black mb-1"><Text text={item.title} /></span>}
+                {item.text && <span><Text text={item.text} /></span>}
+              </div>
+            </li>
+          ))}
+        </ol>
+      );
+    case 'table':
+      return (
+        <div key={idx} className="mb-10 -mx-2 md:mx-0 overflow-x-auto rounded-2xl border border-gray-200 shadow-sm" role="region" aria-label="Comparison table" tabIndex={0}>
+          <table className="w-full min-w-[560px] border-collapse text-left text-sm md:text-base">
+            <thead className="bg-nomad-black text-white">
+              <tr>{b.head.map((h, j) => <th key={j} scope="col" className="px-4 py-3 font-semibold whitespace-nowrap"><Text text={h} /></th>)}</tr>
+            </thead>
+            <tbody>
+              {b.rows.map((row, r) => (
+                <tr key={r} className={r % 2 ? 'bg-nomad-paper/60' : 'bg-white'}>
+                  {row.map((cell, c) => <td key={c} className={'px-4 py-3 align-top border-t border-gray-100 leading-snug ' + (c === 0 ? 'font-semibold text-nomad-black' : '')}><Text text={cell} /></td>)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+    case 'callout': {
+      const s = CALLOUT_STYLES[b.variant];
+      return (
+        <aside key={idx} className={'mb-8 flex gap-3 rounded-2xl border-l-4 p-5 leading-relaxed ' + s.box} role="note">
+          {s.icon}
+          <p className="m-0">{b.label && <strong className="font-bold">{b.label}: </strong>}<Text text={b.text} /></p>
+        </aside>
+      );
     }
-  };
-  content.split('\n').forEach((raw, idx) => {
-    const line = raw.trim();
-    if (!line) return;
-    if (line.startsWith('- ')) { bullets.push(line.slice(2)); return; }
-    flush(idx);
-    if (line.startsWith('## ')) {
-      out.push(<h2 key={idx} className="text-2xl md:text-3xl font-serif font-bold text-nomad-black mt-12 mb-4 leading-tight">{line.slice(3)}</h2>);
-    } else {
-      out.push(<p key={idx} className="mb-6">{renderInline(line, 'p-' + idx)}</p>);
-    }
-  });
-  flush(content.split('\n').length);
-  return out;
+    default:
+      return <p key={idx} className="mb-6 leading-loose"><Text text={b.text} /></p>;
+  }
 };
 
 const BlogPost: React.FC = () => {
   const { id } = useParams() as { id: string };
   const { publishedBlogPosts, dataLoading } = useStore();
   const post = publishedBlogPosts.find(p => p.id === id);
-  const related = publishedBlogPosts.filter(p => p.id !== id).slice(0, 3);
+  const related = publishedBlogPosts.filter(p => p.id !== id).slice(0, 4);
+
+  const blocks = useMemo(() => parseBlocks(post?.content || ''), [post?.content]);
+  const toc = useMemo(() => tableOfContents(blocks), [blocks]);
+  const minutes = post ? readTime(post.content) : 1;
+  const hasFaqHeading = blocks.some(b => b.type === 'h2' && /frequently asked questions/i.test(b.text));
+  const path = post ? '/blogs/' + encodeURIComponent(post.id) : '/blogs/' + id;
+
+  const jsonLd = useMemo(() => {
+    if (!post) return undefined;
+    const ld: Record<string, unknown>[] = [
+      articleLd(post),
+      breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blogs' }, { name: post.title, path }]),
+    ];
+    if (post.howTo) {
+      const steps = howToSteps(blocks, post.howTo.section);
+      if (steps.length) {
+        const anchor = post.howTo.section ? '#' + slugify(post.howTo.section) : '';
+        ld.push({
+          '@context': 'https://schema.org',
+          '@type': 'HowTo',
+          name: post.howTo.name,
+          ...(post.howTo.totalTime ? { totalTime: post.howTo.totalTime } : {}),
+          image: absoluteUrl(post.image),
+          step: steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.name, text: s.text, url: absoluteUrl(path) + anchor })),
+        });
+      }
+    }
+    if (post.faq && post.faq.length) ld.push(faqLd(post.faq));
+    return ld;
+  }, [post, blocks, path]);
 
   useSeo(post ? {
     title: post.seoTitle || post.title,
     description: post.description || post.excerpt || post.title,
-    path: '/blogs/' + encodeURIComponent(post.id),
+    path,
     image: post.image,
     type: 'article',
-    jsonLd: [
-      articleLd(post),
-      breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blogs' }, { name: post.title, path: '/blogs/' + encodeURIComponent(post.id) }]),
-    ],
-  } : { title: 'Article', path: '/blogs/' + id, noindex: !dataLoading });
+    jsonLd,
+  } : { title: 'Article', path, noindex: !dataLoading });
 
   if (dataLoading && !post) {
       return (
@@ -93,59 +157,74 @@ const BlogPost: React.FC = () => {
 
   return (
     <div className="animate-fade-in bg-nomad-paper pb-20">
-      
-      {/* Hero Section with Image Behind Text */}
+
+      {/* Hero */}
       <div className="relative w-full h-[70vh] min-h-[500px] flex flex-col justify-center items-center text-center px-6">
-         
-         {/* Background Image */}
          <div className="absolute inset-0 overflow-hidden">
-            <img 
-                src={post.image} 
-                alt={post.title} 
-                className="w-full h-full object-cover"
-            />
-            {/* Gradient Overlay for Text Readability */}
-            <div className="absolute inset-0 bg-black/40"></div>
+            <img src={post.image} alt={post.title} className="w-full h-full object-cover" fetchPriority="high" decoding="async" />
+            <div className="absolute inset-0 bg-black/50"></div>
             <div className="absolute inset-0 bg-gradient-to-t from-nomad-paper via-transparent to-black/30"></div>
          </div>
-
-         {/* Hero Content */}
          <div className="relative z-10 max-w-4xl mx-auto pt-20 fade-up">
             <Link to="/blogs" className="inline-flex items-center text-white/80 hover:text-white mb-8 text-[10px] font-bold uppercase tracking-[0.2em] transition-colors border-b border-white/20 pb-1 hover:border-white">
                 <ArrowLeft size={16} className="mr-2" /> Back to Journal
             </Link>
-            
-            <h1 className="text-3xl md:text-5xl lg:text-6xl font-serif font-bold text-white mb-8 leading-tight drop-shadow-xl">
-                {post.title}
-            </h1>
-            
+            <h1 className="text-3xl md:text-5xl lg:text-6xl font-serif font-bold text-white mb-8 leading-tight drop-shadow-xl">{post.title}</h1>
             <div className="flex flex-col md:flex-row items-center justify-center gap-4 text-xs font-bold uppercase tracking-[0.2em] text-white/90">
                  <span>{post.date}</span>
                  <span className="hidden md:block w-1 h-1 bg-white rounded-full"></span>
                  <span>By {post.author}</span>
                  <span className="hidden md:block w-1 h-1 bg-white rounded-full"></span>
-                 <span>{readTimeMinutes(post.content)} min read</span>
+                 <span className="inline-flex items-center gap-1.5"><Clock size={14} /> {minutes} min read</span>
             </div>
          </div>
       </div>
 
-      {/* Content Section */}
+      {/* Content */}
       <div className="container mx-auto px-4 md:px-8 max-w-3xl -mt-20 relative z-20 fade-up" style={{ transitionDelay: '0.2s' }}>
-        <div className="bg-white p-8 md:p-16 rounded-[2.5rem] shadow-xl border border-gray-100">
-          
-          <div className="prose prose-lg max-w-none text-gray-700 leading-loose font-sans">
-            {post.excerpt && (
-                <p className="lead text-xl text-black font-serif italic mb-10">
-                    {post.excerpt}
+        <article className="bg-white p-6 sm:p-8 md:p-14 rounded-[2rem] md:rounded-[2.5rem] shadow-xl border border-gray-100">
+          <div className="max-w-none text-gray-700 font-sans text-base md:text-lg">
+            {post.excerpt && <p className="text-lg md:text-xl text-black font-serif italic mb-10 leading-relaxed">{post.excerpt}</p>}
+
+            {toc.length >= 4 && (
+              <nav aria-label="Table of contents" className="mb-12 rounded-2xl border border-nomad-gold/30 bg-nomad-paper p-5 md:p-7">
+                <p className="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-nomad-black">
+                  <ListOrdered size={16} className="text-nomad-gold" /> In this guide · {minutes} min read
                 </p>
+                <ol className="grid gap-2 text-sm md:text-base">
+                  {toc.map((t, i) => (
+                    <li key={t.id} className="flex gap-3">
+                      <span className="w-6 shrink-0 text-right font-bold text-nomad-gold">{i + 1}.</span>
+                      <a href={'#' + t.id} className="text-nomad-black hover:text-nomad-gold hover:underline underline-offset-2">{t.text}</a>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
             )}
-            {renderContent(post.content)}
+
+            {blocks.map(renderBlock)}
+
+            {post.faq && post.faq.length > 0 && !hasFaqHeading && (
+              <section aria-labelledby="faq-heading" className="mt-14">
+                <h2 id="faq-heading" className="text-2xl md:text-3xl font-serif font-bold text-nomad-black mb-5">Frequently asked questions</h2>
+                <div className="space-y-3">
+                  {post.faq.map((f, i) => (
+                    <details key={i} className="group rounded-2xl border border-gray-200 bg-nomad-paper/50 p-5 open:bg-white">
+                      <summary className="cursor-pointer list-none font-bold text-nomad-black flex justify-between gap-4">
+                        {f.question}<span className="text-nomad-gold transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+                      </summary>
+                      <p className="mt-3 leading-relaxed">{f.answer}</p>
+                    </details>
+                  ))}
+                </div>
+              </section>
+            )}
           </div>
 
-          {post.sourceLink && (
+          {post.sourceLink && /^https?:\/\//i.test(post.sourceLink) && (
              <div className="mt-8 border-t border-gray-100 pt-6">
                 <p className="text-xs font-bold uppercase text-gray-400 mb-2">Reference / Source</p>
-                <a href={post.sourceLink} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-nomad-gold hover:underline">
+                <a href={post.sourceLink} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-nomad-gold hover:underline break-all">
                    <LinkIcon size={14} /> {post.sourceLink}
                 </a>
              </div>
@@ -154,7 +233,7 @@ const BlogPost: React.FC = () => {
           {/* Call to action */}
           <div className="mt-12 rounded-3xl bg-nomad-paper p-8 md:p-10">
             <h2 className="text-2xl font-serif font-bold text-nomad-black mb-3">Need help choosing a coffee machine?</h2>
-            <p className="text-gray-600 mb-6">Free delivery and installation in Lahore and Islamabad. Ask for current coffee machine prices, availability or a technician.</p>
+            <p className="text-gray-600 mb-6">Free Delivery &amp; Installation in Lahore and Islamabad. Ask for current coffee machine prices, availability or a technician.</p>
             <div className="flex flex-wrap gap-3">
               <Link to="/shop" className="px-6 py-3 rounded-full bg-nomad-black text-white text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-nomad-gold transition-colors">Shop coffee machines</Link>
               <Link to="/services" className="px-6 py-3 rounded-full border border-nomad-black/20 text-nomad-black text-[10px] font-bold uppercase tracking-[0.2em] hover:border-nomad-gold hover:text-nomad-gold transition-colors">Installation &amp; repair</Link>
@@ -164,7 +243,7 @@ const BlogPost: React.FC = () => {
 
           {related.length > 0 && (
             <div className="mt-12">
-              <h2 className="text-sm font-bold uppercase tracking-[0.2em] text-nomad-black/60 mb-4">More coffee machine guides</h2>
+              <h2 className="text-sm font-bold uppercase tracking-[0.2em] text-nomad-black/60 mb-4">More coffee machine guides &amp; tutorials</h2>
               <ul className="space-y-3">
                 {related.map(p => (
                   <li key={p.id}>
@@ -176,16 +255,7 @@ const BlogPost: React.FC = () => {
               </ul>
             </div>
           )}
-          
-          <div className="mt-16 pt-10 border-t border-gray-100 flex justify-between items-center">
-             <div className="text-sm font-bold text-gray-500">Share this article</div>
-             <div className="flex gap-4">
-                 <button className="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center hover:bg-black hover:text-white hover:border-black transition-all">FB</button>
-                 <button className="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center hover:bg-black hover:text-white hover:border-black transition-all">TW</button>
-                 <button className="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center hover:bg-black hover:text-white hover:border-black transition-all">LI</button>
-             </div>
-          </div>
-        </div>
+        </article>
       </div>
     </div>
   );

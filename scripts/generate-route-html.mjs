@@ -10,6 +10,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { SEO_ROUTES } from '../src/data/seoRoutes.js';
 import { DEFAULT_BLOG_POSTS } from '../src/data/defaultBlogs.js';
+import { parseBlocks, parseInline, tableOfContents, howToSteps, readTime, countWords, slugify } from '../src/data/blogMarkup.js';
 
 const SITE = 'https://www.coffeemachineshub.com';
 const dist = resolve(process.cwd(), 'dist');
@@ -30,21 +31,33 @@ const replaceOrFail = (html, pattern, value, label) => {
   return html.replace(pattern, () => value);
 };
 
-const inline = (text) =>
-  escText(text).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, href) => '<a href="' + href.replace(/&amp;/g, '&amp;') + '">' + label + '</a>');
+const inlineHtml = (tokens) =>
+  tokens
+    .map((t) => {
+      if (t.t === 'text') return escText(t.v);
+      if (t.t === 'bold') return '<strong>' + inlineHtml(t.children) + '</strong>';
+      return '<a href="' + esc(t.href) + '"' + (/^https?:/i.test(t.href) ? ' rel="noopener noreferrer"' : '') + '>' + escText(t.label) + '</a>';
+    })
+    .join('');
+const inline = (text) => inlineHtml(parseInline(text));
 
+// Readable, crawlable HTML for the article body, built from the same parsed
+// blocks the React renderer uses (src/data/blogMarkup.js).
 const articleHtml = (content) => {
-  let html = '';
-  let list = [];
-  const flush = () => { if (list.length) { html += '<ul>' + list.map((li) => '<li>' + inline(li) + '</li>').join('') + '</ul>'; list = []; } };
-  for (const raw of content.split('\n')) {
-    const line = raw.trim();
-    if (!line) continue;
-    if (line.startsWith('- ')) { list.push(line.slice(2)); continue; }
-    flush();
-    html += line.startsWith('## ') ? '<h2>' + escText(line.slice(3)) + '</h2>' : '<p>' + inline(line) + '</p>';
+  const blocks = parseBlocks(content);
+  const toc = tableOfContents(blocks);
+  let html = '<p><strong>' + readTime(content) + ' min read</strong></p>';
+  if (toc.length >= 4) {
+    html += '<nav aria-label="Table of contents"><p><strong>In this guide</strong></p><ol>' + toc.map((t) => '<li><a href="#' + t.id + '">' + escText(t.text) + '</a></li>').join('') + '</ol></nav>';
   }
-  flush();
+  for (const b of blocks) {
+    if (b.type === 'h2' || b.type === 'h3') html += '<' + b.type + ' id="' + b.id + '">' + inline(b.text) + '</' + b.type + '>';
+    else if (b.type === 'ul') html += '<ul>' + b.items.map((li) => '<li>' + inline(li) + '</li>').join('') + '</ul>';
+    else if (b.type === 'ol') html += '<ol>' + b.items.map((li) => '<li>' + (li.title ? '<strong>' + inline(li.title) + ':</strong> ' : '') + inline(li.text) + '</li>').join('') + '</ol>';
+    else if (b.type === 'table') html += '<div style="overflow-x:auto"><table><thead><tr>' + b.head.map((h) => '<th>' + inline(h) + '</th>').join('') + '</tr></thead><tbody>' + b.rows.map((r) => '<tr>' + r.map((c) => '<td>' + inline(c) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
+    else if (b.type === 'callout') html += '<aside><p>' + (b.label ? '<strong>' + escText(b.label) + ':</strong> ' : '') + inline(b.text) + '</p></aside>';
+    else html += '<p>' + inline(b.text) + '</p>';
+  }
   return html;
 };
 
@@ -83,12 +96,30 @@ const build = ({ path, title, description, h1, bodyHtml, type = 'website', image
 
 for (const [key, r] of Object.entries(SEO_ROUTES)) {
   if (key === 'home') continue; // index.html itself is the home page
-  build({ path: r.path, title: r.title, description: r.description, h1: r.h1, bodyHtml: '<p>' + escText(r.intro) + '</p>', file: r.path.slice(1) + '.html' });
+  build({ path: r.path, title: r.title, description: r.description, h1: r.h1, bodyHtml: '<p>' + escText(r.intro) + '</p>' + (key === 'blogs' ? '<ul>' + DEFAULT_BLOG_POSTS.map((p) => '<li><a href="/blogs/' + p.id + '">' + escText(p.title) + '</a> – ' + escText(p.excerpt) + '</li>').join('') + '</ul>' : ''), file: r.path.slice(1) + '.html' });
 }
 
 const vercel = JSON.parse(readFileSync(resolve(process.cwd(), 'vercel.json'), 'utf8'));
 const sources = new Set((vercel.rewrites || []).map((r) => r.source));
 const sitemap = readFileSync(resolve(process.cwd(), 'public/sitemap.xml'), 'utf8');
+
+const blogJsonLd = (p, path, image) => {
+  const url = SITE + path;
+  const ld = [
+    { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.description || p.excerpt, image: [image], datePublished: p.isoDate, dateModified: p.isoDate, inLanguage: 'en-PK', keywords: p.keywords, wordCount: countWords(p.content), author: { '@type': 'Organization', name: p.author, url: SITE }, publisher: { '@type': 'Organization', name: 'Coffee Machines Hub', url: SITE, logo: { '@type': 'ImageObject', url: SITE + '/favicon.svg' } }, mainEntityOfPage: url },
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: SITE + '/blogs' }, { '@type': 'ListItem', position: 3, name: p.title, item: url }] },
+  ];
+  if (p.howTo) {
+    const steps = howToSteps(parseBlocks(p.content), p.howTo.section);
+    if (!steps.length) throw new Error('No HowTo steps found for ' + p.id + ' under "' + p.howTo.section + '"');
+    const anchor = p.howTo.section ? '#' + slugify(p.howTo.section) : '';
+    ld.push({ '@context': 'https://schema.org', '@type': 'HowTo', name: p.howTo.name, ...(p.howTo.totalTime ? { totalTime: p.howTo.totalTime } : {}), image, step: steps.map((st, i) => ({ '@type': 'HowToStep', position: i + 1, name: st.name, text: st.text, url: url + anchor })) });
+  }
+  if (p.faq && p.faq.length) {
+    ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faq.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) });
+  }
+  return ld;
+};
 
 for (const p of DEFAULT_BLOG_POSTS) {
   const path = '/blogs/' + p.id;
@@ -102,10 +133,7 @@ for (const p of DEFAULT_BLOG_POSTS) {
     h1: p.title,
     type: 'article',
     image,
-    jsonLd: [
-      { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.description || p.excerpt, image: [image], datePublished: p.isoDate, dateModified: p.isoDate, inLanguage: 'en-PK', author: { '@type': 'Person', name: p.author }, publisher: { '@type': 'Organization', name: 'Coffee Machines Hub', url: SITE }, mainEntityOfPage: SITE + path },
-      { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: SITE + '/blogs' }, { '@type': 'ListItem', position: 3, name: p.title, item: SITE + path }] },
-    ],
+    jsonLd: blogJsonLd(p, path, image),
     bodyHtml: '<p><em>' + escText(p.excerpt) + '</em></p>' + articleHtml(p.content),
     file: 'blogs/' + p.id + '.html',
   });

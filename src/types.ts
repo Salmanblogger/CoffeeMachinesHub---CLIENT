@@ -54,6 +54,10 @@ export interface BlogPost {
   description?: string;
   isoDate?: string;
   keywords?: string;
+  /** Optional HowTo structured data: name, ISO 8601 duration and the H2 heading whose numbered list holds the steps. */
+  howTo?: { name: string; totalTime?: string; section?: string };
+  /** Optional FAQ shown below the article and emitted as FAQPage JSON-LD. */
+  faq?: { question: string; answer: string }[];
 }
 
 export interface FAQItem {

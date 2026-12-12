@@ -42,6 +42,22 @@
       "destination": "/blogs/burr-grinder-vs-blade-grinder-pakistan.html"
     },
     {
+      "source": "/blogs/how-to-dial-in-espresso-machine-step-by-step-tutorial",
+      "destination": "/blogs/how-to-dial-in-espresso-machine-step-by-step-tutorial.html"
+    },
+    {
+      "source": "/blogs/espresso-machine-daily-cleaning-backflushing-tutorial",
+      "destination": "/blogs/espresso-machine-daily-cleaning-backflushing-tutorial.html"
+    },
+    {
+      "source": "/blogs/commercial-espresso-machine-installation-guide-pakistan",
+      "destination": "/blogs/commercial-espresso-machine-installation-guide-pakistan.html"
+    },
+    {
+      "source": "/blogs/how-to-dial-in-commercial-coffee-grinder-tutorial",
+      "destination": "/blogs/how-to-dial-in-commercial-coffee-grinder-tutorial.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

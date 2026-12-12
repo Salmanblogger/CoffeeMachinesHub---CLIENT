@@ -97,14 +97,14 @@ const Home: React.FC = () => {
                     <video 
                         autoPlay muted loop playsInline
                         className="w-full h-full object-cover brightness-[0.65]"
-                        poster="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=60&w=1200"
+                        poster="/images/hero-machines.jpg"
                     >
                         <source src={hero.videoUrl} type="video/mp4" />
                     </video>
                 ) : (
                     <img
-                        src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=60&w=1600"
-                        alt="Espresso machine brewing coffee at Coffee Machines Hub, Lahore"
+                        src="/images/hero-machines.jpg"
+                        alt="Commercial espresso machine and grinder at Coffee Machines Hub, Lahore"
                         className="w-full h-full object-cover brightness-[0.65]"
                     />
                 )}

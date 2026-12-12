@@ -8,7 +8,7 @@ export const DEFAULT_TITLE = 'Coffee Machines Hub | Espresso & Commercial Coffee
 export const DEFAULT_DESCRIPTION =
   'Coffee Machines Hub, Lahore: espresso machines, commercial coffee machines, coffee grinders and barista equipment with installation and technical support across Pakistan.';
 export const DEFAULT_IMAGE =
-  'https://images.unsplash.com/photo-1517686469429-8bdb88b9f907?auto=format&fit=crop&q=80&w=1200';
+  'https://www.coffeemachineshub.com/images/hero-machines.jpg';
 
 // Verified public business details (Google listing).
 export const BUSINESS = {

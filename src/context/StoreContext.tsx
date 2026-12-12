@@ -74,7 +74,7 @@ const defaultSiteContent: SiteContent = {
   services: { 
     heroTitle: "Elevate Your \n Coffee Business", 
     heroSubtitle: "Coffee machine sourcing, free delivery and installation in Lahore and Islamabad, barista training and technical support for cafés, offices and homes across Pakistan.", 
-    heroImage: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=80&w=1600", 
+    heroImage: "/images/services-tech.jpg", 
     section1Title: "Café & Business Equipment", 
     section1Text: "Opening or upgrading a café, restaurant or office? We help you choose the right espresso machine, grinder and barista tools for your volume and budget, with free delivery and installation in Lahore and Islamabad.", 
     section1Image: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&q=80&w=800",
@@ -89,7 +89,7 @@ const defaultSiteContent: SiteContent = {
   about: { 
     heroTitle: "The Pursuit of \n Excellence", 
     heroSubtitle: "Every cup tells a story. Ours began with a simple love for the craft.", 
-    heroImage: "https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&q=80&w=1600", 
+    heroImage: "/images/about-showroom.jpg", 
     storyTitle: "Our Origins", 
     storyText: "Coffee Machines Hub is a Lahore-based coffee machine specialist supplying espresso machines, commercial coffee machines, grinders and barista equipment to homes, offices and cafés across Pakistan.", 
     values: [{ title: "Quality", text: "We never compromise on the quality of our machines and equipment." }] 
@@ -149,8 +149,22 @@ const scrubUnwantedCopy = (value: any, fallback: any): any => {
   return value;
 };
 
-const mergeContentSection = (key: string, current: any, data: any) =>
-  ({ ...current, ...scrubUnwantedCopy(data, (defaultSiteContent as any)[key]) });
+// Saved CMS hero images may still point at the old cafe / roasted-bean stock photos.
+// Fall back to the equipment showroom defaults for those.
+const OLD_HERO_IMAGES = ['photo-1495474472287-4d71bcdd2085', 'photo-1447933601403-0c6688de566e'];
+const HERO_IMAGE_FALLBACKS: Record<string, string> = {
+  services: '/images/services-tech.jpg',
+  about: '/images/about-showroom.jpg',
+};
+
+const mergeContentSection = (key: string, current: any, data: any) => {
+  const merged = { ...current, ...scrubUnwantedCopy(data, (defaultSiteContent as any)[key]) };
+  const fallbackHero = HERO_IMAGE_FALLBACKS[key];
+  if (fallbackHero && typeof merged.heroImage === 'string' && OLD_HERO_IMAGES.some(id => merged.heroImage.includes(id))) {
+    merged.heroImage = fallbackHero;
+  }
+  return merged;
+};
 
 // Supabase auth calls can hang if the auth lock is held; never wait forever.
 const withTimeout = <T,>(p: PromiseLike<T>, ms: number, message: string): Promise<T> =>

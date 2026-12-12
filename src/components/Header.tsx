@@ -217,7 +217,7 @@ const Header: React.FC = () => {
                               <div className="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 group cursor-pointer hover:shadow-md transition-all duration-300" onClick={() => navigate('/shop')}>
                                   <div className="aspect-[4/3] rounded-xl overflow-hidden mb-4 relative">
                                       <img 
-                                        src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&q=80&w=600" 
+                                        src="/images/hero-machines.jpg" 
                                         alt="Professional espresso machine setup for a café or home coffee bar" 
                                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
                                       />

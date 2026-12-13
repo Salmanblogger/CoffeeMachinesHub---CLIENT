@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { BRANCH_MAPS } from '../data/branchMaps';
 import { useParams, Link, useSearchParams, Navigate } from 'react-router-dom';
 import { useStore } from '../context/StoreContext';
 import {
@@ -331,7 +332,10 @@ const ProductDetail = () => {
                     <Phone size={18} /> Call {PHONE}
                   </a>
                   <div className="mt-6 pt-6 border-t border-white/10 space-y-1 text-sm text-gray-300">
-                    {BRANCHES.map(b => <p key={b.name}><strong className="text-white">{b.name}:</strong> {b.address}</p>)}
+                    {BRANCHES.map(b => {
+                      const map = BRANCH_MAPS.find(m => m.name === b.name);
+                      return <p key={b.name}><strong className="text-white">{b.name}:</strong> {b.address}{map && <> · <a href={map.mapUrl} target="_blank" rel="noopener noreferrer" className="text-nomad-gold hover:text-white underline underline-offset-2">View on map</a></>}</p>;
+                    })}
                     <p>Open daily 11:00 AM – 11:00 PM.</p>
                   </div>
                 </section>

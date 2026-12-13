@@ -1,4 +1,5 @@
 import React from 'react';
+import { BRANCH_MAPS } from '../data/branchMaps';
 import { Link } from 'react-router-dom';
 import { useStore } from '../context/StoreContext';
 import { Check } from 'lucide-react';
@@ -164,6 +165,15 @@ const Services: React.FC = () => {
         <p className="mt-10 text-gray-600">
           Read our guide to <Link to="/blogs/espresso-machine-water-filtration-descaling-pakistan" className="text-nomad-gold underline">descaling and water filtration for espresso machines in Pakistan</Link>, or <Link to="/contact" className="text-nomad-gold underline">contact us</Link> to book a technician.
         </p>
+        <div className="mt-12 grid sm:grid-cols-2 gap-6">
+          {BRANCH_MAPS.map(b => (
+            <div key={b.name} className="bg-white border border-nomad-black/10 rounded-2xl p-6">
+              <h3 className="font-serif font-bold text-xl text-nomad-black mb-2">{b.name}</h3>
+              <p className="text-gray-600 text-sm mb-4">{b.address} · Open daily 11:00 AM – 11:00 PM</p>
+              <a href={b.mapUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-xs font-bold uppercase tracking-widest text-nomad-gold hover:text-nomad-black border-b border-nomad-gold pb-1 hover:border-nomad-black transition-colors">Get directions on Google Maps</a>
+            </div>
+          ))}
+        </div>
       </section>
     </div>
   );

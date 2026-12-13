@@ -18,6 +18,7 @@ import {
   productSeoTitle, productSeoDescription, productImageAlt, productGlance, productIdealFor, productIncluded,
   productFaq, whatsAppIntents, productJsonLd, faqJsonLd, breadcrumbJsonLd, productPath, isPreOwnedProduct, isQuoteProduct, isDemoProduct,
 } from '../src/data/productContent.js';
+import { BRANCH_MAPS } from '../src/data/branchMaps.js';
 import { parseBlocks, parseInline, tableOfContents, howToSteps, readTime, countWords, slugify } from '../src/data/blogMarkup.js';
 
 const SITE = 'https://www.coffeemachineshub.com';
@@ -38,7 +39,7 @@ const abs = (p) => (/^https?:/i.test(p) ? p : SITE + p);
 const NAV = '<nav aria-label="Main"><a href="/shop">Shop coffee machines</a> · ' +
   SHOP_CATEGORIES.map((c) => '<a href="/category/' + c.slug + '">' + escText(c.name) + '</a>').join(' · ') +
   ' · <a href="/services">Services</a> · <a href="/about">About</a> · <a href="/blogs">Blog</a> · <a href="/contact">Contact</a></nav>';
-const ADDRESS = '<p>Lahore Branch: 189/F, P Block, Model Town Extension, Lahore · Islamabad Branch: Street 2, Al Jannat Garden, Lehtrar Road, Islamabad · Open daily 11:00 AM – 11:00 PM · WhatsApp +923104811011 · Free Delivery &amp; Installation in Lahore and Islamabad</p>';
+const ADDRESS = '<p>Lahore Branch: 189/F, P Block, Model Town Extension, Lahore (<a href="' + esc(BRANCH_MAPS[0].mapUrl) + '" target="_blank" rel="noopener noreferrer">map</a>) · Islamabad Branch: Street 2, Al Jannat Garden, Lehtrar Road, Islamabad (<a href="' + esc(BRANCH_MAPS[1].mapUrl) + '" target="_blank" rel="noopener noreferrer">map</a>) · Open daily 11:00 AM – 11:00 PM · WhatsApp +923104811011 · Free Delivery &amp; Installation in Lahore and Islamabad</p>';
 
 // Replace a whole tag (the old version used "$1…$2" with a function replacer, which
 // wrote those characters literally instead of the captured groups).

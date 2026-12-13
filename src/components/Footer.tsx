@@ -2,6 +2,7 @@
 import React from 'react';
 import Logo from './Logo';
 import { Link } from 'react-router-dom';
+import { BRANCH_MAPS } from '../data/branchMaps';
 import { categoryPath } from '../data/categories';
 import { Instagram, Facebook, Youtube, AtSign } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
@@ -53,6 +54,11 @@ const Footer: React.FC = () => {
                    <strong className="text-nomad-paper/80">Lahore Branch:</strong> 189/F, P Block, Model Town Extension, Lahore<br />
                    <strong className="text-nomad-paper/80">Islamabad Branch:</strong> Street 2, Al Jannat Garden, Lehtrar Road, Islamabad<br />
                    Open daily 11 AM – 11 PM
+                   <span className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+                     {BRANCH_MAPS.map(b => (
+                       <a key={b.name} href={b.mapUrl} target="_blank" rel="noopener noreferrer" className="text-nomad-gold hover:text-white transition-colors underline underline-offset-2">{b.name.replace(' Branch','')} map</a>
+                     ))}
+                   </span>
                 </address>
             </div>
 

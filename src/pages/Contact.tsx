@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { LAHORE_MAP_URL, ISLAMABAD_MAP_URL } from '../data/branchMaps';
 import { MapPin, Mail, Phone, Clock, Send, ChevronDown, Map } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { useToast } from '../context/ToastContext';
@@ -80,7 +81,7 @@ const Contact: React.FC = () => {
                             <h4 className="font-bold text-sm uppercase tracking-wider mb-1 md:mb-2 text-nomad-black">Lahore Branch</h4>
                             <p className="text-gray-600 leading-relaxed mb-2 md:mb-3 text-base md:text-lg">189/F, P Block, Model Town Extension, Lahore</p>
                             <a 
-                                href="https://www.google.com/maps/search/?api=1&query=189%2FF+P+Block+Model+Town+Extension+Lahore" 
+                                href={LAHORE_MAP_URL} 
                                 target="_blank" 
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center text-xs font-bold uppercase tracking-widest text-nomad-gold hover:text-nomad-black transition-colors border-b border-nomad-gold pb-1 hover:border-nomad-black"
@@ -91,7 +92,7 @@ const Contact: React.FC = () => {
                             <h4 className="font-bold text-sm uppercase tracking-wider mt-5 md:mt-6 mb-1 md:mb-2 text-nomad-black">Islamabad Branch</h4>
                             <p className="text-gray-600 leading-relaxed mb-2 md:mb-3 text-base md:text-lg">Street 2, Al Jannat Garden, Lehtrar Road, Islamabad</p>
                             <a 
-                                href="https://www.google.com/maps/search/?api=1&query=Street+2+Al+Jannat+Garden+Lehtrar+Road+Islamabad" 
+                                href={ISLAMABAD_MAP_URL} 
                                 target="_blank" 
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center text-xs font-bold uppercase tracking-widest text-nomad-gold hover:text-nomad-black transition-colors border-b border-nomad-gold pb-1 hover:border-nomad-black"

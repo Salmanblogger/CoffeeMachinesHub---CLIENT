@@ -6,7 +6,7 @@ import CategoryCard from '../components/CategoryCard';
 import { useStore } from '../context/StoreContext';
 import { ArrowRight, Search, Quote } from 'lucide-react';
 import { Product } from '../types';
-import { useSeo, DEFAULT_TITLE, DEFAULT_DESCRIPTION, isPlayableVideo, whatsAppUrl } from '../utils/seo';
+import { useSeo, DEFAULT_TITLE, DEFAULT_DESCRIPTION, whatsAppUrl } from '../utils/seo';
 import { DEFAULT_BLOG_POSTS } from '../data/defaultBlogs';
 import { isQuoteProduct } from '../data/defaultProducts';
 import { productImageAlt } from '../data/productContent';
@@ -95,23 +95,11 @@ const Home: React.FC = () => {
             id="home-hero"
             className="fixed top-0 left-0 w-full h-screen min-h-[600px] flex items-center justify-center overflow-hidden bg-nomad-black z-0 pointer-events-none md:pointer-events-auto transition-opacity duration-500"
           >
-            <div className="absolute inset-0 z-0">
-                {isPlayableVideo(hero.videoUrl) ? (
-                    <video 
-                        autoPlay muted loop playsInline
-                        className="w-full h-full object-cover brightness-[0.65]"
-                        poster="/images/hero-machines.jpg"
-                    >
-                        <source src={hero.videoUrl} type="video/mp4" />
-                    </video>
-                ) : (
-                    <img
-                        src="/images/hero-machines.jpg"
-                        alt="Commercial espresso machine and grinder at Coffee Machines Hub, Lahore"
-                        className="w-full h-full object-cover brightness-[0.65]"
-                    />
-                )}
-                <div className="absolute inset-0 bg-black/20"></div>
+            {/* Same background as the category page header (/category/commercial-coffee-machines):
+                dark brown with the subtle cube pattern and a soft gold glow. */}
+            <div className="absolute inset-0 z-0 bg-nomad-black" aria-hidden="true">
+                <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+                <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-nomad-gold/20 rounded-full blur-[120px] pointer-events-none translate-x-1/3 -translate-y-1/3"></div>
             </div>
 
             {/* Content Container */}

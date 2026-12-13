@@ -1,5 +1,12 @@
 {
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/product/la-marzocco-strada-mp-3-group",
+      "destination": "/product/la-marzocco-strada-ee-3-group",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/shop",
@@ -56,6 +63,38 @@
     {
       "source": "/blogs/how-to-dial-in-commercial-coffee-grinder-tutorial",
       "destination": "/blogs/how-to-dial-in-commercial-coffee-grinder-tutorial.html"
+    },
+    {
+      "source": "/category/machines",
+      "destination": "/category/machines.html"
+    },
+    {
+      "source": "/category/grinders",
+      "destination": "/category/grinders.html"
+    },
+    {
+      "source": "/category/blenders",
+      "destination": "/category/blenders.html"
+    },
+    {
+      "source": "/category/accessories",
+      "destination": "/category/accessories.html"
+    },
+    {
+      "source": "/category/pre-owned",
+      "destination": "/category/pre-owned.html"
+    },
+    {
+      "source": "/product/sanremo-cafe-racer-3-group",
+      "destination": "/product/sanremo-cafe-racer-3-group.html"
+    },
+    {
+      "source": "/product/la-marzocco-strada-ee-3-group",
+      "destination": "/product/la-marzocco-strada-ee-3-group.html"
+    },
+    {
+      "source": "/product/promac-green-plus-2-group",
+      "destination": "/product/promac-green-plus-2-group.html"
     },
     {
       "source": "/(.*)",

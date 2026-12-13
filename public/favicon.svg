@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Coffee Machines Hub">
-  <rect width="64" height="64" rx="14" fill="#3B261B"/>
-  <path d="M17 24h26v12a11 11 0 0 1-11 11h-4a11 11 0 0 1-11-11V24z" fill="#B08B5B"/>
-  <path d="M43 28h3a5 5 0 0 1 0 10h-3" fill="none" stroke="#B08B5B" stroke-width="3.5" stroke-linecap="round"/>
-  <path d="M24 13c-2 3 2 4 0 7M32 13c-2 3 2 4 0 7" fill="none" stroke="#F5F0E6" stroke-width="2.5" stroke-linecap="round"/>
-  <rect x="14" y="50" width="34" height="3.5" rx="1.75" fill="#F5F0E6"/>
-</svg>

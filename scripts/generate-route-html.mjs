@@ -225,7 +225,7 @@ for (const p of PRODUCTS) {
 const blogJsonLd = (p, path, image) => {
   const url = SITE + path;
   const ld = [
-    { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.description || p.excerpt, image: [image], datePublished: p.isoDate, dateModified: p.isoDate, inLanguage: 'en-PK', keywords: p.keywords, wordCount: countWords(p.content), author: { '@type': 'Organization', name: p.author, url: SITE }, publisher: { '@type': 'Organization', name: 'Coffee Machines Hub', url: SITE, logo: { '@type': 'ImageObject', url: SITE + '/favicon.svg' } }, mainEntityOfPage: url },
+    { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.description || p.excerpt, image: [image], datePublished: p.isoDate, dateModified: p.isoDate, inLanguage: 'en-PK', keywords: p.keywords, wordCount: countWords(p.content), author: { '@type': 'Organization', name: p.author, url: SITE }, publisher: { '@type': 'Organization', name: 'Coffee Machines Hub', url: SITE, logo: { '@type': 'ImageObject', url: SITE + '/icon-512.png' } }, mainEntityOfPage: url },
   ];
   if (p.howTo) {
     const steps = howToSteps(parseBlocks(p.content), p.howTo.section);

@@ -253,7 +253,7 @@ for (const p of DEFAULT_BLOG_POSTS) {
 const vercel = JSON.parse(readFileSync(resolve(process.cwd(), 'vercel.json'), 'utf8'));
 const rewrites = vercel.rewrites || [];
 if (vercel.cleanUrls) throw new Error('vercel.json must not use cleanUrls');
-if (!rewrites.length || rewrites[rewrites.length - 1].source !== '/(.*)') throw new Error('vercel.json: "/(.*)" -> /index.html must be the last rewrite');
+if (!rewrites.length || !String(rewrites[rewrites.length - 1].source).startsWith('/((') || rewrites[rewrites.length - 1].destination !== '/index.html') throw new Error('vercel.json: the SPA catch-all (excluding /assets and static files) -> /index.html must be the last rewrite');
 const rewriteMap = new Map(rewrites.map((r) => [r.source, r.destination]));
 const seenTitles = new Map();
 const seenDescriptions = new Map();

@@ -455,7 +455,7 @@
       "destination": "/product/nuova-simonelli-mythos-2.html"
     },
     {
-      "source": "/(.*)",
+      "source": "/((?!assets/|images/|.*\\.(?:js|mjs|css|map|png|jpg|jpeg|gif|webp|avif|svg|ico|webmanifest|xml|txt|json|woff|woff2|ttf|otf|eot|mp4|webm|pdf)$).*)",
       "destination": "/index.html"
     }
   ],
@@ -497,6 +497,10 @@
         {
           "key": "Referrer-Policy",
           "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
         }
       ]
     }

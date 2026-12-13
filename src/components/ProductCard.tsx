@@ -6,6 +6,7 @@ import { useStore } from '../context/StoreContext';
 import { DEFAULT_PRODUCT_IMAGE } from '../constants';
 import { isPlayableVideo, whatsAppUrl } from '../utils/seo';
 import { isQuoteProduct, isPreOwnedProduct } from '../data/defaultProducts';
+import { productImageAlt } from '../data/productContent';
 
 interface ProductCardProps {
   product: Product;
@@ -72,7 +73,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, variant = 'simple' }
         <div className="absolute inset-0 w-full h-full overflow-hidden">
             <img 
               src={imgSrc} 
-              alt={product.title}
+              alt={productImageAlt(product)}
               onError={() => setImgSrc(DEFAULT_PRODUCT_IMAGE)}
               loading="lazy"
               className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] ${isHovered && (product.hoverImage || hasVideo) ? 'opacity-0' : 'scale-100 group-hover:scale-110'}`}
@@ -94,7 +95,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, variant = 'simple' }
             {!isPlayableVideo(product.hoverVideo) && product.hoverImage && (
               <img 
                   src={hoverImgSrc} 
-                  alt={`${product.title} - alternate view`}
+                  alt={productImageAlt(product, 1)}
                   onError={() => setHoverImgSrc(DEFAULT_PRODUCT_IMAGE)}
                   loading="lazy"
                   className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] ${isHovered ? 'opacity-100' : 'opacity-0'}`}

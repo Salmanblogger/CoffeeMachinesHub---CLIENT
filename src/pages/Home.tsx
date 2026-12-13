@@ -4,6 +4,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
 import CategoryCard from '../components/CategoryCard';
 import SearchSuggest from '../components/SearchSuggest';
+import TrustStrip from '../components/TrustStrip';
 import { useStore } from '../context/StoreContext';
 import { ArrowRight, Search, Quote } from 'lucide-react';
 import { Product } from '../types';
@@ -131,6 +132,8 @@ const Home: React.FC = () => {
                 ))}
              </div>
           </div>
+
+          <TrustStrip />
 
           {/* COLLECTIONS GRID */}
           <section className="py-20 md:py-32 container mx-auto px-6 md:px-12 relative">

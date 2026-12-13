@@ -25,10 +25,10 @@ export const SEO_ROUTES = {
   },
   "about": {
     "path": "/about",
-    "title": "Coffee Machine Supplier in Lahore, Pakistan | Coffee Machines Hub",
-    "description": "Coffee machine supplier in Model Town Extension, Lahore & Islamabad: commercial coffee machines, automatic coffee grinders and barista equipment, supplied across Pakistan.",
+    "title": "About Coffee Machines Hub | 300+ Cafés & Restaurants Supplied",
+    "description": "About Coffee Machines Hub: five years as a leading supplier of Italian commercial coffee machines in Lahore, with equipment delivered to 300+ cafés and restaurants.",
     "h1": "Coffee Machine Supplier in Lahore, Pakistan",
-    "intro": "Coffee Machines Hub supplies commercial coffee machines, automatic coffee grinders and barista equipment from our branches in Model Town Extension, Lahore and Islamabad."
+    "intro": "For five years, Coffee Machines Hub has been a leading supplier of Italian commercial coffee machines in Lahore, and we have successfully delivered equipment to 300+ cafés and restaurants. We supply commercial espresso machines, automatic coffee grinders, commercial blenders and barista equipment, plus pre-owned machines that are inspected, serviced and calibrated."
   },
   "blogs": {
     "path": "/blogs",

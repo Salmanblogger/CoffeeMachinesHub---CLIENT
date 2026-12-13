@@ -3,6 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
 import CategoryCard from '../components/CategoryCard';
+import SearchSuggest from '../components/SearchSuggest';
 import { useStore } from '../context/StoreContext';
 import { ArrowRight, Search, Quote } from 'lucide-react';
 import { Product } from '../types';
@@ -12,8 +13,6 @@ import { isQuoteProduct } from '../data/defaultProducts';
 import { productImageAlt } from '../data/productContent';
 
 const Home: React.FC = () => {
-  const [heroSearch, setHeroSearch] = useState('');
-  const [suggestions, setSuggestions] = useState<Product[]>([]);
   const [activeTestimonial, setActiveTestimonial] = useState(0);
   const navigate = useNavigate();
   const { products, siteContent, testimonials, categories, dataLoading } = useStore();
@@ -51,27 +50,8 @@ const Home: React.FC = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Search Suggestions Logic
-  useEffect(() => {
-      if (heroSearch.trim().length > 1) {
-          const lower = heroSearch.toLowerCase();
-          const matches = products.filter(p => 
-              p.title.toLowerCase().includes(lower) || 
-              p.category?.toLowerCase().includes(lower) ||
-              p.tags?.some(t => t.toLowerCase().includes(lower))
-          ).slice(0, 5);
-          setSuggestions(matches);
-      } else {
-          setSuggestions([]);
-      }
-  }, [heroSearch, products]);
 
-  const handleHeroSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (heroSearch.trim()) {
-      navigate(`/shop?search=${encodeURIComponent(heroSearch)}`);
-    }
-  };
+;
 
   const trendingTerms = siteContent.home.trendingTags || ['Espresso Machines', 'Commercial', 'Grinders', 'Accessories'];
   const marqueeText = siteContent.home.marqueeText || "Commercial Coffee Machines • Commercial Espresso Machines • Automatic Coffee Grinders • Barista Equipment • Technical Support Across Pakistan";
@@ -118,48 +98,7 @@ const Home: React.FC = () => {
                     </p>
 
                     <div className="relative max-w-xl mx-auto group mt-8 z-50 pointer-events-auto">
-                        <form onSubmit={handleHeroSearch} className="relative z-20">
-                            <input 
-                                type="text"
-                                value={heroSearch}
-                                onChange={(e) => setHeroSearch(e.target.value)}
-                                placeholder="Search espresso machines, grinders..."
-                                aria-label="Search coffee machines"
-                                className="w-full bg-white/10 backdrop-blur-xl border border-white/30 rounded-full py-4 px-6 md:py-5 md:px-12 text-white placeholder:text-white/70 focus:outline-none focus:bg-white/20 focus:border-white transition-all text-base md:text-lg shadow-2xl"
-                            />
-                            <button 
-                                type="submit" 
-                                className="absolute right-2 top-1/2 -translate-y-1/2 bg-nomad-gold text-white w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center hover:scale-105 transition-transform active:scale-95 shadow-lg cursor-pointer"
-                                aria-label="Search"
-                            >
-                                <Search size={20} className="md:w-5 md:h-5" />
-                            </button>
-                        </form>
-
-                        {/* Search Suggestions Dropdown */}
-                        {suggestions.length > 0 && (
-                            <div className="absolute top-full left-0 right-0 mt-3 bg-white rounded-2xl shadow-2xl overflow-hidden animate-slide-down text-left border border-gray-100 text-nomad-black">
-                                {suggestions.map((p) => (
-                                    <Link 
-                                        key={p.id} 
-                                        to={`/product/${p.id}`}
-                                        className="flex items-center gap-4 p-4 hover:bg-gray-50 border-b border-gray-100 last:border-0 transition-colors"
-                                    >
-                                        <img src={p.image} alt={p.title} className="w-10 h-10 rounded-md object-cover bg-gray-100" />
-                                        <div>
-                                            <h4 className="font-bold text-sm text-nomad-black">{p.title}</h4>
-                                            <p className="text-[10px] text-gray-500 uppercase tracking-wide">{p.category}</p>
-                                        </div>
-                                    </Link>
-                                ))}
-                                <Link 
-                                    to={`/shop?search=${encodeURIComponent(heroSearch)}`}
-                                    className="block p-3 text-center text-xs font-bold uppercase tracking-widest text-nomad-gold hover:bg-gray-50 transition-colors"
-                                >
-                                    View All Results
-                                </Link>
-                            </div>
-                        )}
+                        <SearchSuggest variant="hero" />
                     </div>
                     
                     <div className="flex flex-wrap justify-center gap-3 pt-6 relative z-10 pointer-events-auto">

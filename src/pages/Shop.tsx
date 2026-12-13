@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import ProductCard from '../components/ProductCard';
+import SearchSuggest from '../components/SearchSuggest';
 import { useStore } from '../context/StoreContext';
 import { useSearchParams, Link, useParams, Navigate, useNavigate, useLocation } from 'react-router-dom';
 import { ChevronDown, SlidersHorizontal, X, Search, Check, MessageCircle } from 'lucide-react';
@@ -182,10 +183,12 @@ const Shop: React.FC = () => {
     <div className="animate-fade-in min-h-screen bg-nomad-paper">
       
       {/* --- Editorial Header (Rectangular Bottom) --- */}
-      <div className="bg-nomad-black text-white pt-32 pb-32 md:pt-40 md:pb-48 relative overflow-hidden z-10">
-        <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
-        {/* Abstract Gradient Blob */}
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-nomad-gold/20 rounded-full blur-[120px] pointer-events-none translate-x-1/3 -translate-y-1/3"></div>
+      <div className="bg-nomad-black text-white pt-32 pb-32 md:pt-40 md:pb-48 relative z-10">
+        <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+          <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+          {/* Abstract Gradient Blob */}
+          <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-nomad-gold/20 rounded-full blur-[120px] translate-x-1/3 -translate-y-1/3"></div>
+        </div>
 
         <div className="container mx-auto px-6 md:px-12 text-center md:text-left relative z-10">
            <h1 className="font-serif font-medium mb-4 md:mb-6">
@@ -198,6 +201,10 @@ const Shop: React.FC = () => {
            {activeCategory && !dataLoading && (
              <p className="mt-4 text-xs font-bold uppercase tracking-[0.2em] text-nomad-gold">{filteredProducts.length} {filteredProducts.length === 1 ? 'product' : 'products'}</p>
            )}
+           {/* Search with live suggestions (scoped to this category) */}
+           <div className="mt-8 max-w-2xl mx-auto md:mx-0 relative z-30">
+             <SearchSuggest variant="page" category={activeCategory ? { name: activeCategory.name, match: activeCategory.match } : null} />
+           </div>
            {/* Shop by category (crawlable links) */}
            <nav aria-label="Shop by category" className="mt-8 flex flex-wrap gap-2 justify-center md:justify-start">
              <Link to="/shop" className={'px-4 py-2 rounded-full text-xs font-bold uppercase tracking-widest border transition-colors ' + (!activeCategory ? 'bg-nomad-gold border-nomad-gold text-white' : 'border-white/20 text-white/80 hover:border-nomad-gold')}>All</Link>

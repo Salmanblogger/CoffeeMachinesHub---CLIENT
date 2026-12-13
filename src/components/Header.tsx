@@ -1,4 +1,5 @@
 
+import SearchSuggest from './SearchSuggest';
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Phone, Search, User, ShoppingBag, Menu, X, ArrowRight, ChevronDown } from 'lucide-react';
@@ -97,13 +98,7 @@ const Header: React.FC = () => {
       }
   }, [searchOpen]);
 
-  const handleSearchSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (searchQuery.trim()) {
-      navigate(`/shop?search=${encodeURIComponent(searchQuery)}`);
-      setSearchOpen(false);
-    }
-  };
+;
 
   const getHeaderClasses = () => {
     if (isScrolled) {
@@ -271,22 +266,7 @@ const Header: React.FC = () => {
             </button>
             
             <div className="w-full max-w-5xl px-6 relative animate-slide-up">
-                <form onSubmit={handleSearchSubmit} className="relative w-full flex items-center justify-center">
-                    <input 
-                        ref={searchInputRef}
-                        type="text" 
-                        value={searchQuery}
-                        onChange={(e) => setSearchQuery(e.target.value)}
-                        placeholder="Type to search..." 
-                        className="w-full bg-transparent border-none py-6 text-4xl md:text-7xl font-serif font-medium text-center focus:outline-none text-white placeholder:text-white/60"
-                    />
-                    <button 
-                        type="submit" 
-                        className="absolute right-0 top-1/2 -translate-y-1/2 p-4 text-white/30 hover:text-nomad-gold transition-colors hidden md:block"
-                    >
-                        <ArrowRight size={40} strokeWidth={1} />
-                    </button>
-                </form>
+                <SearchSuggest variant="overlay" inputRef={searchInputRef} onNavigate={() => { setSearchOpen(false); setSearchQuery(''); }} />
 
                 <div className="mt-16 text-center">
                     <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-white/40 block mb-6">Trending Now</span>

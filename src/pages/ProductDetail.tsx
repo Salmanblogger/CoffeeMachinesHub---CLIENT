@@ -11,7 +11,7 @@ import { Feature } from '../types';
 import { useSeo, whatsAppUrl } from '../utils/seo';
 import { LEGACY_PRODUCT_IDS } from '../data/defaultProducts';
 import {
-  isQuoteProduct, isPreOwnedProduct, productSeoTitle, productSeoDescription, productImageAlt, productGlance,
+  isQuoteProduct, isPreOwnedProduct, isDemoProduct, productSeoTitle, productSeoDescription, productImageAlt, productGlance,
   productIdealFor, productIncluded, productFaq, productJsonLd, faqJsonLd, breadcrumbJsonLd, productPath,
   PHONE, BRANCHES, OFFER_TEXT,
 } from '../data/productContent';
@@ -73,7 +73,12 @@ const ProductDetail = () => {
     path: productPath(product),
     image: product.image,
     type: 'product',
-    jsonLd: [productJsonLd(product), breadcrumbJsonLd(crumbs), faqJsonLd(faqs)],
+    // Placeholder (demo) listings are noindex and carry no Product/FAQ schema. They
+    // become normal indexable products as soon as they have a real photo.
+    noindex: isDemoProduct(product),
+    jsonLd: isDemoProduct(product)
+      ? [breadcrumbJsonLd(crumbs)]
+      : [productJsonLd(product), breadcrumbJsonLd(crumbs), faqJsonLd(faqs)],
   } : { title: 'Coffee Machine', path: '/product/' + id, noindex: !dataLoading });
 
   if (legacyTarget) {
@@ -209,6 +214,9 @@ const ProductDetail = () => {
               </div>
 
               {product.subtitle && <p className="text-gray-600 font-medium leading-relaxed text-base md:text-lg">{product.subtitle}</p>}
+              {isDemoProduct(product) && (
+                <p className="text-xs text-gray-500 bg-white border border-dashed border-gray-300 rounded-xl px-4 py-3">Photos and full details for this listing are being added. Message us on WhatsApp for the price, availability or a demo.</p>
+              )}
 
               {/* Specs at a glance */}
               <section aria-labelledby="glance-heading" className="bg-white border border-gray-200 rounded-2xl p-5">

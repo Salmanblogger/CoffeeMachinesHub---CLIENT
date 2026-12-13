@@ -19,12 +19,10 @@ export const SHOP_CATEGORIES = [
     intro: 'Commercial coffee machines and espresso machines for cafés, restaurants, hotels and offices, from Italian brands such as La Marzocco, Sanremo, Nuova Simonelli, Victoria Arduino, Faema and Rancilio. Every machine is quoted on request, with Free Delivery & Installation in Lahore and Islamabad.',
     match: ['machines', 'espresso machine', 'commercial espresso machines', 'commercial coffee machine', 'coffee machine', 'multi group machines'],
     chips: [
+      { label: '1-Group', match: ['1 group'] },
       { label: '2-Group', match: ['2 group'] },
       { label: '3-Group', match: ['3 group'] },
-      { label: 'Semi-Automatic', match: ['semi automatic'] },
-      { label: 'Automatic Volumetric', match: ['automatic volumetric', 'automatic'] },
-      { label: 'Multi-Boiler', match: ['multi boiler'] },
-      { label: 'Pre-Owned', match: ['pre owned'] },
+      { label: 'Super-Automatic', match: ['super automatic'] },
     ],
   },
   {
@@ -79,6 +77,7 @@ export const SHOP_CATEGORIES = [
     chips: [
       { label: '2-Group', match: ['2 group'] },
       { label: '3-Group', match: ['3 group'] },
+      { label: 'Grinders', match: ['grinder'] },
     ],
   },
 ];
@@ -93,11 +92,19 @@ export const categoryByName = (name) => {
 /** Crawlable category URL for a category name (falls back to the shop filter for custom Admin categories). */
 export const categoryPath = (name) => '/category/' + categorySlug(name);
 
-/** True when a product belongs to a category (by category field or a matching tag). */
+/**
+ * True when a product belongs to a category. A product whose category field is one of
+ * the shop categories belongs to that category only, so a Pre-Owned machine is not also
+ * counted under Machines. Tags are only a fallback for products with a custom category
+ * (e.g. one created in Admin).
+ */
 export const productInCategory = (product, category) => {
   if (!product || !category) return false;
+  const own = norm(product.category);
+  const owner = SHOP_CATEGORIES.find((c) => norm(c.name) === own);
+  if (owner) return norm(owner.name) === norm(category.name);
   const names = [category.name, ...(category.match || [])].map(norm);
-  if (names.includes(norm(product.category))) return true;
+  if (names.includes(own)) return true;
   return (product.tags || []).some((t) => names.includes(norm(t)));
 };
 

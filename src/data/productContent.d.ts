@@ -5,6 +5,7 @@ export const SITE_URL: string; export const SITE_NAME: string; export const PHON
 export const BRANCHES: { name: string; address: string }[];
 export function isPreOwnedProduct(p: Pick<P, 'category' | 'tags'>): boolean;
 export function isQuoteProduct(p: Pick<P, 'price' | 'priceOnRequest'>): boolean;
+export function isDemoProduct(p: Pick<P, 'isDemo' | 'image'>): boolean;
 export function productPath(p: Pick<P, 'id'>): string;
 export function productSeoTitle(p: P): string;
 export function productSeoDescription(p: P): string;

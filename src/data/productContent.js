@@ -21,6 +21,9 @@ export const isPreOwnedProduct = (p) =>
 
 export const isQuoteProduct = (p) => !!p.priceOnRequest || !(typeof p.price === 'number' && p.price > 0);
 
+/** Placeholder listing: flagged isDemo AND still on the "photo coming soon" image (or none). A real photo makes it a normal, indexable product. */
+export const isDemoProduct = (p) => !!(p && p.isDemo) && (!p.image || String(p.image).startsWith('/images/placeholders/'));
+
 export const productPath = (p) => '/product/' + encodeURIComponent(p.id);
 
 const isMachine = (p) => (p.tags || []).some((t) => /espresso machine|coffee machine/i.test(t)) || norm(p.category) === 'machines';
@@ -55,6 +58,7 @@ export const productSeoDescription = (p) => {
 };
 
 export const productImageAlt = (p, index = 0) => {
+  if (isDemoProduct(p)) return p.title + ' – photo coming soon (Coffee Machines Hub, Lahore)';
   const pre = isPreOwnedProduct(p) && !/pre-?owned/i.test(p.title) ? 'Pre-owned ' : '';
   const kind = isMachine(p) ? 'commercial espresso machine' : (p.category ? p.category.toLowerCase() : 'commercial coffee equipment');
   return pre + p.title + ' ' + kind + (index > 0 ? ' – view ' + (index + 1) : '') + ' at Coffee Machines Hub, Lahore';

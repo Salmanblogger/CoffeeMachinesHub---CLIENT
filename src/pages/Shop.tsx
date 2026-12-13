@@ -183,7 +183,7 @@ const Shop: React.FC = () => {
     <div className="animate-fade-in min-h-screen bg-nomad-paper">
       
       {/* --- Editorial Header (Rectangular Bottom) --- */}
-      <div className="bg-nomad-black text-white pt-32 pb-32 md:pt-40 md:pb-48 relative z-10">
+      <div className="bg-nomad-black text-white pt-32 pb-32 md:pt-40 md:pb-48 relative z-30">
         <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
           <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
           {/* Abstract Gradient Blob */}

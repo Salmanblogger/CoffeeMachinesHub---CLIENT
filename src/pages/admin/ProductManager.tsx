@@ -241,7 +241,7 @@ const ProductManager: React.FC = () => {
                             <td className="px-6 py-4"><img src={product.image} alt="" className="w-12 h-12 rounded-lg object-cover bg-gray-100 shadow-sm" /></td>
                             <td className="px-6 py-4">
                                 <div className="font-bold text-nomad-black">{product.title}</div>
-                                <div className="text-xs text-gray-400">{product.price > 0 ? 'Rs. ' + product.price.toLocaleString() : 'Price on Request'}</div>
+                                <div className="text-xs text-gray-400">{product.price > 0 ? 'Rs. ' + product.price.toLocaleString() : 'Price on Request'}{product.isDemo ? ' · Demo (photo coming soon)' : ''}</div>
                             </td>
                             <td className="px-6 py-4 text-gray-500">{product.category}</td>
                             <td className="px-6 py-4">
@@ -255,7 +255,7 @@ const ProductManager: React.FC = () => {
                             <td className="px-6 py-4 text-right">
                                 <div className="flex justify-end gap-2">
                                     {builtInProductIds.includes(product.id) ? (
-                                        <span className="text-xs text-gray-400 py-2" title="Built-in featured product. Add a product with the same name in Admin to replace it.">Built-in</span>
+                                        <button onClick={() => handleOpenModal(product)} className="inline-flex items-center gap-1 px-3 py-2 text-xs font-bold text-nomad-gold hover:text-nomad-black" title="Built-in listing. Saving it replaces the built-in version (photo, price, text)."><Edit size={16} /> Edit / add photo</button>
                                     ) : (
                                         <>
                                             <button onClick={() => handleOpenModal(product)} className="p-2 text-gray-400 hover:text-nomad-black"><Edit size={18} /></button>
@@ -279,6 +279,9 @@ const ProductManager: React.FC = () => {
                <div className="p-6 md:p-8 border-b border-gray-100 flex justify-between items-center sticky top-0 bg-white z-10">
                    <div>
                        <h2 className="text-2xl font-serif font-bold text-nomad-black">{editingProduct.id ? 'Edit Product' : 'New Product'}</h2>
+                       {builtInProductIds.includes(editingProduct.id) && (
+                         <p className="text-xs text-gray-500 mt-2 max-w-xl">This is a built-in listing. Upload a real photo with &quot;Replace Main Image&quot; and press Update Product: your saved version replaces the built-in one and the page becomes a normal, indexable product.</p>
+                       )}
                        <div className="flex gap-4 mt-4">
                            <button 
                                 onClick={() => setActiveTab('info')}
@@ -307,8 +310,8 @@ const ProductManager: React.FC = () => {
                                 <input className="w-full border border-gray-200 p-3 rounded-xl" value={editingProduct.title} onChange={e => setEditingProduct({...editingProduct, title: e.target.value})} required />
                             </div>
                             <div>
-                                <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">Subtitle / Tasting Notes</label>
-                                <input className="w-full border border-gray-200 p-3 rounded-xl" value={editingProduct.subtitle || ''} onChange={e => setEditingProduct({...editingProduct, subtitle: e.target.value})} placeholder="e.g. Nutty, Chocolatey..." />
+                                <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">Subtitle</label>
+                                <input className="w-full border border-gray-200 p-3 rounded-xl" value={editingProduct.subtitle || ''} onChange={e => setEditingProduct({...editingProduct, subtitle: e.target.value})} placeholder="e.g. 2-group commercial espresso machine" />
                             </div>
                         </div>
                         
@@ -329,7 +332,7 @@ const ProductManager: React.FC = () => {
                                 </select>
                             </div>
                             <div>
-                                <label className="block text-xs font-bold uppercase text-gray-500 mb-2">Price (Rs)</label>
+                                <label className="block text-xs font-bold uppercase text-gray-500 mb-2">Price (Rs), 0 = Price on Request</label>
                                 <input type="number" className="w-full border border-gray-200 p-3 rounded-xl" value={editingProduct.price} onChange={e => setEditingProduct({...editingProduct, price: Number(e.target.value)})} />
                             </div>
                         </div>

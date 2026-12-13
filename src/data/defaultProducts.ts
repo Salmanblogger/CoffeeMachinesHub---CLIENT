@@ -13,10 +13,37 @@ export { PRE_OWNED_CATEGORY, PRE_OWNED_CONDITION, LEGACY_PRODUCT_IDS, DEFAULT_PR
 
 const norm = (s: string) => (s || '').trim().toLowerCase();
 
+const isPlaceholderImage = (src?: string) => !src || src.startsWith('/images/placeholders/');
+
+/**
+ * A product saved in Admin replaces the built-in one with the same id or name. Fields
+ * the database table has no column for (brand, tags, pairings, quote flag...) are
+ * filled from the built-in entry so the page stays complete. The demo flag only
+ * survives while the saved product still has the "photo coming soon" placeholder (or
+ * no photo): saving a real photo makes it a normal, indexable product.
+ */
+const enrichSaved = (saved: Product, base: Product): Product => {
+  const out: Product = { ...saved };
+  const fill = <K extends keyof Product>(key: K) => {
+    const v = out[key] as unknown;
+    if (v === undefined || v === null || v === '' || (Array.isArray(v) && v.length === 0)) (out as any)[key] = base[key];
+  };
+  (['brand', 'tags', 'pairings', 'idealFor', 'faq', 'seoDescription', 'specs', 'features', 'subtitle', 'description'] as (keyof Product)[]).forEach(fill);
+  if (base.priceOnRequest && !(typeof out.price === 'number' && out.price > 0)) out.priceOnRequest = true;
+  out.isDemo = !!base.isDemo && isPlaceholderImage(out.image);
+  return out;
+};
+
 /** Saved products first; built-ins are added only when no saved product shares their id or name. */
 export const mergeWithDefaultProducts = (saved: Product[]): Product[] => {
+  const byId = new Map(DEFAULT_PRODUCTS.map(p => [p.id, p] as const));
+  const byName = new Map(DEFAULT_PRODUCTS.map(p => [norm(p.title), p] as const));
   const ids = new Set(saved.map(p => p.id));
   const names = new Set(saved.map(p => norm(p.title)));
-  return [...saved, ...DEFAULT_PRODUCTS.filter(p => !ids.has(p.id) && !names.has(norm(p.title)))];
+  const merged = saved.map(p => {
+    const base = byId.get(p.id) || byName.get(norm(p.title));
+    return base ? enrichSaved(p, base) : p;
+  });
+  return [...merged, ...DEFAULT_PRODUCTS.filter(p => !ids.has(p.id) && !names.has(norm(p.title)))];
 };
 

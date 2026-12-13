@@ -1,8 +1,9 @@
 
-import React, { createContext, useContext, useState, useEffect, useMemo } from 'react';
+import React, { createContext, useContext, useState, useEffect, useMemo, useRef } from 'react';
 import { Product, BlogPost, Order, User, SiteContent, NavCategory, Testimonial, Message, CartItem } from '../types';
 import { DEFAULT_BLOG_POSTS } from '../data/defaultBlogs';
 import { DEFAULT_PRODUCTS, mergeWithDefaultProducts, PRE_OWNED_CATEGORY } from '../data/defaultProducts';
+import { fromDbRow, toModernPayload, toLegacyPayload, isMissingColumnError } from '../data/productDb';
 import { BRAND_LOGOS, INITIAL_CATEGORIES, FAQS } from '../constants';
 import { supabase } from '../supabase';
 import { useToast } from './ToastContext';
@@ -288,7 +289,7 @@ export const StoreProvider = ({ children }: { children?: React.ReactNode }) => {
                 supabase.from('testimonials').select('*')
             ]);
             
-            if (pData) setProducts(pData as Product[]);
+            if (pData) setProducts((pData as any[]).map(fromDbRow));
             if (bData) setBlogPosts(bData as BlogPost[]);
             if (tData) setTestimonials(tData as Testimonial[]);
 
@@ -309,8 +310,8 @@ export const StoreProvider = ({ children }: { children?: React.ReactNode }) => {
 
     const channel = supabase.channel('public_db_changes')
         .on('postgres_changes', { event: '*', schema: 'public', table: 'products' }, payload => {
-            const doc = payload.new as Product;
-            if (payload.eventType === 'INSERT') setProducts(prev => [...prev, doc]);
+            const doc = payload.eventType === 'DELETE' ? (payload.old as Product) : fromDbRow(payload.new);
+            if (payload.eventType === 'INSERT') setProducts(prev => prev.some(p => p.id === doc.id) ? prev.map(p => p.id === doc.id ? doc : p) : [...prev, doc]);
             if (payload.eventType === 'UPDATE') setProducts(prev => prev.map(p => p.id === doc.id ? doc : p));
             if (payload.eventType === 'DELETE') setProducts(prev => prev.filter(p => p.id !== (payload.old as any).id));
         })
@@ -575,12 +576,39 @@ export const StoreProvider = ({ children }: { children?: React.ReactNode }) => {
       await wrapDbOp(supabase.from('content').upsert({ id: 'navigation', data: { categories: c } }), "Categories updated");
   };
 
+  // Which products-table layout the database uses ('modern' = database.sql, 'legacy' = name + images).
+  const productSchema = useRef<'modern' | 'legacy'>('modern');
+
+  // Save a product. Saving with the id of a built-in product creates a database row that
+  // replaces the built-in one (see mergeWithDefaultProducts), so upsert is used for edits.
+  const writeProduct = async (p: Product, mode: 'insert' | 'upsert', successMsg: string) => {
+      const run = (layout: 'modern' | 'legacy') => {
+          const payload = layout === 'modern' ? toModernPayload(p) : toLegacyPayload(p);
+          const table = supabase.from('products');
+          return mode === 'insert' ? table.insert(payload) : table.upsert(payload, { onConflict: 'id' });
+      };
+      const first = productSchema.current;
+      let { error } = await run(first);
+      if (error && isMissingColumnError(error)) {
+          const second = first === 'modern' ? 'legacy' : 'modern';
+          ({ error } = await run(second));
+          if (!error) productSchema.current = second;
+      }
+      if (error) {
+          console.error("DB Error:", error);
+          showToast(error.message || "Operation failed", "error");
+          throw error;
+      }
+      setProducts(prev => prev.some(x => x.id === p.id) ? prev.map(x => x.id === p.id ? { ...x, ...p } : x) : [...prev, p]);
+      showToast(successMsg);
+  };
+
   const addProduct = async (p: Product) => {
-      await wrapDbOp(supabase.from('products').insert(p), "Product saved");
+      await writeProduct(p, 'insert', "Product saved");
   };
 
   const updateProduct = async (p: Product) => {
-      await wrapDbOp(supabase.from('products').update(p).eq('id', p.id), "Product updated");
+      await writeProduct(p, 'upsert', "Product updated");
   };
 
   const removeProduct = async (id: string) => {

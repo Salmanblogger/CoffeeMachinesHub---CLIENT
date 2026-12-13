@@ -1,37 +1,48 @@
 import React, { useState, useEffect } from 'react';
 import ProductCard from '../components/ProductCard';
 import { useStore } from '../context/StoreContext';
-import { useSearchParams, Link, useParams } from 'react-router-dom';
-import { ChevronDown, SlidersHorizontal, X, Search, Check } from 'lucide-react';
+import { useSearchParams, Link, useParams, Navigate, useNavigate } from 'react-router-dom';
+import { ChevronDown, SlidersHorizontal, X, Search, Check, MessageCircle } from 'lucide-react';
 import { useSeo, breadcrumbLd } from '../utils/seo';
 import { SEO_ROUTES } from '../data/seoRoutes';
+import { SHOP_CATEGORIES, categoryBySlug, categoryByName, categoryPath, categorySlug, productInCategory, productMatchesChip } from '../data/categories';
+import { whatsAppUrl } from '../utils/seo';
 
 type SortOption = 'featured' | 'newest' | 'price-low' | 'price-high';
 
 const Shop: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
-  const { collectionId } = useParams() as { collectionId: string };
+  const { slug } = useParams() as { slug?: string };
+  const navigate = useNavigate();
+  const collectionId = undefined as string | undefined;
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [isSortOpen, setIsSortOpen] = useState(false);
   const [sortBy, setSortBy] = useState<SortOption>('featured');
   const { products, categories, siteContent, dataLoading } = useStore();
 
-  // Derived state from URL
-  const categoryParam = searchParams.get('category');
+  // Derived state from URL. /category/<slug> is the crawlable category page;
+  // /shop?category=X still works and redirects there.
+  const legacyCategoryParam = searchParams.get('category');
   const subcategoryParam = searchParams.get('subcategory');
   const searchParam = searchParams.get('search');
+  const knownCategory = slug ? categoryBySlug(slug) : null;
+  const adminCategory = slug && !knownCategory ? categories.find(c => categorySlug(c.title) === slug) : undefined;
+  const activeCategory = knownCategory
+    ? { name: knownCategory.name, match: knownCategory.match }
+    : adminCategory ? { name: adminCategory.title, match: [] as string[] } : null;
+  const categoryParam = activeCategory ? activeCategory.name : null;
+  const categoryPagePath = slug ? '/category/' + slug : '/shop';
+  const unknownCategory = !!slug && !activeCategory && !dataLoading;
 
   useSeo({
-    title: categoryParam
-      ? categoryParam + ' in Pakistan | Shop Coffee Machines Hub'
-      : SEO_ROUTES.shop.title,
-    description: categoryParam
-      ? 'Browse ' + categoryParam + ' at Coffee Machines Hub, Lahore. Ask for prices and availability on WhatsApp, with delivery across Pakistan.'
+    title: knownCategory ? knownCategory.title : activeCategory ? activeCategory.name + ' in Pakistan | Coffee Machines Hub' : SEO_ROUTES.shop.title,
+    description: knownCategory ? knownCategory.description : activeCategory
+      ? 'Browse ' + activeCategory.name + ' at Coffee Machines Hub, Lahore. Ask for prices and availability on WhatsApp, with free delivery & installation in Lahore and Islamabad.'
       : SEO_ROUTES.shop.description,
-    // Filtered and search views all point at the main shop page to avoid duplicate URLs.
-    path: '/shop',
-    noindex: !!searchParam,
-    jsonLd: breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Shop', path: '/shop' }]),
+    // Sub-type and search views point at the main category / shop URL to avoid duplicates.
+    path: categoryPagePath,
+    noindex: !!searchParam || unknownCategory,
+    jsonLd: breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Shop', path: '/shop' }, ...(activeCategory ? [{ name: activeCategory.name, path: categoryPagePath }] : [])]),
   });
 
   // Categories from context (Navigation structure)
@@ -73,17 +84,12 @@ const Shop: React.FC = () => {
     }
 
     // 3. Main Category Filter
-    if (categoryParam) {
-      const wanted = categoryParam.toLowerCase();
-      const matchCat = product.category?.toLowerCase() === wanted;
-      const matchTag = product.tags?.some(t => t.toLowerCase() === wanted);
-      if (!matchCat && !matchTag) return false;
-    }
+    if (activeCategory && !productInCategory(product, activeCategory)) return false;
 
-    // 4. Subcategory Filter
+    // 4. Sub-type chip / Admin sub-category filter
     if (subcategoryParam) {
-      const matchSub = product.tags?.some(t => t.toLowerCase() === subcategoryParam.toLowerCase());
-      if (!matchSub) return false;
+      const chip = knownCategory?.chips.find(c => c.label.toLowerCase() === subcategoryParam.toLowerCase()) || { label: subcategoryParam };
+      if (!productMatchesChip(product, chip)) return false;
     }
 
     return true;
@@ -105,15 +111,7 @@ const Shop: React.FC = () => {
 
   // Update URL helpers
   const toggleCategory = (cat: string) => {
-    const newParams = new URLSearchParams(searchParams);
-    if (categoryParam === cat) {
-        newParams.delete('category');
-        newParams.delete('subcategory');
-    } else {
-        newParams.set('category', cat);
-        newParams.delete('subcategory');
-    }
-    setSearchParams(newParams);
+    navigate(categoryParam === cat ? '/shop' : categoryPath(cat));
   };
 
   const toggleSubcategory = (sub: string) => {
@@ -127,7 +125,7 @@ const Shop: React.FC = () => {
   };
 
   const clearFilters = () => {
-    setSearchParams({});
+    if (slug) navigate('/shop'); else setSearchParams({});
     setSortBy('featured');
     setIsFilterOpen(false);
   };
@@ -135,15 +133,34 @@ const Shop: React.FC = () => {
   const getPageTitle = () => {
     if (searchParam) return `Results for "${searchParam}"`;
     if (collectionId && collectionId !== 'all') return collectionId.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+    if (knownCategory) return knownCategory.h1;
     if (categoryParam) return categoryParam;
     return siteContent.shop?.heroTitle || 'Commercial Coffee Machines & Grinders';
   };
 
   const getPageSubtitle = () => {
       if (searchParam) return `Found ${filteredProducts.length} items matching your search.`;
+      if (knownCategory) return knownCategory.intro;
       if (categoryParam) return `Browse our selection of ${categoryParam}.`;
       return siteContent.shop?.heroSubtitle || "Compare commercial coffee machine prices in Pakistan: La Marzocco, Nuova Simonelli, Victoria Arduino and Rancilio machines, Mahlkönig and Fiorenzato automatic coffee grinders and barista equipment. Free delivery & installation in Lahore and Islamabad.";
   };
+
+  // Category sub-type chips that actually have products (no empty filters).
+  const categoryProducts = activeCategory ? products.filter(p => productInCategory(p, activeCategory)) : [];
+  const chips = (knownCategory?.chips || [])
+    .map(chip => ({ chip, count: categoryProducts.filter(p => productMatchesChip(p, chip)).length }))
+    .filter(c => c.count > 0);
+  const quoteUrl = whatsAppUrl('+923104811011', 'Hello Coffee Machines Hub, I am looking for ' + (categoryParam ? categoryParam.toLowerCase() : 'commercial coffee equipment') + '. Could you please share what is available and a quote?\n\nRef: ' + (slug ? 'category-' + slug : 'shop') + ' | Quote');
+
+  if (!slug && legacyCategoryParam) {
+    const known = categoryByName(legacyCategoryParam);
+    const adminMatch = categories.find(c => c.title.toLowerCase() === legacyCategoryParam.toLowerCase());
+    if (known || adminMatch) {
+      const qs = new URLSearchParams();
+      if (subcategoryParam) qs.set('subcategory', subcategoryParam);
+      return <Navigate to={categoryPath(known ? known.name : adminMatch!.title) + (qs.toString() ? '?' + qs.toString() : '')} replace />;
+    }
+  }
 
   return (
     <div className="animate-fade-in min-h-screen bg-nomad-paper">
@@ -156,12 +173,34 @@ const Shop: React.FC = () => {
 
         <div className="container mx-auto px-6 md:px-12 text-center md:text-left relative z-10">
            <h1 className="font-serif font-medium mb-4 md:mb-6">
-             <span className="block font-sans text-nomad-gold text-xs font-bold tracking-[0.3em] uppercase mb-4 md:mb-6 animate-slide-up">Buy Coffee Machines in Pakistan</span>
+             <span className="block font-sans text-nomad-gold text-xs font-bold tracking-[0.3em] uppercase mb-4 md:mb-6 animate-slide-up">{categoryParam ? categoryParam : 'Buy Coffee Machines in Pakistan'}</span>
              <span className="block text-4xl md:text-6xl lg:text-7xl animate-slide-up leading-none" style={{ animationDelay: '0.1s' }}>{getPageTitle()}</span>
            </h1>
            <p className="text-gray-400 text-sm md:text-lg max-w-xl animate-slide-up font-light mx-auto md:mx-0 leading-relaxed" style={{ animationDelay: '0.2s' }}>
              {getPageSubtitle()}
            </p>
+           {activeCategory && !dataLoading && (
+             <p className="mt-4 text-xs font-bold uppercase tracking-[0.2em] text-nomad-gold">{filteredProducts.length} {filteredProducts.length === 1 ? 'product' : 'products'}</p>
+           )}
+           {/* Shop by category (crawlable links) */}
+           <nav aria-label="Shop by category" className="mt-8 flex flex-wrap gap-2 justify-center md:justify-start">
+             <Link to="/shop" className={'px-4 py-2 rounded-full text-xs font-bold uppercase tracking-widest border transition-colors ' + (!activeCategory ? 'bg-nomad-gold border-nomad-gold text-white' : 'border-white/20 text-white/80 hover:border-nomad-gold')}>All</Link>
+             {SHOP_CATEGORIES.map(c => (
+               <Link key={c.slug} to={'/category/' + c.slug} className={'px-4 py-2 rounded-full text-xs font-bold uppercase tracking-widest border transition-colors ' + (knownCategory?.slug === c.slug ? 'bg-nomad-gold border-nomad-gold text-white' : 'border-white/20 text-white/80 hover:border-nomad-gold')}>{c.name}</Link>
+             ))}
+           </nav>
+           {chips.length > 0 && (
+             <div className="mt-4 flex flex-wrap gap-2 justify-center md:justify-start" aria-label="Filter by type">
+               {chips.map(({ chip, count }) => {
+                 const on = subcategoryParam?.toLowerCase() === chip.label.toLowerCase();
+                 return (
+                   <Link key={chip.label} to={categoryPagePath + (on ? '' : '?subcategory=' + encodeURIComponent(chip.label))} className={'px-3 py-1.5 rounded-full text-[11px] font-bold border transition-colors ' + (on ? 'bg-white text-nomad-black border-white' : 'border-white/20 text-white/70 hover:text-white')}>
+                     {chip.label} ({count})
+                   </Link>
+                 );
+               })}
+             </div>
+           )}
         </div>
       </div>
 
@@ -254,6 +293,15 @@ const Shop: React.FC = () => {
                       {filteredProducts.map(product => (
                         <ProductCard key={product.id} product={product} variant="poster" />
                       ))}
+                   </div>
+                 ) : activeCategory && !searchParam && !subcategoryParam ? (
+                   <div className="max-w-2xl mx-auto py-20 text-center">
+                     <h2 className="text-3xl font-serif font-bold mb-4 text-nomad-black">Looking for {categoryParam?.toLowerCase()}?</h2>
+                     <p className="text-gray-600 mb-8 leading-relaxed">Tell us the brand, model or daily volume you have in mind and Coffee Machines Hub will share availability and a written quote. Free Delivery &amp; Installation in Lahore and Islamabad.</p>
+                     <a href={quoteUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 bg-green-600 hover:bg-green-500 text-white px-10 py-4 rounded-full text-xs font-bold tracking-widest uppercase transition-colors shadow-lg">
+                       <MessageCircle size={18} /> Ask for a quote on WhatsApp
+                     </a>
+                     <p className="mt-8 text-sm text-gray-500">Or browse <Link to="/category/pre-owned" className="text-nomad-gold underline">pre-owned commercial espresso machines</Link>.</p>
                    </div>
                  ) : (
                    <div className="flex flex-col items-center justify-center py-32 text-center border-t border-b border-nomad-black/5">

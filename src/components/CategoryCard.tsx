@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { DEFAULT_PRODUCT_IMAGE } from '../constants';
 import { isPlayableVideo } from '../utils/seo';
+import { categoryPath } from '../data/categories';
 
 interface CategoryCardProps {
   title?: string;
@@ -16,7 +17,7 @@ const CategoryCard: React.FC<CategoryCardProps> = ({ title, image, video }) => {
 
   return (
     <Link 
-      to={`/shop?category=${encodeURIComponent(title || '')}`} 
+      to={title ? categoryPath(title) : '/shop'} 
       className="block relative overflow-hidden aspect-[4/5] md:aspect-[3/4] group rounded-[2.5rem] shadow-2xl bg-nomad-gray isolate group-hover:shadow-nomad-gold/10 transition-all duration-500"
       onMouseEnter={() => videoRef.current?.play().catch(() => {})}
       onMouseLeave={() => {
@@ -29,7 +30,7 @@ const CategoryCard: React.FC<CategoryCardProps> = ({ title, image, video }) => {
       <div className="absolute inset-0 z-0 transition-transform duration-[1.5s] ease-out group-hover:scale-110">
          <img 
             src={imgSrc} 
-            alt={title ? title + ' - coffee machines and equipment at Coffee Machines Hub' : 'Coffee Machines Hub collection'} 
+            alt={title ? title + ' – commercial coffee equipment category at Coffee Machines Hub' : 'Coffee Machines Hub commercial equipment'} 
             onLoad={() => setImageLoaded(true)}
             onError={() => setImgSrc(DEFAULT_PRODUCT_IMAGE)}
             className={`w-full h-full object-cover transition-opacity duration-1000 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
@@ -51,7 +52,7 @@ const CategoryCard: React.FC<CategoryCardProps> = ({ title, image, video }) => {
       )}
 
       <div className="absolute inset-0 p-8 md:p-10 flex flex-col justify-end items-center text-center z-20 pointer-events-none">
-        <h3 className="font-serif font-bold text-3xl md:text-5xl text-white mb-5 tracking-tight drop-shadow-2xl transition-transform duration-500 group-hover:-translate-y-2">
+        <h3 className="font-serif font-bold text-3xl md:text-4xl lg:text-3xl xl:text-4xl text-white mb-5 tracking-tight drop-shadow-2xl transition-transform duration-500 group-hover:-translate-y-2">
             {title}
         </h3>
         <div className="overflow-hidden">

@@ -6,6 +6,7 @@ import { NAVIGATION_LINKS } from '../constants';
 import Logo from './Logo';
 import { useStore } from '../context/StoreContext';
 import { Product } from '../types';
+import { categoryPath } from '../data/categories';
 
 const Header: React.FC = () => {
   const { cart, products, categories, siteContent, currentUser } = useStore();
@@ -44,7 +45,7 @@ const Header: React.FC = () => {
 
   // Determine transparent routes (Home and Shop)
   const isHome = location.pathname === '/';
-  const isTransparentRoute = isHome || location.pathname === '/shop';
+  const isTransparentRoute = isHome || location.pathname === '/shop' || location.pathname.startsWith('/category/');
   
   const cartCount = cart.reduce((acc, item) => acc + item.quantity, 0);
 
@@ -55,7 +56,7 @@ const Header: React.FC = () => {
     return link;
   });
 
-  const trendingTerms = siteContent.home.trendingTags || ['Espresso', 'Hario V60', 'Ethiopia', 'Decaf', 'Scale'];
+  const trendingTerms = siteContent.home.trendingTags || ['Commercial Machines', 'Espresso Machines', 'Grinders', 'Pre-Owned'];
 
   useEffect(() => {
     const handleScroll = () => {
@@ -192,14 +193,14 @@ const Header: React.FC = () => {
                           <div className="flex-grow grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 xl:gap-12">
                               {link.subItems.map((category) => (
                                 <div key={category.title} className="flex flex-col">
-                                  <Link to={`/shop?category=${encodeURIComponent(category.title)}`} className="font-serif font-bold text-2xl lg:text-3xl text-nomad-black mb-6 hover:text-nomad-gold transition-colors block">
+                                  <Link to={categoryPath(category.title)} className="font-serif font-bold text-2xl lg:text-3xl text-nomad-black mb-6 hover:text-nomad-gold transition-colors block">
                                     {category.title}
                                   </Link>
                                   <ul className="space-y-3">
                                     {category.items.map((item) => (
                                       <li key={item}>
                                         <Link 
-                                          to={`/shop?category=${encodeURIComponent(category.title)}&subcategory=${encodeURIComponent(item)}`} 
+                                          to={categoryPath(category.title) + '?subcategory=' + encodeURIComponent(item)} 
                                           className="text-nomad-black/60 hover:text-nomad-gold font-medium text-sm lg:text-base transition-colors block"
                                         >
                                           {item}
@@ -328,7 +329,7 @@ const Header: React.FC = () => {
                         {link.subItems.map(sub => (
                           <div key={sub.title} className="pl-4">
                              <Link 
-                               to={`/shop?category=${encodeURIComponent(sub.title)}`} 
+                               to={categoryPath(sub.title)} 
                                className="block text-sm font-bold text-nomad-black mb-2" 
                                onClick={() => setMobileMenuOpen(false)}
                              >
@@ -338,7 +339,7 @@ const Header: React.FC = () => {
                                {sub.items.map(item => (
                                    <Link 
                                      key={item} 
-                                     to={`/shop?category=${encodeURIComponent(sub.title)}&subcategory=${encodeURIComponent(item)}`}
+                                     to={categoryPath(sub.title) + '?subcategory=' + encodeURIComponent(item)}
                                      className="block text-xs text-gray-500 hover:text-nomad-gold"
                                      onClick={() => setMobileMenuOpen(false)}
                                    >

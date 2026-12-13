@@ -2,6 +2,7 @@
 import React from 'react';
 import Logo from './Logo';
 import { Link } from 'react-router-dom';
+import { categoryPath } from '../data/categories';
 import { Instagram, Facebook, Youtube, AtSign } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 
@@ -59,7 +60,7 @@ const Footer: React.FC = () => {
             <div className="md:col-span-2 md:col-start-6 flex flex-col items-center md:items-start space-y-4">
                <h3 className="text-xs font-bold uppercase tracking-widest text-nomad-gold mb-2">Shop</h3>
                {categories.slice(0, 5).map(cat => (
-                   <Link key={cat.title} to={`/shop?category=${encodeURIComponent(cat.title)}`} className="text-nomad-paper/70 hover:text-white transition-colors text-sm">
+                   <Link key={cat.title} to={categoryPath(cat.title)} className="text-nomad-paper/70 hover:text-white transition-colors text-sm">
                        {cat.title}
                    </Link>
                ))}

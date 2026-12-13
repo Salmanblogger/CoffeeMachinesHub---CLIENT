@@ -1,10 +1,11 @@
 
 import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
 import CategoryCard from '../components/CategoryCard';
 import SearchSuggest from '../components/SearchSuggest';
 import TrustStrip from '../components/TrustStrip';
+import Consultation from '../components/Consultation';
 import { useStore } from '../context/StoreContext';
 import { ArrowRight, Search, Quote } from 'lucide-react';
 import { Product } from '../types';
@@ -15,6 +16,14 @@ import { productImageAlt } from '../data/productContent';
 
 const Home: React.FC = () => {
   const [activeTestimonial, setActiveTestimonial] = useState(0);
+  const location = useLocation();
+  useEffect(() => {
+    if (location.hash) {
+      const id = location.hash.slice(1);
+      const timer = setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 300);
+      return () => clearTimeout(timer);
+    }
+  }, [location.hash, location.key]);
   const navigate = useNavigate();
   const { products, siteContent, testimonials, categories, dataLoading } = useStore();
 
@@ -113,6 +122,7 @@ const Home: React.FC = () => {
                                 {term}
                             </button>
                         ))}
+                        <a href="#book-consultation" onClick={(e) => { e.preventDefault(); document.getElementById('book-consultation')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }} className="mt-2 inline-flex items-center px-6 py-2.5 bg-nomad-gold text-white rounded-full text-[10px] md:text-xs font-bold uppercase tracking-widest hover:bg-white hover:text-nomad-black transition-colors pointer-events-auto">Book a Consultation</a>
                     </div>
                 </div>
             </div>
@@ -132,8 +142,6 @@ const Home: React.FC = () => {
                 ))}
              </div>
           </div>
-
-          <TrustStrip />
 
           {/* COLLECTIONS GRID */}
           <section className="py-20 md:py-32 container mx-auto px-6 md:px-12 relative">
@@ -253,6 +261,10 @@ const Home: React.FC = () => {
                 </div>
             </div>
           </section>
+
+          <Consultation />
+
+          <TrustStrip />
 
           {/* TESTIMONIALS (Paper BG, Rounded Cut) */}
           <section className="bg-nomad-paper rounded-t-[3rem] md:rounded-t-[5rem] pt-20 pb-24 md:pt-32 md:pb-40 shadow-[0_-20px_40px_rgba(0,0,0,0.1)] relative z-30 -mt-20">

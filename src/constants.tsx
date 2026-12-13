@@ -13,6 +13,7 @@ export const NAVIGATION_LINKS: NavLink[] = [
     href: '/shop'
   },
   { label: 'SERVICES', href: '/services' },
+  { label: 'BOOK A CONSULTATION', href: '/#book-consultation' },
   { label: 'ABOUT', href: '/about' },
   { label: 'BLOGS', href: '/blogs' },
   { label: 'CONTACT', href: '/contact' },

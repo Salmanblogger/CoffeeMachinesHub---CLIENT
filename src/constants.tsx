@@ -65,6 +65,6 @@ export const FAQS: FAQItem[] = [
   },
   {
     question: 'Where is Coffee Machines Hub located?',
-    answer: 'Our shop is at G-22, City Star Shopping Centre, Model Town Link Rd, Lahore, and is open daily from 11 AM to 11 PM.'
+    answer: 'We have two branches. Lahore Branch: 189/F, P Block, Model Town Extension, Lahore. Islamabad Branch: Street 2, Al Jannat Garden, Lehtrar Road, Islamabad. Both are open daily from 11 AM to 11 PM.'
   }
 ];

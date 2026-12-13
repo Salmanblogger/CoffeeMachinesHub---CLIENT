@@ -14,12 +14,26 @@ export const DEFAULT_IMAGE =
 export const BUSINESS = {
   name: SITE_NAME,
   telephone: '+923104811011',
-  streetAddress: 'G-22, City Star Shopping Centre, Model Town Link Rd',
+  streetAddress: '189/F, P Block, Model Town Extension',
   addressLocality: 'Lahore',
   addressRegion: 'Punjab',
   addressCountry: 'PK',
-  latitude: 31.463975,
-  longitude: 74.315093,
+  branches: [
+    {
+      id: 'lahore-branch',
+      name: 'Coffee Machines Hub - Lahore Branch',
+      streetAddress: '189/F, P Block, Model Town Extension',
+      addressLocality: 'Lahore',
+      addressRegion: 'Punjab',
+    },
+    {
+      id: 'islamabad-branch',
+      name: 'Coffee Machines Hub - Islamabad Branch',
+      streetAddress: 'Street 2, Al Jannat Garden, Lehtrar Road',
+      addressLocality: 'Islamabad',
+      addressRegion: 'Islamabad Capital Territory',
+    },
+  ],
   opens: '11:00',
   closes: '23:00',
 };

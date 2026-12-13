@@ -94,14 +94,14 @@ const defaultSiteContent: SiteContent = {
   },
   about: { 
     heroTitle: "The Pursuit of \n Excellence", 
-    heroSubtitle: "Commercial coffee machines, automatic coffee grinders and barista equipment, supplied, installed and supported from our Model Town Link Road showroom in Lahore.", 
+    heroSubtitle: "Commercial coffee machines, automatic coffee grinders and barista equipment, supplied, installed and supported from our branches in Model Town Extension, Lahore and on Lehtrar Road, Islamabad.", 
     heroImage: "/images/about-showroom.jpg", 
     storyTitle: "Your Coffee Machine Specialist in Lahore", 
     storyText: "Coffee Machines Hub is a Lahore-based coffee machine specialist supplying commercial coffee machines, commercial espresso machines, automatic coffee grinders and barista equipment to cafés, restaurants, hotels and offices across Pakistan.", 
     values: [{ title: "Quality", text: "We never compromise on the quality of our machines and equipment." }] 
   },
   contact: { 
-    address: "G-22, City Star Shopping Centre, Model Town Link Rd, Lahore, Pakistan", 
+    address: "Lahore Branch: 189/F, P Block, Model Town Extension, Lahore | Islamabad Branch: Street 2, Al Jannat Garden, Lehtrar Road, Islamabad", 
     email: "info@coffeemachineshub.com", 
     phone: "+923104811011", 
     faqs: FAQS 
@@ -163,8 +163,26 @@ const HERO_IMAGE_FALLBACKS: Record<string, string> = {
   about: '/images/about-showroom.jpg',
 };
 
+// Saved CMS content (Admin > Content) may still hold the old Lahore showroom
+// address. Replace any such string with the current Lahore & Islamabad branches.
+const OLD_ADDRESS_COPY = /(city\s*star|g-22|link\s*(rd|road))/i;
+
+const replaceOldAddress = (value: any, fallback: any): any => {
+  if (typeof value === 'string') return OLD_ADDRESS_COPY.test(value) ? (typeof fallback === 'string' ? fallback : defaultSiteContent.contact.address) : value;
+  if (Array.isArray(value)) return value.map((v, i) => replaceOldAddress(v, Array.isArray(fallback) ? fallback[i] : undefined));
+  if (value && typeof value === 'object') {
+    const out: any = { ...value };
+    Object.keys(out).forEach(k => {
+      out[k] = replaceOldAddress(out[k], fallback && typeof fallback === 'object' ? fallback[k] : undefined);
+    });
+    return out;
+  }
+  return value;
+};
+
 const mergeContentSection = (key: string, current: any, data: any) => {
-  const merged = { ...current, ...scrubUnwantedCopy(data, (defaultSiteContent as any)[key]) };
+  const sectionDefault = (defaultSiteContent as any)[key];
+  const merged = { ...current, ...replaceOldAddress(scrubUnwantedCopy(data, sectionDefault), sectionDefault) };
   const fallbackHero = HERO_IMAGE_FALLBACKS[key];
   if (fallbackHero && typeof merged.heroImage === 'string' && OLD_HERO_IMAGES.some(id => merged.heroImage.includes(id))) {
     merged.heroImage = fallbackHero;

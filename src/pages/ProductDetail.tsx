@@ -11,7 +11,8 @@ import { useSeo, productLd, breadcrumbLd, truncate, whatsAppUrl } from '../utils
 import { isQuoteProduct } from '../data/defaultProducts';
 
 const CMH_PHONE = '+923104811011';
-const CMH_SHOWROOM = 'G-22, City Star Shopping Centre, Model Town Link Rd, Lahore';
+const CMH_LAHORE_BRANCH = '189/F, P Block, Model Town Extension, Lahore';
+const CMH_ISLAMABAD_BRANCH = 'Street 2, Al Jannat Garden, Lehtrar Road, Islamabad';
 type DetailTab = 'overview' | 'price';
 
 // Icon mapping for features
@@ -441,7 +442,9 @@ const ProductDetail = () => {
                   </a>
                   <div className="mt-6 pt-6 border-t border-white/10 flex gap-3 text-sm text-gray-300">
                     <MapPin size={20} className="text-nomad-gold shrink-0 mt-0.5" />
-                    <p><strong className="text-white">Visit our showroom:</strong> {CMH_SHOWROOM}. Open daily 11 AM–11 PM.</p>
+                    <p><strong className="text-white">Lahore Branch:</strong> {CMH_LAHORE_BRANCH}</p>
+                    <p><strong className="text-white">Islamabad Branch:</strong> {CMH_ISLAMABAD_BRANCH}</p>
+                    <p>Open daily 11 AM–11 PM.</p>
                   </div>
                 </section>
               </div>

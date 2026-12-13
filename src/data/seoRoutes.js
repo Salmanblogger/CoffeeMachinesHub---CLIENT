@@ -26,9 +26,9 @@ export const SEO_ROUTES = {
   "about": {
     "path": "/about",
     "title": "Coffee Machine Supplier in Lahore, Pakistan | Coffee Machines Hub",
-    "description": "Lahore coffee machine supplier on Model Town Link Road: commercial coffee machines, automatic coffee grinders and barista equipment, supplied across Pakistan.",
+    "description": "Coffee machine supplier in Model Town Extension, Lahore & Islamabad: commercial coffee machines, automatic coffee grinders and barista equipment, supplied across Pakistan.",
     "h1": "Coffee Machine Supplier in Lahore, Pakistan",
-    "intro": "Coffee Machines Hub supplies commercial coffee machines, automatic coffee grinders and barista equipment from our Model Town Link Road showroom in Lahore."
+    "intro": "Coffee Machines Hub supplies commercial coffee machines, automatic coffee grinders and barista equipment from our branches in Model Town Extension, Lahore and Islamabad."
   },
   "blogs": {
     "path": "/blogs",
@@ -39,9 +39,9 @@ export const SEO_ROUTES = {
   },
   "contact": {
     "path": "/contact",
-    "title": "Contact Coffee Machines Hub | Model Town Link Rd, Lahore",
-    "description": "Visit our coffee machine showroom at G-22, City Star Shopping Centre, Model Town Link Rd, Lahore, open daily 11 AM-11 PM, or WhatsApp +923104811011 for prices.",
+    "title": "Contact Coffee Machines Hub | Lahore & Islamabad Branches",
+    "description": "Visit our Lahore Branch in Model Town Extension or Islamabad Branch on Lehtrar Road, open daily 11 AM-11 PM, or WhatsApp +923104811011 for prices.",
     "h1": "Contact Our Coffee Machine Shop in Lahore",
-    "intro": "Visit Coffee Machines Hub at G-22, City Star Shopping Centre, Model Town Link Rd, Lahore, open daily 11 AM to 11 PM, or message +923104811011 on WhatsApp."
+    "intro": "Visit Coffee Machines Hub at our Lahore Branch, 189/F, P Block, Model Town Extension, Lahore, or our Islamabad Branch, Street 2, Al Jannat Garden, Lehtrar Road, Islamabad. Open daily 11 AM to 11 PM, or message +923104811011 on WhatsApp."
   }
 };

@@ -21,7 +21,7 @@ if (!existsSync(indexPath)) {
 }
 const template = readFileSync(indexPath, 'utf8');
 const NAV = '<nav><a href="/shop">Shop coffee machines</a> · <a href="/services">Services</a> · <a href="/about">About</a> · <a href="/blogs">Blog</a> · <a href="/contact">Contact</a></nav>';
-const ADDRESS = '<p>G-22, City Star Shopping Centre, Model Town Link Rd, Lahore, Pakistan · Open daily 11 AM–11 PM · WhatsApp +923104811011</p>';
+const ADDRESS = '<p>Lahore Branch: 189/F, P Block, Model Town Extension, Lahore · Islamabad Branch: Street 2, Al Jannat Garden, Lehtrar Road, Islamabad · Open daily 11 AM–11 PM · WhatsApp +923104811011</p>';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const escText = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');

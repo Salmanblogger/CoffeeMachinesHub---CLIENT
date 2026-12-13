@@ -49,7 +49,8 @@ const Footer: React.FC = () => {
                    {description}
                 </p>
                 <address className="not-italic text-nomad-paper/60 text-xs leading-relaxed mt-4 max-w-xs">
-                   G-22, City Star Shopping Centre, Model Town Link Rd, Lahore, Pakistan<br />
+                   <strong className="text-nomad-paper/80">Lahore Branch:</strong> 189/F, P Block, Model Town Extension, Lahore<br />
+                   <strong className="text-nomad-paper/80">Islamabad Branch:</strong> Street 2, Al Jannat Garden, Lehtrar Road, Islamabad<br />
                    Open daily 11 AM – 11 PM
                 </address>
             </div>

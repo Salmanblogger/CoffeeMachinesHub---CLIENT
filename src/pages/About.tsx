@@ -56,7 +56,7 @@ const About: React.FC = () => {
                        We believe great coffee starts with the right equipment. From helping you choose the right commercial espresso machine and automatic coffee grinder to installation, barista training and after-sales technical support, our mission is to keep cafés, restaurants, hotels and offices across Pakistan running reliably.
                    </p>
                    <p>
-                       <strong>Commercial brands:</strong> La Marzocco, Nuova Simonelli, Victoria Arduino, Faema, Sanremo, Rancilio, Mahlkönig, Fiorenzato and PUQpress. Enjoy free delivery and installation in Lahore and Islamabad, and visit our showroom at G-22, City Star Shopping Centre, Model Town Link Road, Lahore.
+                       <strong>Commercial brands:</strong> La Marzocco, Nuova Simonelli, Victoria Arduino, Faema, Sanremo, Rancilio, Mahlkönig, Fiorenzato and PUQpress. Enjoy free delivery and installation in Lahore and Islamabad, and visit our <strong>Lahore Branch</strong> at 189/F, P Block, Model Town Extension, Lahore, or our <strong>Islamabad Branch</strong> at Street 2, Al Jannat Garden, Lehtrar Road, Islamabad.
                    </p>
                </div>
             </div>

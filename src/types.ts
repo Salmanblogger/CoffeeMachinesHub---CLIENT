@@ -28,6 +28,12 @@ export interface Product {
   specs?: { label: string; value: string }[];
   /** Recommended commercial pairings (grinders, tampers, filtration). */
   pairings?: string[];
+  /** Who the product suits (shown as 'Ideal for'). */
+  idealFor?: string[];
+  /** Optional hand-written FAQ; otherwise generated from the product data. */
+  faq?: { question: string; answer: string }[];
+  /** Optional meta description override (max ~160 chars). */
+  seoDescription?: string;
 }
 
 export interface CartItem extends Product {

@@ -175,6 +175,7 @@ const ProductDetail = () => {
   const features = getFeatures(product);
   const isQuote = isQuoteProduct(product);
   const isPreOwned = isPreOwnedProduct(product);
+  const groupCount = product?.tags?.some(t => t.trim().toLowerCase() === '2 group') ? 2 : 3;
   const quoteMessage = 'Hi Coffee Machines Hub, please share the current price and availability for the ' + product.title + '.';
   const quoteUrl = whatsAppUrl(CMH_PHONE, quoteMessage);
   const phoneHref = 'tel:' + CMH_PHONE;
@@ -440,7 +441,7 @@ const ProductDetail = () => {
                     <p className="inline-block mb-4 text-[10px] font-bold uppercase tracking-widest text-nomad-gold bg-nomad-gold/10 px-3 py-1.5 rounded-full">Condition: Pre-Owned</p>
                   )}
                   <p className="text-gray-600 leading-relaxed mb-3">
-                    {isQuote ? 'Price on request. ' : ''}{isPreOwned ? 'This is a Pre-Owned machine, inspected, serviced, descaled and calibrated by Coffee Machines Hub technicians. ' : ''}Configuration quoted: <strong>3-Group flagship</strong> (2-Group availability upon request). Commercial espresso machine pricing in Pakistan is quoted based on configuration, finish and the current import exchange rate, so we share a current written quote instead of a fixed list price.
+                    {isQuote ? 'Price on request. ' : ''}{isPreOwned ? 'This is a Pre-Owned machine, inspected, serviced, descaled and calibrated by Coffee Machines Hub technicians. ' : ''}{groupCount === 2 ? <>Configuration quoted: <strong>2-Group</strong>.</> : <>Configuration quoted: <strong>3-Group flagship</strong> (2-Group availability upon request).</>} Commercial espresso machine pricing in Pakistan is quoted based on configuration, finish and the current import exchange rate, so we share a current written quote instead of a fixed list price.
                   </p>
                   {!isQuote && <p className="text-lg font-bold text-nomad-black">Indicative price: Rs. {product.price.toLocaleString()} <span className="text-xs font-normal text-gray-500">(confirm current price on WhatsApp)</span></p>}
                 </section>

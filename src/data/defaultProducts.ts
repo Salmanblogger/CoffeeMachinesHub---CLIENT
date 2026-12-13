@@ -100,6 +100,48 @@ export const DEFAULT_PRODUCTS: Product[] = [
       { title: 'Installation & Support', icon: 'box', content: 'Pre-Owned machine inspected, serviced and calibrated by Coffee Machines Hub technicians, with free delivery and installation in Lahore and Islamabad and technical support with genuine Italian spare parts.' },
     ],
   },
+  {
+    id: 'promac-green-plus-2-group',
+    title: 'Promac Green Plus 2-Group',
+    brand: 'Promac',
+    price: 0,
+    priceOnRequest: true,
+    image: '/images/products/promac-green-plus-2-group.jpg',
+    category: 'Pre-Owned',
+    tags: ['Pre-Owned', 'Commercial', 'Espresso Machine', '2 Group', 'Promac', 'Automatic Volumetric'],
+    isFeatured: true,
+    isRecommended: true,
+    subtitle: 'Italian professional automatic (ME volumetric) 2-group commercial espresso machine in black finish. Pre-Owned.',
+    description:
+      'The Promac Green Plus 2-Group (ME) is an Italian professional automatic volumetric 2-group espresso machine in a black finish, a good fit for busy cafés, restaurants and hotels. Its LCD display lets you control the boiler temperature and program on/off/day-off scheduling, and it shows the drink counter, water consumption and technical and scheduled maintenance alerts. Each group has a 6-button programmable volumetric keypad for single and double short and long doses plus continuous/stop. Standard features include a cup warmer, a hot-water mixer for tea, automatic boiler level and a dual-scale gauge showing boiler and pump pressure. Condition: Pre-Owned, fully inspected, serviced, descaled and calibrated by Coffee Machines Hub technicians, with free delivery and installation in Lahore and Islamabad.',
+    specs: [
+      { label: 'Brand / Model', value: 'Promac Green Plus (ME)' },
+      { label: 'Configuration', value: '2-Group' },
+      { label: 'Type', value: 'Italian professional automatic (ME volumetric) commercial espresso machine' },
+      { label: 'Finish', value: 'Black' },
+      { label: 'Display', value: 'LCD display: boiler temperature control, on/off/day-off scheduling, drink counter, water consumption, technical and scheduled maintenance alerts' },
+      { label: 'Dosing', value: '6-button programmable volumetric keypad per group (single/double short and long doses plus continuous/stop)' },
+      { label: 'Boiler capacity', value: '11 L' },
+      { label: 'Heating element', value: '4300 W' },
+      { label: 'Voltage', value: '220–240 V single-phase or 380–415 V 3N, 50/60 Hz' },
+      { label: 'Dimensions (W × D × H)', value: '765 × 530 × 560 mm' },
+      { label: 'Weight', value: 'Approx. 73 kg (gross)' },
+      { label: 'Standard features', value: 'Cup warmer, hot-water mixer for tea, automatic boiler level, dual-scale boiler/pump pressure gauge' },
+      { label: 'Best suited for', value: 'Busy cafés, restaurants and hotels' },
+      { label: 'Condition', value: PRE_OWNED_CONDITION },
+    ],
+    pairings: [
+      'Mahlkönig or Fiorenzato automatic commercial coffee grinder',
+      'Inline commercial water filtration',
+    ],
+    features: [
+      { title: 'LCD Display & Scheduling', icon: 'cpu', content: 'The LCD display controls boiler temperature, programs on/off/day-off scheduling and shows the drink counter, water consumption and technical and scheduled maintenance alerts.' },
+      { title: 'Programmable Volumetric Dosing', icon: 'settings', content: 'A 6-button programmable volumetric keypad on each group gives single and double short and long doses plus continuous/stop for consistent shots through busy service.' },
+      { title: '11 L Boiler & Pressure Gauge', icon: 'thermometer', content: 'An 11 L boiler with a 4300 W heating element, automatic boiler level and a dual-scale gauge showing boiler and pump pressure.' },
+      { title: 'Cup Warmer & Tea Water', icon: 'award', content: 'Standard cup warmer and hot-water mixer for tea. A good fit for busy cafés, restaurants and hotels.' },
+      { title: 'Installation & Support', icon: 'box', content: 'Pre-Owned machine inspected, serviced and calibrated by Coffee Machines Hub technicians, with free delivery and installation in Lahore and Islamabad and technical support with genuine Italian spare parts.' },
+    ],
+  },
 ];
 
 const norm = (s: string) => (s || '').trim().toLowerCase();

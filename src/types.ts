@@ -34,6 +34,8 @@ export interface Product {
   faq?: { question: string; answer: string }[];
   /** Optional meta description override (max ~160 chars). */
   seoDescription?: string;
+  /** Placeholder listing: noindex and out of the sitemap until it has a real photo. */
+  isDemo?: boolean;
 }
 
 export interface CartItem extends Product {

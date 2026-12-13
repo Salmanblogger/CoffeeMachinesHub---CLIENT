@@ -6,6 +6,8 @@
 // Only facts already confirmed for each machine belong here: no invented warranty,
 // service history or prices.
 
+import { DEMO_PRODUCTS } from './demoProducts.js';
+
 export const PRE_OWNED_CATEGORY = 'Pre-Owned';
 export const PRE_OWNED_CONDITION = 'Pre-Owned – fully inspected, serviced, descaled and calibrated by Coffee Machines Hub technicians';
 
@@ -15,7 +17,7 @@ export const LEGACY_PRODUCT_IDS = {
   'la-marzocco-strada-mp-3-group': 'la-marzocco-strada-ee-3-group',
 };
 
-export const DEFAULT_PRODUCTS = [
+export const REAL_PRODUCTS = [
   {
     id: 'sanremo-cafe-racer-3-group',
     title: 'Sanremo Café Racer 3-Group',
@@ -153,3 +155,6 @@ export const DEFAULT_PRODUCTS = [
     ],
   },
 ];
+
+// Real listings first, then the placeholder demo listings (isDemo: true).
+export const DEFAULT_PRODUCTS = [...REAL_PRODUCTS, ...DEMO_PRODUCTS];

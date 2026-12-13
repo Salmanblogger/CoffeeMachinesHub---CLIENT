@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Commercial machine: photo coming soon">
+  <rect width="800" height="1000" fill="#F1ECE2"/>
+  <rect x="40" y="40" width="720" height="920" rx="36" fill="none" stroke="#D9D0BF" stroke-width="3" stroke-dasharray="14 12"/>
+  <g fill="none" stroke="#3B261B" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.78">
+    <rect x="170" y="250" width="460" height="230" rx="18"/>
+    <path d="M170 300h460"/>
+    <rect x="215" y="480" width="70" height="46" rx="8"/><rect x="365" y="480" width="70" height="46" rx="8"/><rect x="515" y="480" width="70" height="46" rx="8"/>
+    <path d="M250 526v36M400 526v36M550 526v36"/>
+    <path d="M220 562h60M370 562h60M520 562h60"/>
+    <rect x="150" y="640" width="500" height="40" rx="10"/>
+    <circle cx="250" cy="375" r="26"/><circle cx="400" cy="375" r="26"/><circle cx="550" cy="375" r="26"/>
+    <path d="M190 250v-34h420v34"/>
+  </g>
+  <text x="400" y="800" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-size="44" font-weight="700" fill="#3B261B">Photo coming soon</text>
+  <text x="400" y="852" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-size="26" letter-spacing="6" fill="#8A6B3F">COMMERCIAL MACHINE</text>
+</svg>

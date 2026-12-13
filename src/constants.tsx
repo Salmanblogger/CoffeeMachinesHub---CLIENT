@@ -42,6 +42,12 @@ export const INITIAL_CATEGORIES = [
     items: ['Barista Tools', 'Cleaning Supplies', 'Parts & Spares', 'Serveware'],
     image: `https://images.unsplash.com/photo-1544655615-5654316d2e61?${OPT}`,
     video: ''
+  },
+  {
+    title: 'Pre-Owned',
+    items: ['Pre-Owned Commercial Espresso Machines'],
+    image: '/images/products/sanremo-cafe-racer-3-group.jpg',
+    video: ''
   }
 ];
 

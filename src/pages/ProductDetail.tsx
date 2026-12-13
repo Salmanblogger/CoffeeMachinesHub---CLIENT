@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { useParams, Link, useSearchParams } from 'react-router-dom';
+import { useParams, Link, useSearchParams, Navigate } from 'react-router-dom';
 import { useStore } from '../context/StoreContext';
 import { 
   Heart, ShieldCheck, Coffee, CheckCircle, Star, 
@@ -8,7 +8,7 @@ import {
 import ProductCard from '../components/ProductCard';
 import { Product, Feature } from '../types';
 import { useSeo, productLd, breadcrumbLd, truncate, whatsAppUrl } from '../utils/seo';
-import { isQuoteProduct } from '../data/defaultProducts';
+import { isQuoteProduct, isPreOwnedProduct, LEGACY_PRODUCT_IDS } from '../data/defaultProducts';
 
 const CMH_PHONE = '+923104811011';
 const CMH_LAHORE_BRANCH = '189/F, P Block, Model Town Extension, Lahore';
@@ -34,6 +34,8 @@ const IconMap = {
 const ProductDetail = () => {
   const { id } = useParams() as { id: string };
   const { toggleWishlist, addToCart, currentUser, products, dataLoading } = useStore();
+  // Old URLs (e.g. the earlier La Marzocco listing) resolve to the renamed product.
+  const legacyTarget = LEGACY_PRODUCT_IDS[id];
   const product = products.find(p => p.id === id);
   const [openFeatureIndex, setOpenFeatureIndex] = useState<number | null>(0);
   const [showToast, setShowToast] = useState(false);
@@ -84,6 +86,11 @@ const ProductDetail = () => {
       ]),
     ],
   } : { title: 'Coffee Machine', path: '/product/' + id, noindex: !dataLoading });
+
+  if (legacyTarget) {
+    const qs = searchParams.toString();
+    return <Navigate to={'/product/' + legacyTarget + (qs ? '?' + qs : '')} replace />;
+  }
 
   if (!product && dataLoading) {
     return (
@@ -167,6 +174,7 @@ const ProductDetail = () => {
 
   const features = getFeatures(product);
   const isQuote = isQuoteProduct(product);
+  const isPreOwned = isPreOwnedProduct(product);
   const quoteMessage = 'Hi Coffee Machines Hub, please share the current price and availability for the ' + product.title + '.';
   const quoteUrl = whatsAppUrl(CMH_PHONE, quoteMessage);
   const phoneHref = 'tel:' + CMH_PHONE;
@@ -207,6 +215,11 @@ const ProductDetail = () => {
                 {product.soldOut && (
                   <div className="absolute top-6 left-6 bg-white/90 backdrop-blur px-4 py-2 text-[10px] font-bold uppercase tracking-widest border border-gray-100">
                     Sold Out
+                  </div>
+                )}
+                {isPreOwned && (
+                  <div className={`absolute ${product.soldOut ? 'top-16' : 'top-6'} left-6 bg-nomad-black/85 backdrop-blur text-nomad-gold px-4 py-2 text-[10px] font-bold uppercase tracking-widest rounded-sm`}>
+                    Pre-Owned
                   </div>
                 )}
              </div>
@@ -269,6 +282,16 @@ const ProductDetail = () => {
                   <p className="text-gray-500 mb-8 md:mb-10 leading-relaxed font-light text-sm md:text-base">
                     {product.description}
                   </p>
+                )}
+
+                {isPreOwned && (
+                  <div className="mb-8 md:mb-10 rounded-2xl border border-nomad-gold/30 bg-nomad-gold/5 p-5 flex gap-3">
+                    <ShieldCheck size={22} className="text-nomad-gold shrink-0 mt-0.5" />
+                    <div className="text-sm text-gray-600 leading-relaxed">
+                      <strong className="block text-nomad-black uppercase tracking-widest text-xs mb-1">Condition: Pre-Owned</strong>
+                      Inspected, serviced, descaled and calibrated by Coffee Machines Hub technicians. Comes with <strong className="text-nomad-black">Free Delivery &amp; Installation in Lahore and Islamabad</strong>, technical support and genuine Italian spare parts. Ask for your exact PKR quote on WhatsApp.
+                    </div>
+                  </div>
                 )}
 
                 {/* Selectors */}
@@ -413,8 +436,11 @@ const ProductDetail = () => {
                 <section className="bg-white border border-gray-200 rounded-2xl p-6 md:p-8">
                   <span className="text-nomad-gold text-xs font-bold tracking-[0.2em] uppercase">Model &amp; Configuration</span>
                   <h2 className="text-2xl md:text-3xl font-serif font-bold mt-2 mb-4">{product.title}</h2>
+                  {isPreOwned && (
+                    <p className="inline-block mb-4 text-[10px] font-bold uppercase tracking-widest text-nomad-gold bg-nomad-gold/10 px-3 py-1.5 rounded-full">Condition: Pre-Owned</p>
+                  )}
                   <p className="text-gray-600 leading-relaxed mb-3">
-                    {isQuote ? 'Price on request. ' : ''}Configuration quoted: <strong>3-Group flagship</strong> (2-Group availability upon request). Commercial espresso machine pricing in Pakistan is quoted based on configuration, finish and the current import exchange rate, so we share a current written quote instead of a fixed list price.
+                    {isQuote ? 'Price on request. ' : ''}{isPreOwned ? 'This is a Pre-Owned machine, inspected, serviced, descaled and calibrated by Coffee Machines Hub technicians. ' : ''}Configuration quoted: <strong>3-Group flagship</strong> (2-Group availability upon request). Commercial espresso machine pricing in Pakistan is quoted based on configuration, finish and the current import exchange rate, so we share a current written quote instead of a fixed list price.
                   </p>
                   {!isQuote && <p className="text-lg font-bold text-nomad-black">Indicative price: Rs. {product.price.toLocaleString()} <span className="text-xs font-normal text-gray-500">(confirm current price on WhatsApp)</span></p>}
                 </section>
@@ -425,7 +451,14 @@ const ProductDetail = () => {
                     <li className="flex gap-3"><CheckCircle size={20} className="text-nomad-gold shrink-0 mt-0.5" /><span><strong className="text-nomad-black">Free Delivery &amp; Installation in Lahore and Islamabad</strong> (nationwide delivery and technician dispatch available across Pakistan)</span></li>
                     <li className="flex gap-3"><CheckCircle size={20} className="text-nomad-gold shrink-0 mt-0.5" /><span>Pre-installation electrical, plumbing and water filtration consultation</span></li>
                     <li className="flex gap-3"><CheckCircle size={20} className="text-nomad-gold shrink-0 mt-0.5" /><span>On-site pressure and temperature calibration plus barista handover</span></li>
-                    <li className="flex gap-3"><CheckCircle size={20} className="text-nomad-gold shrink-0 mt-0.5" /><span>Warranty coverage and ongoing technical support with genuine Italian spare parts</span></li>
+                    {isPreOwned ? (
+                      <>
+                        <li className="flex gap-3"><CheckCircle size={20} className="text-nomad-gold shrink-0 mt-0.5" /><span><strong className="text-nomad-black">Pre-Owned condition:</strong> inspected, serviced, descaled and calibrated by Coffee Machines Hub technicians before handover</span></li>
+                        <li className="flex gap-3"><CheckCircle size={20} className="text-nomad-gold shrink-0 mt-0.5" /><span>Ongoing technical support with genuine Italian spare parts</span></li>
+                      </>
+                    ) : (
+                      <li className="flex gap-3"><CheckCircle size={20} className="text-nomad-gold shrink-0 mt-0.5" /><span>Warranty coverage and ongoing technical support with genuine Italian spare parts</span></li>
+                    )}
                   </ul>
                 </section>
               </div>

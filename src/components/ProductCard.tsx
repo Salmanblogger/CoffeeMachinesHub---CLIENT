@@ -5,7 +5,7 @@ import { MessageCircle, Tag } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { DEFAULT_PRODUCT_IMAGE } from '../constants';
 import { isPlayableVideo, whatsAppUrl } from '../utils/seo';
-import { isQuoteProduct } from '../data/defaultProducts';
+import { isQuoteProduct, isPreOwnedProduct } from '../data/defaultProducts';
 
 interface ProductCardProps {
   product: Product;
@@ -21,6 +21,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, variant = 'simple' }
 
   const hasVideo = isPlayableVideo(product.hoverVideo);
   const isQuote = isQuoteProduct(product);
+  const isPreOwned = isPreOwnedProduct(product);
 
   const handleMouseEnter = () => {
     setIsHovered(true);
@@ -57,6 +58,13 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, variant = 'simple' }
         {product.soldOut && (
           <div className="absolute top-4 left-4 bg-white/90 backdrop-blur text-black text-[10px] font-bold px-3 py-1.5 z-20 uppercase tracking-widest rounded-sm">
             Sold Out
+          </div>
+        )}
+
+        {/* Pre-Owned Badge */}
+        {isPreOwned && (
+          <div className={`absolute ${product.soldOut ? 'top-14' : 'top-4'} left-4 bg-nomad-black/85 backdrop-blur text-nomad-gold text-[10px] font-bold px-3 py-1.5 z-20 uppercase tracking-widest rounded-sm`}>
+            Pre-Owned
           </div>
         )}
         
@@ -97,6 +105,9 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, variant = 'simple' }
       
       {/* Product Info */}
       <div className="flex flex-col items-start space-y-1">
+        {isPreOwned && (
+          <span className="text-[10px] font-bold uppercase tracking-widest text-gray-500">Pre-Owned · Inspected &amp; Serviced</span>
+        )}
         <Link to={`/product/${product.id}`}>
           <h3 className="font-sans font-bold text-lg leading-tight group-hover:text-nomad-gold transition-colors duration-300">
             {product.title}

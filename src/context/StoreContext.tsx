@@ -2,7 +2,7 @@
 import React, { createContext, useContext, useState, useEffect, useMemo } from 'react';
 import { Product, BlogPost, Order, User, SiteContent, NavCategory, Testimonial, Message, CartItem } from '../types';
 import { DEFAULT_BLOG_POSTS } from '../data/defaultBlogs';
-import { DEFAULT_PRODUCTS, mergeWithDefaultProducts } from '../data/defaultProducts';
+import { DEFAULT_PRODUCTS, mergeWithDefaultProducts, PRE_OWNED_CATEGORY } from '../data/defaultProducts';
 import { BRAND_LOGOS, INITIAL_CATEGORIES, FAQS } from '../constants';
 import { supabase } from '../supabase';
 import { useToast } from './ToastContext';
@@ -208,7 +208,13 @@ export const StoreProvider = ({ children }: { children?: React.ReactNode }) => {
   // Built-in featured machines + products saved in Supabase. Saved products win on matching id or name, so nothing is duplicated.
   const products = useMemo<Product[]>(() => mergeWithDefaultProducts(savedProducts), [savedProducts]);
   const builtInProductIds = useMemo<string[]>(() => { const have = new Set(products.map(p => p.id)); const saved = new Set(savedProducts.map(p => p.id)); return DEFAULT_PRODUCTS.filter(p => have.has(p.id) && !saved.has(p.id)).map(p => p.id); }, [products, savedProducts]);
-  const [categories, setCategoriesState] = useState<NavCategory[]>(INITIAL_CATEGORIES);
+  const [categories, setCategoriesStateRaw] = useState<NavCategory[]>(INITIAL_CATEGORIES);
+  // Keep the Pre-Owned category available in filters/menus even when navigation was saved in Admin before it existed.
+  const setCategoriesState = (list: NavCategory[]) => setCategoriesStateRaw(
+    list.some(c => (c.title || '').trim().toLowerCase() === PRE_OWNED_CATEGORY.toLowerCase())
+      ? list
+      : [...list, { title: PRE_OWNED_CATEGORY, items: ['Pre-Owned Commercial Espresso Machines'], image: '/images/products/sanremo-cafe-racer-3-group.jpg', video: '' }]
+  );
   const [siteContent, setSiteContent] = useState<SiteContent>(defaultSiteContent);
   const [currentUser, setCurrentUser] = useState<User | null>(null);
   const [blogPosts, setBlogPosts] = useState<BlogPost[]>([]);

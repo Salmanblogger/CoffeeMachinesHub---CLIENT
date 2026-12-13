@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { DEFAULT_PRODUCT_IMAGE } from '../constants';
+import { categoryTile } from '../data/categoryTiles';
 import { isPlayableVideo } from '../utils/seo';
 import { categoryPath } from '../data/categories';
 
@@ -10,10 +10,11 @@ interface CategoryCardProps {
   video?: string;
 }
 
-const CategoryCard: React.FC<CategoryCardProps> = ({ title, image, video }) => {
+const CategoryCard: React.FC<CategoryCardProps> = ({ title, video }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [imageLoaded, setImageLoaded] = useState(false);
-  const [imgSrc, setImgSrc] = useState(image || DEFAULT_PRODUCT_IMAGE);
+  const tile = categoryTile(title);
+  const [imgSrc, setImgSrc] = useState(tile.image);
 
   return (
     <Link 
@@ -30,9 +31,9 @@ const CategoryCard: React.FC<CategoryCardProps> = ({ title, image, video }) => {
       <div className="absolute inset-0 z-0 transition-transform duration-[1.5s] ease-out group-hover:scale-110">
          <img 
             src={imgSrc} 
-            alt={title ? title + ' – commercial coffee equipment category at Coffee Machines Hub' : 'Coffee Machines Hub commercial equipment'} 
+            alt={tile.alt} 
             onLoad={() => setImageLoaded(true)}
-            onError={() => setImgSrc(DEFAULT_PRODUCT_IMAGE)}
+            onError={() => setImgSrc('/images/placeholders/machines.svg')}
             className={`w-full h-full object-cover transition-opacity duration-1000 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
             loading="lazy"
          />

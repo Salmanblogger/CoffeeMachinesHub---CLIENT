@@ -4,7 +4,7 @@ import { NavLink, Product, BlogPost, FAQItem } from './types';
 // Appending optimization parameters for production performance
 const OPT = "&w=800&q=75&auto=format";
 
-export const DEFAULT_PRODUCT_IMAGE = "https://images.unsplash.com/photo-1587491439243-7f722a84d4ae?auto=format&fit=crop&q=80&w=800";
+export const DEFAULT_PRODUCT_IMAGE = "/images/placeholders/machines.svg";
 
 export const NAVIGATION_LINKS: NavLink[] = [
   { label: 'HOME', href: '/' },
@@ -22,25 +22,25 @@ export const INITIAL_CATEGORIES = [
   {
     title: 'Machines',
     items: ['Commercial Espresso Machines', 'Multi-Group Machines', 'Automatic', 'Manual Lever'],
-    image: `https://images.unsplash.com/photo-1517686469429-8bdb88b9f907?${OPT}`,
+    image: `/images/categories/machines.jpg`,
     video: ''
   },
   {
     title: 'Grinders',
     items: ['Automatic Coffee Grinders', 'Commercial Grinders', 'Burr Sets', 'Tampers & Dosing'],
-    image: `https://images.unsplash.com/photo-1618116523910-1840b2f69830?${OPT}`,
+    image: `/images/categories/grinders.jpg`,
     video: ''
   },
   {
     title: 'Blenders',
     items: ['High-Performance', 'Commercial Blenders', 'Bar Blenders'],
-    image: `https://images.unsplash.com/photo-1570962386925-632003d52622?${OPT}`,
+    image: `/images/categories/blenders.jpg`,
     video: ''
   },
   {
     title: 'Accessories',
     items: ['Barista Tools', 'Cleaning Supplies', 'Parts & Spares', 'Serveware'],
-    image: `https://images.unsplash.com/photo-1544655615-5654316d2e61?${OPT}`,
+    image: `/images/categories/accessories.jpg`,
     video: ''
   },
   {

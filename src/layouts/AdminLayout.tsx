@@ -98,7 +98,7 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
     <div className="flex min-h-screen bg-gray-100 font-sans relative z-0">
       {/* Mobile Header */}
       <div className="md:hidden fixed top-0 w-full bg-nomad-black text-white z-[70] px-6 py-4 flex justify-between items-center shadow-md">
-        <Logo className="h-8 w-auto text-nomad-gold" />
+        <Logo className="h-12 w-auto" />
         <button onClick={toggleSidebar} className="text-white focus:outline-none">
           {isSidebarOpen ? <X size={24} /> : <Menu size={24} />}
         </button>

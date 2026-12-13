@@ -145,7 +145,7 @@ const Header: React.FC = () => {
               {/* Desktop Logo */}
               <Link to="/" className="hidden md:block transition-transform hover:scale-105 origin-left">
                 <Logo 
-                    className={`transition-all duration-300 ${isScrolled ? 'h-10 md:h-12' : 'h-12 md:h-14'}`} 
+                    className={`transition-all duration-300 ${isScrolled ? 'h-14 md:h-16' : 'h-16 md:h-[72px]'}`} 
                     fill={getLogoFill()}
                 />
               </Link>
@@ -156,7 +156,7 @@ const Header: React.FC = () => {
           {/* Mobile Logo - Centered Absolutely (fine for mobile view) */}
           <Link to="/" className="md:hidden absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 z-[110]">
             <Logo 
-                className={`transition-all duration-300 ${isScrolled ? 'h-10' : 'h-12'}`} 
+                className={`transition-all duration-300 ${isScrolled ? 'h-12' : 'h-14'}`} 
                 fill={mobileMenuOpen ? '#3B261B' : getLogoFill()}
             />
           </Link>
@@ -294,7 +294,7 @@ const Header: React.FC = () => {
           className={`fixed inset-y-0 left-0 w-[85%] max-w-sm h-screen bg-nomad-paper z-[150] transform transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] md:hidden flex flex-col shadow-2xl ${mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'}`}
         >
           <div className="p-8 border-b border-gray-200 mt-10">
-             <Logo className="h-10 w-auto" fill="#3B261B" />
+             <Logo className="h-14 w-auto" fill="#3B261B" />
           </div>
           <div className="flex-grow overflow-y-auto p-8 space-y-6">
              {dynamicNavLinks.map((link) => (

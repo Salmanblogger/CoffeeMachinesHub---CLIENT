@@ -97,6 +97,294 @@
       "destination": "/product/promac-green-plus-2-group.html"
     },
     {
+      "source": "/product/la-marzocco-linea-pb-2-group",
+      "destination": "/product/la-marzocco-linea-pb-2-group.html"
+    },
+    {
+      "source": "/product/la-marzocco-linea-pb-3-group",
+      "destination": "/product/la-marzocco-linea-pb-3-group.html"
+    },
+    {
+      "source": "/product/la-marzocco-gb5-2-group",
+      "destination": "/product/la-marzocco-gb5-2-group.html"
+    },
+    {
+      "source": "/product/nuova-simonelli-musica-1-group",
+      "destination": "/product/nuova-simonelli-musica-1-group.html"
+    },
+    {
+      "source": "/product/nuova-simonelli-appia-ii-3-group",
+      "destination": "/product/nuova-simonelli-appia-ii-3-group.html"
+    },
+    {
+      "source": "/product/nuova-simonelli-aurelia-wave-t3-2-group",
+      "destination": "/product/nuova-simonelli-aurelia-wave-t3-2-group.html"
+    },
+    {
+      "source": "/product/victoria-arduino-eagle-one-2-group",
+      "destination": "/product/victoria-arduino-eagle-one-2-group.html"
+    },
+    {
+      "source": "/product/victoria-arduino-eagle-one-3-group",
+      "destination": "/product/victoria-arduino-eagle-one-3-group.html"
+    },
+    {
+      "source": "/product/faema-emblema-3-group",
+      "destination": "/product/faema-emblema-3-group.html"
+    },
+    {
+      "source": "/product/faema-e71e-2-group",
+      "destination": "/product/faema-e71e-2-group.html"
+    },
+    {
+      "source": "/product/sanremo-opera-2-group",
+      "destination": "/product/sanremo-opera-2-group.html"
+    },
+    {
+      "source": "/product/rancilio-classe-9-usb-2-group",
+      "destination": "/product/rancilio-classe-9-usb-2-group.html"
+    },
+    {
+      "source": "/product/rancilio-classe-5-usb-3-group",
+      "destination": "/product/rancilio-classe-5-usb-3-group.html"
+    },
+    {
+      "source": "/product/franke-a600-super-automatic",
+      "destination": "/product/franke-a600-super-automatic.html"
+    },
+    {
+      "source": "/product/wmf-1500-s-super-automatic",
+      "destination": "/product/wmf-1500-s-super-automatic.html"
+    },
+    {
+      "source": "/product/mahlkonig-e65s",
+      "destination": "/product/mahlkonig-e65s.html"
+    },
+    {
+      "source": "/product/mahlkonig-e65s-gbw",
+      "destination": "/product/mahlkonig-e65s-gbw.html"
+    },
+    {
+      "source": "/product/mahlkonig-e80s-gbw",
+      "destination": "/product/mahlkonig-e80s-gbw.html"
+    },
+    {
+      "source": "/product/mahlkonig-e80-supreme",
+      "destination": "/product/mahlkonig-e80-supreme.html"
+    },
+    {
+      "source": "/product/mahlkonig-ek43",
+      "destination": "/product/mahlkonig-ek43.html"
+    },
+    {
+      "source": "/product/mahlkonig-peak",
+      "destination": "/product/mahlkonig-peak.html"
+    },
+    {
+      "source": "/product/fiorenzato-f64-evo",
+      "destination": "/product/fiorenzato-f64-evo.html"
+    },
+    {
+      "source": "/product/fiorenzato-f83-e",
+      "destination": "/product/fiorenzato-f83-e.html"
+    },
+    {
+      "source": "/product/fiorenzato-f4-e-nano",
+      "destination": "/product/fiorenzato-f4-e-nano.html"
+    },
+    {
+      "source": "/product/fiorenzato-allground-sense",
+      "destination": "/product/fiorenzato-allground-sense.html"
+    },
+    {
+      "source": "/product/eureka-atom-75",
+      "destination": "/product/eureka-atom-75.html"
+    },
+    {
+      "source": "/product/eureka-olympus-75e",
+      "destination": "/product/eureka-olympus-75e.html"
+    },
+    {
+      "source": "/product/eureka-zenith-65e",
+      "destination": "/product/eureka-zenith-65e.html"
+    },
+    {
+      "source": "/product/mazzer-super-jolly",
+      "destination": "/product/mazzer-super-jolly.html"
+    },
+    {
+      "source": "/product/victoria-arduino-mythos-one",
+      "destination": "/product/victoria-arduino-mythos-one.html"
+    },
+    {
+      "source": "/product/vitamix-the-quiet-one",
+      "destination": "/product/vitamix-the-quiet-one.html"
+    },
+    {
+      "source": "/product/vitamix-vita-prep-3",
+      "destination": "/product/vitamix-vita-prep-3.html"
+    },
+    {
+      "source": "/product/vitamix-drink-machine-advance",
+      "destination": "/product/vitamix-drink-machine-advance.html"
+    },
+    {
+      "source": "/product/vitamix-drink-machine-two-speed",
+      "destination": "/product/vitamix-drink-machine-two-speed.html"
+    },
+    {
+      "source": "/product/vitamix-xl",
+      "destination": "/product/vitamix-xl.html"
+    },
+    {
+      "source": "/product/vitamix-blending-station-advance",
+      "destination": "/product/vitamix-blending-station-advance.html"
+    },
+    {
+      "source": "/product/blendtec-stealth-875",
+      "destination": "/product/blendtec-stealth-875.html"
+    },
+    {
+      "source": "/product/blendtec-stealth-885",
+      "destination": "/product/blendtec-stealth-885.html"
+    },
+    {
+      "source": "/product/blendtec-connoisseur-825",
+      "destination": "/product/blendtec-connoisseur-825.html"
+    },
+    {
+      "source": "/product/blendtec-connoisseur-625",
+      "destination": "/product/blendtec-connoisseur-625.html"
+    },
+    {
+      "source": "/product/santos-bar-blender-33",
+      "destination": "/product/santos-bar-blender-33.html"
+    },
+    {
+      "source": "/product/santos-expert-brushless-blender-62",
+      "destination": "/product/santos-expert-brushless-blender-62.html"
+    },
+    {
+      "source": "/product/waring-mx1000xtx-xtreme-blender",
+      "destination": "/product/waring-mx1000xtx-xtreme-blender.html"
+    },
+    {
+      "source": "/product/waring-mx1200xtx-xtreme-blender",
+      "destination": "/product/waring-mx1200xtx-xtreme-blender.html"
+    },
+    {
+      "source": "/product/hamilton-beach-hbh650-tempest-bar-blender",
+      "destination": "/product/hamilton-beach-hbh650-tempest-bar-blender.html"
+    },
+    {
+      "source": "/product/puqpress-q2-automatic-tamper",
+      "destination": "/product/puqpress-q2-automatic-tamper.html"
+    },
+    {
+      "source": "/product/puqpress-m2-automatic-tamper",
+      "destination": "/product/puqpress-m2-automatic-tamper.html"
+    },
+    {
+      "source": "/product/puqpress-q1-automatic-tamper",
+      "destination": "/product/puqpress-q1-automatic-tamper.html"
+    },
+    {
+      "source": "/product/barista-tamper",
+      "destination": "/product/barista-tamper.html"
+    },
+    {
+      "source": "/product/tamping-mat",
+      "destination": "/product/tamping-mat.html"
+    },
+    {
+      "source": "/product/stainless-steel-milk-pitcher",
+      "destination": "/product/stainless-steel-milk-pitcher.html"
+    },
+    {
+      "source": "/product/under-counter-knock-box",
+      "destination": "/product/under-counter-knock-box.html"
+    },
+    {
+      "source": "/product/bench-knock-box",
+      "destination": "/product/bench-knock-box.html"
+    },
+    {
+      "source": "/product/espresso-machine-water-filter-cartridge",
+      "destination": "/product/espresso-machine-water-filter-cartridge.html"
+    },
+    {
+      "source": "/product/inline-water-filter-housing",
+      "destination": "/product/inline-water-filter-housing.html"
+    },
+    {
+      "source": "/product/espresso-machine-cleaning-tablets",
+      "destination": "/product/espresso-machine-cleaning-tablets.html"
+    },
+    {
+      "source": "/product/espresso-machine-descaler",
+      "destination": "/product/espresso-machine-descaler.html"
+    },
+    {
+      "source": "/product/espresso-distribution-tool",
+      "destination": "/product/espresso-distribution-tool.html"
+    },
+    {
+      "source": "/product/digital-barista-scale-with-timer",
+      "destination": "/product/digital-barista-scale-with-timer.html"
+    },
+    {
+      "source": "/product/backflush-brush-and-blind-basket-kit",
+      "destination": "/product/backflush-brush-and-blind-basket-kit.html"
+    },
+    {
+      "source": "/product/la-marzocco-linea-classic-2-group",
+      "destination": "/product/la-marzocco-linea-classic-2-group.html"
+    },
+    {
+      "source": "/product/la-marzocco-gb5-3-group",
+      "destination": "/product/la-marzocco-gb5-3-group.html"
+    },
+    {
+      "source": "/product/nuova-simonelli-appia-ii-2-group",
+      "destination": "/product/nuova-simonelli-appia-ii-2-group.html"
+    },
+    {
+      "source": "/product/nuova-simonelli-aurelia-ii-3-group",
+      "destination": "/product/nuova-simonelli-aurelia-ii-3-group.html"
+    },
+    {
+      "source": "/product/faema-e71e-3-group",
+      "destination": "/product/faema-e71e-3-group.html"
+    },
+    {
+      "source": "/product/rancilio-classe-8-usb-2-group",
+      "destination": "/product/rancilio-classe-8-usb-2-group.html"
+    },
+    {
+      "source": "/product/sanremo-verona-rs-2-group",
+      "destination": "/product/sanremo-verona-rs-2-group.html"
+    },
+    {
+      "source": "/product/mahlkonig-k30-vario",
+      "destination": "/product/mahlkonig-k30-vario.html"
+    },
+    {
+      "source": "/product/fiorenzato-f64-e",
+      "destination": "/product/fiorenzato-f64-e.html"
+    },
+    {
+      "source": "/product/mazzer-robur",
+      "destination": "/product/mazzer-robur.html"
+    },
+    {
+      "source": "/product/mazzer-major",
+      "destination": "/product/mazzer-major.html"
+    },
+    {
+      "source": "/product/nuova-simonelli-mythos-2",
+      "destination": "/product/nuova-simonelli-mythos-2.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

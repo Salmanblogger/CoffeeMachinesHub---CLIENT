@@ -16,7 +16,7 @@ import { DEFAULT_PRODUCTS } from '../src/data/productData.js';
 import { SHOP_CATEGORIES, productInCategory, categoryPath, categoryByName } from '../src/data/categories.js';
 import {
   productSeoTitle, productSeoDescription, productImageAlt, productGlance, productIdealFor, productIncluded,
-  productFaq, whatsAppIntents, productJsonLd, faqJsonLd, breadcrumbJsonLd, productPath, isPreOwnedProduct, isQuoteProduct,
+  productFaq, whatsAppIntents, productJsonLd, faqJsonLd, breadcrumbJsonLd, productPath, isPreOwnedProduct, isQuoteProduct, isDemoProduct,
 } from '../src/data/productContent.js';
 import { parseBlocks, parseInline, tableOfContents, howToSteps, readTime, countWords, slugify } from '../src/data/blogMarkup.js';
 
@@ -85,14 +85,45 @@ const crumbsHtml = (items) =>
 
 const MAIN_OPEN = '<main style="max-width:880px;margin:0 auto;padding:120px 24px;font-family:Manrope,sans-serif;color:#F5F0E6">';
 
+// ---------- products: built-in listings + Admin overrides ----------
+// A product saved in Admin (Supabase) with the same id replaces the built-in one. When
+// the build can reach Supabase (VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY set, as on
+// Vercel), a demo listing whose saved row has a real photo is prerendered as a normal,
+// indexable product and added to the sitemap. Without those variables, or if the request
+// fails, the built-in data is used and the build still succeeds.
+const loadSavedProducts = async () => {
+  const url = process.env.VITE_SUPABASE_URL;
+  const key = process.env.VITE_SUPABASE_ANON_KEY;
+  if (!url || !key) return new Map();
+  try {
+    const res = await fetch(url.replace(/\/$/, '') + '/rest/v1/products?select=*', { headers: { apikey: key, Authorization: 'Bearer ' + key }, signal: AbortSignal.timeout(10000) });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const rows = await res.json();
+    return new Map(rows.map((r) => [r.id, r]));
+  } catch (err) {
+    console.warn('Supabase product overrides skipped:', err.message);
+    return new Map();
+  }
+};
+const saved = await loadSavedProducts();
+const PRODUCTS = DEFAULT_PRODUCTS.map((p) => {
+  const row = saved.get(p.id);
+  if (!row) return p;
+  const images = Array.isArray(row.images) ? row.images.filter(Boolean) : [];
+  const image = row.image || images[0] || p.image;
+  return { ...p, title: row.title || row.name || p.title, image, images: images.length ? images : p.images };
+});
+console.log('products:', PRODUCTS.length, '(' + PRODUCTS.filter((p) => isDemoProduct(p)).length + ' demo, ' + saved.size + ' overridden in Supabase)');
+
 const pages = []; // { path, title, description, lastmod, changefreq, priority, sitemap }
 
-const build = ({ path, title, description, h1, bodyHtml, type = 'website', image, jsonLd = [], crumbs, file, sitemap = true, lastmod = SITE_UPDATED, changefreq = 'monthly', priority = '0.7' }) => {
+const build = ({ path, title, description, h1, bodyHtml, type = 'website', image, jsonLd = [], crumbs, file, sitemap = true, noindex = false, lastmod = SITE_UPDATED, changefreq = 'monthly', priority = '0.7' }) => {
   const url = SITE + path;
   let html = template;
   html = setTag(html, /<title>[^<]*<\/title>/, '<title>' + escText(title) + '</title>', 'title');
   html = setTag(html, metaName('description'), '<meta name="description" content="' + esc(description) + '" />', 'description');
   html = setTag(html, /<link rel="canonical" href="[^"]*"\s*\/?>/, '<link rel="canonical" href="' + url + '" />', 'canonical');
+  if (noindex) html = setTag(html, metaName('robots'), '<meta name="robots" content="noindex, follow" />', 'robots');
   html = setTag(html, metaProp('og:type'), '<meta property="og:type" content="' + type + '" />', 'og:type');
   html = setTag(html, metaProp('og:title'), '<meta property="og:title" content="' + esc(title) + '" />', 'og:title');
   html = setTag(html, metaProp('og:description'), '<meta property="og:description" content="' + esc(description) + '" />', 'og:description');
@@ -116,7 +147,7 @@ const build = ({ path, title, description, h1, bodyHtml, type = 'website', image
   const target = resolve(dist, file);
   mkdirSync(resolve(target, '..'), { recursive: true });
   writeFileSync(target, html);
-  pages.push({ path, title, description, lastmod, changefreq, priority, sitemap, file });
+  pages.push({ path, title, description, lastmod, changefreq, priority, sitemap: sitemap && !noindex, noindex, file });
   console.log('route html:', path, '->', 'dist/' + file);
 };
 
@@ -130,14 +161,14 @@ for (const [key, r] of Object.entries(SEO_ROUTES)) {
   if (key === 'home') continue;
   let body = '<p>' + escText(r.intro) + '</p>';
   if (key === 'blogs') body += '<ul>' + DEFAULT_BLOG_POSTS.map((p) => '<li><a href="/blogs/' + p.id + '">' + escText(p.title) + '</a> – ' + escText(p.excerpt) + '</li>').join('') + '</ul>';
-  if (key === 'shop') body += '<h2>Shop by category</h2><ul>' + SHOP_CATEGORIES.map((c) => '<li><a href="/category/' + c.slug + '">' + escText(c.name) + '</a> – ' + escText(c.h1) + '</li>').join('') + '</ul><h2>Featured machines</h2>' + productLinks(DEFAULT_PRODUCTS);
+  if (key === 'shop') body += '<h2>Shop by category</h2><ul>' + SHOP_CATEGORIES.map((c) => '<li><a href="/category/' + c.slug + '">' + escText(c.name) + '</a> – ' + escText(c.h1) + '</li>').join('') + '</ul><h2>Featured machines</h2>' + productLinks(PRODUCTS.filter((p) => !isDemoProduct(p)));
   const [changefreq, priority] = ROUTE_META[key] || ['monthly', '0.6'];
   build({ path: r.path, title: r.title, description: r.description, h1: r.h1, bodyHtml: body, crumbs: [{ name: 'Home', path: '/' }, { name: r.h1.length > 40 ? key[0].toUpperCase() + key.slice(1) : r.h1, path: r.path }], file: r.path.slice(1) + '.html', changefreq, priority });
 }
 
 // ---------- categories ----------
 for (const c of SHOP_CATEGORIES) {
-  const list = DEFAULT_PRODUCTS.filter((p) => productInCategory(p, c));
+  const list = PRODUCTS.filter((p) => productInCategory(p, c));
   const path = '/category/' + c.slug;
   const quote = 'https://wa.me/923104811011?text=' + encodeURIComponent('Hello Coffee Machines Hub, I am looking for ' + c.name.toLowerCase() + '. Could you please share what is available and a quote?\n\nRef: category-' + c.slug + ' | Quote');
   let body = '<p>' + escText(c.intro) + '</p><p><strong>' + list.length + ' ' + (list.length === 1 ? 'product' : 'products') + '</strong></p>';
@@ -146,7 +177,7 @@ for (const c of SHOP_CATEGORIES) {
   }
   body += '<p><a href="' + esc(quote) + '" rel="noopener noreferrer">Ask for a quote on WhatsApp</a></p>';
   body += '<p>Other categories: ' + SHOP_CATEGORIES.filter((o) => o.slug !== c.slug).map((o) => '<a href="/category/' + o.slug + '">' + escText(o.name) + '</a>').join(' · ') + '</p>';
-  const jsonLd = list.length ? [{ '@context': 'https://schema.org', '@type': 'ItemList', name: c.h1, itemListElement: list.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + productPath(p), name: p.title })) }] : [];
+  const jsonLd = list.length ? [{ '@context': 'https://schema.org', '@type': 'ItemList', name: c.h1, itemListElement: list.filter((p) => !isDemoProduct(p)).map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + productPath(p), name: p.title })) }] : [];
   build({
     path, title: c.title, description: c.description, h1: c.h1, bodyHtml: body, jsonLd,
     image: list[0] ? list[0].image : undefined,
@@ -159,16 +190,18 @@ for (const c of SHOP_CATEGORIES) {
 }
 
 // ---------- products ----------
-for (const p of DEFAULT_PRODUCTS) {
+for (const p of PRODUCTS) {
+  const demo = isDemoProduct(p);
   const path = productPath(p);
   const catDef = categoryByName(p.category);
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'Shop', path: '/shop' }, ...(p.category ? [{ name: catDef ? catDef.name : p.category, path: categoryPath(p.category) }] : []), { name: p.title, path }];
   const faqs = productFaq(p);
   const images = (p.images && p.images.length ? p.images : [p.image]).filter(Boolean);
-  const related = DEFAULT_PRODUCTS.filter((o) => o.id !== p.id).slice(0, 3);
+  const related = [...PRODUCTS.filter((o) => o.id !== p.id && o.category === p.category), ...PRODUCTS.filter((o) => o.id !== p.id && o.category !== p.category)].slice(0, 3);
   let body = images.map((src, i) => '<img src="' + esc(src) + '" alt="' + esc(productImageAlt(p, i)) + '" width="640" style="max-width:100%;height:auto;border-radius:16px">').join('');
   body += '<p><strong>' + (isQuoteProduct(p) ? 'Price on Request' : 'Ask for the price on WhatsApp') + '</strong>' + (isPreOwnedProduct(p) ? ' · Condition: Pre-Owned' : '') + '</p>';
   if (p.subtitle) body += '<p>' + escText(p.subtitle) + '</p>';
+  if (demo) body += '<p>Photos and full details for this listing are being added. Message us on WhatsApp for the price, availability or a demo.</p>';
   body += '<h2>Specs at a glance</h2><dl>' + productGlance(p).map((r) => '<dt>' + escText(r.label) + '</dt><dd>' + escText(r.value) + '</dd>').join('') + '</dl>';
   body += '<h2>Ask us on WhatsApp</h2><ul>' + whatsAppIntents(p).map((i) => '<li><a href="' + esc(i.url) + '" rel="noopener noreferrer" data-intent="' + i.key + '">' + escText(i.label) + '</a></li>').join('') + '</ul>';
   if (p.description) body += '<h2>Overview</h2><p>' + escText(p.description) + '</p>';
@@ -181,7 +214,8 @@ for (const p of DEFAULT_PRODUCTS) {
   if (related.length) body += '<h2>Related machines</h2>' + productLinks(related);
   build({
     path, title: productSeoTitle(p), description: productSeoDescription(p), h1: p.title, type: 'product', image: p.image,
-    jsonLd: [productJsonLd(p), faqJsonLd(faqs)], crumbs, bodyHtml: body,
+    // Demo (placeholder) pages: noindex, no Product/FAQ schema, not in the sitemap.
+    jsonLd: demo ? [] : [productJsonLd(p), faqJsonLd(faqs)], crumbs, bodyHtml: body, noindex: demo,
     file: 'product/' + p.id + '.html', changefreq: 'weekly', priority: '0.8',
   });
 }
@@ -232,6 +266,11 @@ for (const pg of pages) {
   if (/\$[12]/.test(html.slice(0, html.indexOf('</head>')))) throw new Error('Leftover $1/$2 in head of ' + pg.file);
   if ((html.match(/<h1[\s>]/g) || []).length !== 1) throw new Error('Expected exactly one <h1> in ' + pg.file);
   if (!html.includes('<link rel="canonical" href="' + SITE + pg.path + '"')) throw new Error('Bad canonical in ' + pg.file);
+  const noindexMeta = /<meta name="robots" content="noindex, follow"/.test(html);
+  if (pg.noindex && !noindexMeta) throw new Error('Demo page must be noindex: ' + pg.file);
+  if (!pg.noindex && /<meta name="robots" content="[^"]*noindex/.test(html)) throw new Error('Indexable page is marked noindex: ' + pg.file);
+  if (pg.noindex && /"@type":"(Product|FAQPage)"/.test(html)) throw new Error('Demo page must not carry Product/FAQ JSON-LD: ' + pg.file);
+  if (/"@type":"Product"/.test(html) && !/"@type":"FAQPage"/.test(html)) throw new Error('Product page missing FAQ JSON-LD: ' + pg.file);
 }
 
 // ---------- sitemap ----------

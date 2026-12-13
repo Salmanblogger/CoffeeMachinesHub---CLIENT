@@ -5,9 +5,9 @@ export const SEO_ROUTES = {
   "home": {
     "path": "/",
     "title": "Coffee Machine Price in Pakistan | Coffee Machines Hub",
-    "description": "Commercial coffee machines in Pakistan: La Marzocco, Nuova Simonelli, Victoria Arduino, Rancilio and automatic coffee grinders. Free delivery & installation in Lahore, Islamabad.",
-    "h1": "Commercial Coffee Machines in Pakistan",
-    "intro": "Coffee Machines Hub in Lahore supplies commercial coffee machines, commercial espresso machines, automatic coffee grinders and barista equipment, with free delivery and installation in Lahore and Islamabad, plus repair and technical support across Pakistan."
+    "description": "Five years as a leading supplier of Italian commercial coffee machines in Lahore. La Marzocco, Sanremo and grinders, with free installation in Lahore and Islamabad.",
+    "h1": "Coffee Machines Hub: Italian Commercial Coffee Machines in Lahore",
+    "intro": "For five years, Coffee Machines Hub has been a leading supplier of Italian commercial coffee machines in Lahore. We supply commercial espresso machines, automatic coffee grinders and barista equipment, with Free Delivery & Installation in Lahore and Islamabad and technical support across Pakistan."
   },
   "shop": {
     "path": "/shop",

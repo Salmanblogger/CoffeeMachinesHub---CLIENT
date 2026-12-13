@@ -9,6 +9,7 @@ import { Product } from '../types';
 import { useSeo, DEFAULT_TITLE, DEFAULT_DESCRIPTION, isPlayableVideo, whatsAppUrl } from '../utils/seo';
 import { DEFAULT_BLOG_POSTS } from '../data/defaultBlogs';
 import { isQuoteProduct } from '../data/defaultProducts';
+import { productImageAlt } from '../data/productContent';
 
 const Home: React.FC = () => {
   const [heroSearch, setHeroSearch] = useState('');
@@ -118,9 +119,12 @@ const Home: React.FC = () => {
                 <div className="w-full max-w-7xl mx-auto space-y-8 animate-slide-up">
                     <h1 className="font-serif font-bold leading-[1.1] tracking-tight drop-shadow-2xl">
                         <span className="block text-4xl sm:text-5xl md:text-7xl lg:text-[5.5rem] xl:text-[6.5rem]">{hero.title}</span>
-                        <span className="block mt-4 font-sans text-sm sm:text-base md:text-xl font-bold uppercase tracking-[0.2em] text-white/90">Commercial Coffee Machines in Pakistan</span>
+                        <span className="block mt-4 font-sans text-sm sm:text-base md:text-xl font-bold uppercase tracking-[0.2em] text-white/90">Italian Commercial Coffee Machines in Lahore &amp; Islamabad</span>
                     </h1>
                     
+                    <p className="text-base md:text-xl font-semibold text-nomad-gold tracking-wide max-w-3xl mx-auto">
+                        Five years as a leading supplier of Italian commercial coffee machines in Lahore.
+                    </p>
                     <p className="text-lg md:text-2xl font-light text-white/90 tracking-wide max-w-2xl mx-auto">
                         {hero.subtitle}
                     </p>
@@ -217,8 +221,8 @@ const Home: React.FC = () => {
                 </Link>
               </div>
               
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
-                 {categories.slice(0, 4).map((cat, idx) => (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 md:gap-8">
+                 {categories.slice(0, 5).map((cat, idx) => (
                     <div key={idx} className="fade-up-init" style={{ transitionDelay: `${idx * 0.1}s` }}>
                         <CategoryCard 
                             title={cat.title} 
@@ -244,7 +248,7 @@ const Home: React.FC = () => {
                     <span className="text-nomad-gold text-xs font-bold tracking-[0.2em] uppercase mb-3 block">Best Sellers</span>
                     <h2 className="text-3xl md:text-6xl font-serif font-bold text-nomad-black tracking-tight">{homeText.featuredTitle}</h2>
                  </div>
-                 <Link to="/shop?category=Machines" className="text-[10px] md:text-xs font-bold uppercase tracking-widest border-b border-nomad-black pb-1 hover:text-nomad-gold transition-colors whitespace-nowrap ml-4">View All</Link>
+                 <Link to="/category/machines" className="text-[10px] md:text-xs font-bold uppercase tracking-widest border-b border-nomad-black pb-1 hover:text-nomad-gold transition-colors whitespace-nowrap ml-4">View All</Link>
                </div>
                
                <div className="flex overflow-x-auto gap-6 md:gap-12 pb-12 no-scrollbar snap-x scroll-pl-6 -mx-6 px-6 md:mx-0 md:px-0">
@@ -283,7 +287,7 @@ const Home: React.FC = () => {
                          <div key={product.id} className="fade-up-init" style={{ transitionDelay: `${idx * 0.1}s` }}>
                             <div className="group cursor-pointer">
                                 <Link to={`/product/${product.id}`} className="block relative aspect-square rounded-2xl overflow-hidden bg-white/5 mb-4 md:mb-6">
-                                    <img src={product.image} alt={product.title} className="w-full h-full object-cover opacity-90 group-hover:scale-110 group-hover:opacity-100 transition-all duration-700" loading="lazy" />
+                                    <img src={product.image} alt={productImageAlt(product)} className="w-full h-full object-cover opacity-90 group-hover:scale-110 group-hover:opacity-100 transition-all duration-700" loading="lazy" />
                                     {product.soldOut && <div className="absolute top-4 left-4 bg-nomad-gold text-white text-[10px] font-bold px-2 py-1 uppercase rounded-sm">Sold Out</div>}
                                 </Link>
                                 <h3 className="text-sm md:text-lg font-bold font-serif mb-1 group-hover:text-nomad-gold transition-colors line-clamp-2">{product.title}</h3>
@@ -393,7 +397,7 @@ const Home: React.FC = () => {
                   <p className="text-gray-600 leading-relaxed mb-4">
                     Commercial automatic coffee grinders from Mahlkönig and Fiorenzato, PUQpress automatic tampers and barista tools, plus installation, descaling and repair support in Lahore and Islamabad.
                   </p>
-                  <Link to="/shop?category=Grinders" className="text-xs font-bold uppercase tracking-widest text-nomad-gold border-b border-nomad-gold/40 pb-1">Shop automatic coffee grinders</Link>
+                  <Link to="/category/grinders" className="text-xs font-bold uppercase tracking-widest text-nomad-gold border-b border-nomad-gold/40 pb-1">Shop automatic coffee grinders</Link>
                 </div>
               </div>
               <div className="border-t border-nomad-black/10 pt-10">

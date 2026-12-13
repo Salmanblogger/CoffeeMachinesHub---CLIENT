@@ -248,7 +248,7 @@ const Home: React.FC = () => {
                     <span className="text-nomad-gold text-xs font-bold tracking-[0.2em] uppercase mb-3 block">Best Sellers</span>
                     <h2 className="text-3xl md:text-6xl font-serif font-bold text-nomad-black tracking-tight">{homeText.featuredTitle}</h2>
                  </div>
-                 <Link to="/category/machines" className="text-[10px] md:text-xs font-bold uppercase tracking-widest border-b border-nomad-black pb-1 hover:text-nomad-gold transition-colors whitespace-nowrap ml-4">View All</Link>
+                 <Link to="/category/commercial-coffee-machines" className="text-[10px] md:text-xs font-bold uppercase tracking-widest border-b border-nomad-black pb-1 hover:text-nomad-gold transition-colors whitespace-nowrap ml-4">View All</Link>
                </div>
                
                <div className="flex overflow-x-auto gap-6 md:gap-12 pb-12 no-scrollbar snap-x scroll-pl-6 -mx-6 px-6 md:mx-0 md:px-0">

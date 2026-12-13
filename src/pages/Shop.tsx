@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import ProductCard from '../components/ProductCard';
 import { useStore } from '../context/StoreContext';
-import { useSearchParams, Link, useParams, Navigate, useNavigate } from 'react-router-dom';
+import { useSearchParams, Link, useParams, Navigate, useNavigate, useLocation } from 'react-router-dom';
 import { ChevronDown, SlidersHorizontal, X, Search, Check, MessageCircle } from 'lucide-react';
 import { useSeo, breadcrumbLd } from '../utils/seo';
+import { aliasTarget } from '../data/categoryAliases';
 import { SEO_ROUTES } from '../data/seoRoutes';
 import { SHOP_CATEGORIES, categoryBySlug, categoryByName, categoryPath, categorySlug, productInCategory, productMatchesChip } from '../data/categories';
 import { whatsAppUrl } from '../utils/seo';
@@ -12,8 +13,10 @@ type SortOption = 'featured' | 'newest' | 'price-low' | 'price-high';
 
 const Shop: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
-  const { slug } = useParams() as { slug?: string };
+  const { slug: rawSlug } = useParams() as { slug?: string };
+  const slug = rawSlug ? rawSlug.toLowerCase() : undefined;
   const navigate = useNavigate();
+  const location = useLocation();
   const collectionId = undefined as string | undefined;
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [isSortOpen, setIsSortOpen] = useState(false);
@@ -27,6 +30,8 @@ const Shop: React.FC = () => {
   const searchParam = searchParams.get('search');
   const knownCategory = slug ? categoryBySlug(slug) : null;
   const adminCategory = slug && !knownCategory ? categories.find(c => categorySlug(c.title) === slug) : undefined;
+  // Old or keyword-style slugs (e.g. /category/machines) go to the primary category URL.
+  const alias = slug && !knownCategory ? aliasTarget(slug) : null;
   const activeCategory = knownCategory
     ? { name: knownCategory.name, match: knownCategory.match }
     : adminCategory ? { name: adminCategory.title, match: [] as string[] } : null;
@@ -151,6 +156,17 @@ const Shop: React.FC = () => {
     .map(chip => ({ chip, count: categoryProducts.filter(p => productMatchesChip(p, chip)).length }))
     .filter(c => c.count > 0);
   const quoteUrl = whatsAppUrl('+923104811011', 'Hello Coffee Machines Hub, I am looking for ' + (categoryParam ? categoryParam.toLowerCase() : 'commercial coffee equipment') + '. Could you please share what is available and a quote?\n\nRef: ' + (slug ? 'category-' + slug : 'shop') + ' | Quote');
+
+  if (alias) {
+    return <Navigate to={'/category/' + alias + (location.search || '')} replace />;
+  }
+  if (rawSlug && slug && rawSlug !== slug && activeCategory) {
+    return <Navigate to={'/category/' + slug + (location.search || '')} replace />;
+  }
+  // Unknown /category/<slug>: never show an empty category page; go to the shop.
+  if (unknownCategory) {
+    return <Navigate to="/shop" replace />;
+  }
 
   if (!slug && legacyCategoryParam) {
     const known = categoryByName(legacyCategoryParam);

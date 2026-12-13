@@ -12,7 +12,7 @@ export const categorySlug = (name) =>
 export const SHOP_CATEGORIES = [
   {
     name: 'Machines',
-    slug: 'machines',
+    slug: 'commercial-coffee-machines', // primary URL (was /category/machines, now a 301)
     title: 'Commercial Espresso Machines in Pakistan | Coffee Machines Hub',
     description: 'Italian commercial espresso machines for cafés, restaurants and hotels: La Marzocco, Sanremo, Nuova Simonelli and more. Price on request, free installation in Lahore.',
     h1: 'Commercial Espresso Machines',
@@ -90,7 +90,10 @@ export const categoryByName = (name) => {
 };
 
 /** Crawlable category URL for a category name (falls back to the shop filter for custom Admin categories). */
-export const categoryPath = (name) => '/category/' + categorySlug(name);
+export const categoryPath = (name) => {
+  const known = categoryByName(name);
+  return '/category/' + (known ? known.slug : categorySlug(name));
+};
 
 /**
  * True when a product belongs to a category. A product whose category field is one of

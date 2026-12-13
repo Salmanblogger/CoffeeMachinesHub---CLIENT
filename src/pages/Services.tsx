@@ -133,7 +133,7 @@ const Services: React.FC = () => {
                    <p className="text-gray-600 text-base md:text-lg leading-relaxed mb-8 md:mb-10">
                        {content.section3Text || "Your machine is the heart of your operation. We help you choose the right equipment and our technicians support installation, servicing and repairs to keep downtime to a minimum."}
                    </p>
-                   <Link to="/category/machines" className="text-[10px] md:text-xs font-bold uppercase tracking-widest border-b border-gray-300 pb-1 hover:text-nomad-gold hover:border-nomad-gold transition-colors">
+                   <Link to="/category/commercial-coffee-machines" className="text-[10px] md:text-xs font-bold uppercase tracking-widest border-b border-gray-300 pb-1 hover:text-nomad-gold hover:border-nomad-gold transition-colors">
                        View Equipment Catalog
                    </Link>
                </div>

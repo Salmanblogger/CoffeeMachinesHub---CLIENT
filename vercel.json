@@ -5,6 +5,76 @@
       "source": "/product/la-marzocco-strada-mp-3-group",
       "destination": "/product/la-marzocco-strada-ee-3-group",
       "permanent": true
+    },
+    {
+      "source": "/category/machines",
+      "destination": "/category/commercial-coffee-machines",
+      "permanent": true
+    },
+    {
+      "source": "/category/commercial-espresso-machines",
+      "destination": "/category/commercial-coffee-machines",
+      "permanent": true
+    },
+    {
+      "source": "/category/espresso-machines",
+      "destination": "/category/commercial-coffee-machines",
+      "permanent": true
+    },
+    {
+      "source": "/category/coffee-machines",
+      "destination": "/category/commercial-coffee-machines",
+      "permanent": true
+    },
+    {
+      "source": "/category/coffee-grinders",
+      "destination": "/category/grinders",
+      "permanent": true
+    },
+    {
+      "source": "/category/commercial-coffee-grinders",
+      "destination": "/category/grinders",
+      "permanent": true
+    },
+    {
+      "source": "/category/automatic-coffee-grinders",
+      "destination": "/category/grinders",
+      "permanent": true
+    },
+    {
+      "source": "/category/grinders-1",
+      "destination": "/category/grinders",
+      "permanent": true
+    },
+    {
+      "source": "/category/commercial-blenders",
+      "destination": "/category/blenders",
+      "permanent": true
+    },
+    {
+      "source": "/category/barista-equipment",
+      "destination": "/category/accessories",
+      "permanent": true
+    },
+    {
+      "source": "/category/barista-accessories",
+      "destination": "/category/accessories",
+      "permanent": true
+    },
+    {
+      "source": "/category/pre-owned-coffee-machines",
+      "destination": "/category/pre-owned",
+      "permanent": true
+    },
+    {
+      "source": "/category/used-coffee-machines",
+      "destination": "/category/pre-owned",
+      "permanent": true
+    },
+    {
+      "source": "/category/preowned",
+      "destination": "/category/pre-owned",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -65,8 +135,8 @@
       "destination": "/blogs/how-to-dial-in-commercial-coffee-grinder-tutorial.html"
     },
     {
-      "source": "/category/machines",
-      "destination": "/category/machines.html"
+      "source": "/category/commercial-coffee-machines",
+      "destination": "/category/commercial-coffee-machines.html"
     },
     {
       "source": "/category/grinders",

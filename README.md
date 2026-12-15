@@ -4,7 +4,7 @@ Storefront and admin dashboard for **Coffee Machines Hub**, Lahore — espresso 
 
 Live site: https://www.coffeemachineshub.com
 Phone / WhatsApp: +92 310 481 1011
-Shop: G-22, City Star Shopping Centre, Model Town Link Rd, Lahore · Open daily 11 AM – 11 PM
+Lahore: 189/F, P Block, Model Town Extension · Islamabad: Street 2, Al Jannat Garden, Lehtrar Road · Open daily 11 AM – 11 PM
 
 ## Stack
 

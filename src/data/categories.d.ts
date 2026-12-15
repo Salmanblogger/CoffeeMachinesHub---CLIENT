@@ -1,5 +1,5 @@
 export interface CategoryChip { label: string; match?: string[]; }
-export interface ShopCategory { name: string; slug: string; title: string; description: string; h1: string; intro: string; match: string[]; chips: CategoryChip[]; }
+export interface ShopCategory { name: string; slug: string; title: string; description: string; h1: string; intro: string; match: string[]; chips: CategoryChip[]; guides?: { label: string; path: string }[]; }
 interface ProductLike { category?: string; tags?: string[]; }
 export const SHOP_CATEGORIES: ShopCategory[];
 export function categorySlug(name: string): string;

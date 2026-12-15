@@ -198,6 +198,14 @@ const Shop: React.FC = () => {
            <p className="text-gray-400 text-sm md:text-lg max-w-xl animate-slide-up font-light mx-auto md:mx-0 leading-relaxed" style={{ animationDelay: '0.2s' }}>
              {getPageSubtitle()}
            </p>
+           {knownCategory?.guides?.length && !searchParam ? (
+             <p className="mt-3 text-gray-400 text-xs md:text-sm animate-slide-up" style={{ animationDelay: '0.25s' }}>
+               Buying guides:{' '}
+               {knownCategory.guides.map((g: { label: string; path: string }, i: number) => (
+                 <React.Fragment key={g.path}>{i > 0 && ' · '}<Link to={g.path} className="text-nomad-gold hover:underline">{g.label}</Link></React.Fragment>
+               ))}
+             </p>
+           ) : null}
            {activeCategory && !dataLoading && (
              <p className="mt-4 text-xs font-bold uppercase tracking-[0.2em] text-nomad-gold">{filteredProducts.length} {filteredProducts.length === 1 ? 'product' : 'products'}</p>
            )}

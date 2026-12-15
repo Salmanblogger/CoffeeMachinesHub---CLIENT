@@ -23,7 +23,7 @@ import { parseBlocks, parseInline, tableOfContents, howToSteps, readTime, countW
 
 const SITE = 'https://www.coffeemachineshub.com';
 // Date of the last site-wide content/markup release (sitemap lastmod for non-blog pages).
-const SITE_UPDATED = '2026-12-14';
+const SITE_UPDATED = '2026-12-15';
 const dist = resolve(process.cwd(), 'dist');
 const indexPath = resolve(dist, 'index.html');
 if (!existsSync(indexPath)) {
@@ -173,7 +173,7 @@ for (const c of SHOP_CATEGORIES) {
   const list = PRODUCTS.filter((p) => productInCategory(p, c));
   const path = '/category/' + c.slug;
   const quote = 'https://wa.me/923104811011?text=' + encodeURIComponent('Hello Coffee Machines Hub, I am looking for ' + c.name.toLowerCase() + '. Could you please share what is available and a quote?\n\nRef: category-' + c.slug + ' | Quote');
-  let body = '<p>' + escText(c.intro) + '</p><p><strong>' + list.length + ' ' + (list.length === 1 ? 'product' : 'products') + '</strong></p>';
+  let body = '<p>' + escText(c.intro) + '</p>' + (c.guides && c.guides.length ? '<p>Buying guides: ' + c.guides.map((x) => '<a href="' + esc(x.path) + '">' + escText(x.label) + '</a>').join(' · ') + '</p>' : '') + '<p><strong>' + list.length + ' ' + (list.length === 1 ? 'product' : 'products') + '</strong></p>';
   if (list.length) {
     body += '<ul>' + list.map((p) => '<li><a href="' + productPath(p) + '"><img src="' + esc(p.image) + '" alt="' + esc(productImageAlt(p)) + '" width="240" loading="lazy" style="max-width:100%;height:auto"> ' + escText(p.title) + '</a> – ' + escText(p.subtitle || '') + ' Price on Request.</li>').join('') + '</ul>';
   }

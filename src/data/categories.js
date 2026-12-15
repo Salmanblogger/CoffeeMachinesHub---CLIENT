@@ -13,6 +13,7 @@ export const SHOP_CATEGORIES = [
   {
     name: 'Machines',
     slug: 'commercial-coffee-machines', // primary URL (was /category/machines, now a 301)
+    guides: [{ label: 'Commercial coffee machine price in Pakistan', path: '/blogs/commercial-coffee-machine-price-in-pakistan' }, { label: 'How to choose a coffee machine for your café', path: '/blogs/how-to-choose-coffee-machine-for-cafe-in-pakistan' }], // buying guides linked under the category intro
     title: 'Commercial Espresso Machines in Pakistan | Coffee Machines Hub',
     description: 'Italian commercial espresso machines for cafés, restaurants and hotels: La Marzocco, Sanremo, Nuova Simonelli and more. Price on request, free installation in Lahore.',
     h1: 'Commercial Espresso Machines',
@@ -28,6 +29,7 @@ export const SHOP_CATEGORIES = [
   {
     name: 'Grinders',
     slug: 'grinders',
+    guides: [{ label: 'Commercial coffee grinder price in Pakistan', path: '/blogs/commercial-coffee-grinder-price-in-pakistan' }, { label: 'Burr vs blade grinders', path: '/blogs/burr-grinder-vs-blade-grinder-pakistan' }], // buying guides linked under the category intro
     title: 'Automatic Coffee Grinders in Pakistan | Coffee Machines Hub',
     description: 'Commercial automatic coffee grinders from Mahlkönig and Fiorenzato, plus PUQpress automatic tampers, for cafés in Lahore, Islamabad and across Pakistan.',
     h1: 'Automatic Coffee Grinders',
@@ -55,6 +57,7 @@ export const SHOP_CATEGORIES = [
   {
     name: 'Accessories',
     slug: 'accessories',
+    guides: [{ label: 'Daily cleaning & backflushing', path: '/blogs/espresso-machine-daily-cleaning-backflushing-tutorial' }, { label: 'Water filtration & descaling', path: '/blogs/espresso-machine-water-filtration-descaling-pakistan' }], // buying guides linked under the category intro
     title: 'Barista Equipment & Accessories Pakistan | Coffee Machines Hub',
     description: 'Barista tools, cleaning supplies, parts and spares for commercial espresso machines in Pakistan, from Coffee Machines Hub in Lahore and Islamabad.',
     h1: 'Barista Equipment & Accessories',
@@ -69,6 +72,7 @@ export const SHOP_CATEGORIES = [
   {
     name: 'Pre-Owned',
     slug: 'pre-owned',
+    guides: [{ label: 'Used commercial coffee machine buying checklist', path: '/blogs/used-commercial-coffee-machine-pakistan-buying-checklist' }, { label: 'Commercial coffee machine price in Pakistan', path: '/blogs/commercial-coffee-machine-price-in-pakistan' }], // buying guides linked under the category intro
     title: 'Pre-Owned Commercial Espresso Machines | Coffee Machines Hub',
     description: 'Pre-owned Italian commercial espresso machines, inspected, serviced and calibrated by Coffee Machines Hub technicians. Free delivery & installation in Lahore, Islamabad.',
     h1: 'Pre-Owned Commercial Espresso Machines',

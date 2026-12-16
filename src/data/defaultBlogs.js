@@ -8,6 +8,60 @@
 // Prices are indicative market estimates; always confirm a current quote on WhatsApp.
 export const DEFAULT_BLOG_POSTS = [
   {
+    "id": "coffee-shop-equipment-list-pakistan",
+    "title": "Coffee Shop Equipment List for Pakistan (2026): The Commercial Checklist",
+    "seoTitle": "Coffee Shop Equipment List Pakistan (2026 Checklist)",
+    "description": "Coffee shop equipment list for Pakistan: commercial espresso machine, automatic grinder, blender, water filtration, power protection and barista tools.",
+    "excerpt": "Opening a café in Pakistan? Here is the commercial equipment list we plan with café owners at Coffee Machines Hub: the espresso machine, grinders, blenders, water, power and barista tools, in the order that matters.",
+    "date": "December 16, 2026",
+    "isoDate": "2026-12-16",
+    "image": "/images/categories/machines.jpg",
+    "author": "Coffee Machines Hub",
+    "keywords": "coffee shop equipment list Pakistan, café equipment Pakistan, commercial espresso machine Lahore, commercial coffee grinder, commercial blender Pakistan, barista equipment Pakistan, Coffee Machines Hub",
+    "faq": [
+      {
+        "question": "What equipment do I need to open a coffee shop in Pakistan?",
+        "answer": "The core is a commercial espresso machine, an automatic on-demand grinder, water filtration and a voltage stabilizer. Add a commercial blender for cold drinks, barista tools such as tampers, milk pitchers, a knock box and scales, plus cleaning supplies. Coffee Machines Hub supplies this equipment with Free Delivery & Installation in Lahore and Islamabad."
+      },
+      {
+        "question": "How many group heads does a new café need?",
+        "answer": "Size the espresso machine for your busiest hour. A small kiosk can start with a compact machine, most independent cafés choose a 2-group commercial espresso machine, and high-volume bars or hotels look at 3 groups."
+      },
+      {
+        "question": "What should I buy first if my budget is tight?",
+        "answer": "Put the budget into the grinder and the espresso machine first, then water filtration and power protection. Smaller barista tools can be added later. A pre-owned commercial espresso machine is another way to stretch the budget."
+      }
+    ],
+    "content": "Planning a new café is exciting until the equipment list grows to fifty lines. At **Coffee Machines Hub** we help café, restaurant and hotel owners in Lahore and Islamabad plan their bar every week, and the same core list comes up every time. Here is the **coffee shop equipment list for Pakistan**, in the order that matters for a commercial bar.\n\n## The core: espresso machine and grinder\nThese two machines decide how good and how fast every drink is. Give them the biggest share of your budget.\n\n| Equipment | What to look for | Where to compare |\n| --- | --- | --- |\n| Commercial espresso machine | Group count sized for your peak hour, stable boiler temperature, steam power for milk drinks | [Commercial coffee machines](/category/commercial-coffee-machines) |\n| Automatic coffee grinder | On-demand dosing, flat burrs sized for your volume, low retention | [Automatic coffee grinders](/category/grinders) |\n| Second grinder (optional) | Decaf or a second espresso recipe | [Grinders](/category/grinders) |\n\nMost independent cafés choose a **2-group commercial espresso machine**. Small kiosks can start smaller, while busy bars and hotels go to three groups. Our [commercial coffee machine price guide](/blogs/commercial-coffee-machine-price-in-pakistan) covers sizing, and the [commercial coffee grinder price guide](/blogs/commercial-coffee-grinder-price-in-pakistan) explains grinder choices. At Coffee Machines Hub, manual grinders start from Rs 80,000 and automatic grinders from Rs 180,000; machines are quoted as **Price on Request**.\n\n![Commercial espresso machine and automatic grinder on a showroom counter](/images/categories/machines.jpg)\n\n## Water and power: protect the machine\nPakistani water is often hard, and power fluctuates during load-shedding. Plan these before delivery day:\n- **Water filtration or softener:** protects the boiler from scale and keeps taste consistent.\n- **Voltage stabilizer:** guards the control board, pump and grinder motor from surges.\n- **Dedicated circuit and drain:** a commercial espresso machine needs its own power point, water inlet and drain.\n\nOur [water filtration & descaling guide](/blogs/espresso-machine-water-filtration-descaling-pakistan) and [installation guide](/blogs/commercial-espresso-machine-installation-guide-pakistan) cover the details.\n\n## Cold drinks: commercial blender\nIced lattes, frappés and shakes sell well through Pakistani summers. A **commercial blender** with a strong motor, a sound enclosure for front-of-house use and a tough jar handles ice all day. Compare options in our [commercial blenders](/category/blenders) range.\n\n![Commercial blender for cafés and juice bars](/images/categories/blenders.jpg)\n\n## Barista equipment and tools\n| Item | Why you need it |\n| --- | --- |\n| Tamper or automatic tamper | Even, repeatable tamping on every shot |\n| Digital scale with timer | Weighs dose and yield for consistent espresso |\n| Milk pitchers | Steaming and latte art in several sizes |\n| Knock box | Fast, clean puck disposal at the bar |\n| Cleaning tablets, brushes and blind basket | Daily backflushing and group head cleaning |\n\nFind these in our [barista equipment & accessories](/category/accessories) range. A **PUQpress** automatic tamper is worth it once more than one barista works the bar.\n\n## Your coffee shop equipment checklist\n1. **Count peak-hour drinks:** this decides the group count and grinder size.\n2. **Choose the espresso machine:** new from the [shop](/shop) or a [pre-owned commercial espresso machine](/category/pre-owned).\n3. **Match the grinder:** one grinder per espresso recipe, sized to keep up with every group.\n4. **Plan water, power and drain:** have the site ready before delivery.\n5. **Add a commercial blender:** if cold drinks are on your menu.\n6. **Order barista tools and cleaning supplies:** so the team can work from day one.\n7. **Book installation and training:** calibration and barista training are part of our [services](/services).\n\n> **Pro Tip:** Leave counter space beside the grinder for a knock box and tamping station. A cramped workflow slows every order in the rush.\n\n## Common mistakes to avoid\n- Buying the machine first and the grinder last with whatever budget is left.\n- Skipping water filtration to save money, then paying for descaling and repairs.\n- Choosing a machine with no local technician or spare parts support.\n\nFor a step-by-step planning workflow, read [how to choose a coffee machine for your café](/blogs/how-to-choose-coffee-machine-for-cafe-in-pakistan).\n\n## Plan your café with Coffee Machines Hub\nShare your menu, seating and expected cups per day, and we will suggest a complete commercial setup with a written quote. **Free Delivery & Installation in Lahore and Islamabad.** We are open daily from 11:00 AM to 11:00 PM. Browse the [shop](/shop) or ask on [WhatsApp +923104811011](https://wa.me/923104811011)."
+  },
+  {
+    "id": "coffee-machine-repair-servicing-lahore",
+    "title": "Coffee Machine Repair & Servicing in Lahore: A Café Owner's Guide",
+    "seoTitle": "Coffee Machine Repair & Servicing in Lahore (Café Guide)",
+    "description": "Commercial coffee machine repair and servicing in Lahore: warning signs, a service schedule, what affects repair cost and how to book a technician.",
+    "excerpt": "When a commercial espresso machine stops, the bar stops. Learn the warning signs, a simple service schedule, what drives repair cost and how to book a Coffee Machines Hub technician in Lahore or Islamabad.",
+    "date": "December 16, 2026",
+    "isoDate": "2026-12-16",
+    "image": "/images/services-tech.jpg",
+    "author": "Coffee Machines Hub",
+    "keywords": "coffee machine repair Lahore, espresso machine servicing Lahore, commercial coffee machine maintenance Pakistan, coffee machine technician Lahore, descaling Lahore, Coffee Machines Hub",
+    "faq": [
+      {
+        "question": "How often should a commercial espresso machine be serviced?",
+        "answer": "Staff should clean and backflush daily. A technician service is usually planned every few months, depending on cups per day and water hardness, and descaling depends on whether you use filtration. Always follow the machine manual."
+      },
+      {
+        "question": "How much does coffee machine repair cost in Lahore?",
+        "answer": "It depends on the fault, the parts needed and the machine model. Gaskets and shower screens cost far less than a pump, boiler element or control board. Coffee Machines Hub diagnoses the machine first and quotes before work starts, so send the model and symptoms on WhatsApp +923104811011."
+      },
+      {
+        "question": "Do you service coffee machines in Islamabad as well?",
+        "answer": "Yes. Coffee Machines Hub has branches in Lahore and Islamabad and offers installation, servicing, descaling and repair for commercial espresso machines, with technical support across Pakistan."
+      }
+    ],
+    "content": "A commercial espresso machine works harder than any other machine in your café. When it stops, the bar stops. At **Coffee Machines Hub** we install, service and repair **commercial coffee machines in Lahore and Islamabad**, and most breakdowns we see could have been caught earlier. This guide covers the warning signs, a simple service schedule and what really drives repair cost.\n\n## Warning signs your machine needs a technician\n- **Shots running too fast or too slow** even after you adjust the grinder.\n- **Low or unstable pressure** on the gauge during extraction.\n- **Weak steam** or a steam wand that takes longer to heat milk.\n- **Water leaking** from the group head, under the drip tray or around the boiler.\n- **Error lights, tripping breakers or a burning smell.** Switch off and call a technician.\n- **Scale flakes** in the drip tray or a white crust on the shower screen.\n\n![Technician servicing a commercial espresso machine group head](/images/services-tech.jpg)\n\n## A simple service schedule for cafés\n| How often | Who | What |\n| --- | --- | --- |\n| Daily | Barista | Backflush, clean group heads, purge and wipe steam wands, empty drip tray |\n| Weekly | Barista | Soak portafilters and baskets, clean the grinder hopper and chute |\n| Every few months | Technician | Replace group gaskets and shower screens, check pressure and temperature |\n| As needed | Technician | Descaling, based on your water and filtration |\n\nOur [daily cleaning & backflushing tutorial](/blogs/espresso-machine-daily-cleaning-backflushing-tutorial) shows the barista routine step by step.\n\n## What affects repair cost\nEvery repair is different, so **Coffee Machines Hub** diagnoses first and quotes before any work starts. The main factors:\n- **The fault:** gaskets and shower screens cost far less than a pump, heating element or control board.\n- **Machine model and parts:** Italian commercial machines use specific parts, and availability affects price and timing.\n- **Scale damage:** hard water left untreated can block pipes and valves, which turns a service into a repair.\n- **Machine size:** a 3-group machine has more groups, valves and gaskets to service than a single group.\n\n> **Pro Tip:** Fit water filtration and a voltage stabilizer. Hard water and power surges are two of the most common causes of the repairs we see in Lahore.\n\n## How to prevent most breakdowns\n1. **Treat the water:** fit a filter or softener and change cartridges on schedule. See our [water filtration & descaling guide](/blogs/espresso-machine-water-filtration-descaling-pakistan).\n2. **Protect the power:** use a voltage stabilizer on its own circuit.\n3. **Clean daily:** coffee oils build up fast in group heads and grinder burrs.\n4. **Replace wear parts on time:** gaskets and shower screens are cheap compared to the damage leaks cause.\n5. **Train every barista:** new staff should learn the cleaning routine in week one.\n\n## Do not forget the grinder\nA grinder needs servicing too. Burrs wear with every kilo ground, and old coffee oils and fines build up in the burr chamber. Signs of trouble include clumpy or uneven grounds, a motor that slows or overheats in the rush, and doses that drift even when settings stay the same. Clean the chamber weekly and ask our technician to check burr wear at every service visit.\n\n## Repair, upgrade or replace?\nIf an old machine needs repairs again and again, compare the cost with a replacement. Many cafés move to a [pre-owned commercial espresso machine](/category/pre-owned) or a new model from our [commercial coffee machines](/category/commercial-coffee-machines) range. Our [used coffee machine buying checklist](/blogs/used-commercial-coffee-machine-pakistan-buying-checklist) helps you judge any machine. If burrs are worn out, compare [automatic coffee grinders](/category/grinders) too.\n\n![Commercial espresso machines in the Coffee Machines Hub showroom](/images/about-showroom.jpg)\n\n## How to book a service with Coffee Machines Hub\nSend your machine brand, model, number of groups and the problem, with a short video if possible, on WhatsApp. We will advise on the next step and arrange a technician visit in Lahore or Islamabad. See all our [services](/services), including installation, descaling, repair and barista training, or read the [installation guide](/blogs/commercial-espresso-machine-installation-guide-pakistan) if you are setting up a new bar.\n\n## Talk to our team\n**Free Delivery & Installation in Lahore and Islamabad** on new equipment. We are open daily from 11:00 AM to 11:00 PM. Browse the [shop](/shop) or message [WhatsApp +923104811011](https://wa.me/923104811011)."
+  },
+  {
     "id": "commercial-coffee-grinder-price-in-pakistan",
     "title": "Commercial Coffee Grinder Price in Pakistan (2026): How to Choose for Your Café",
     "seoTitle": "Commercial Coffee Grinder Price in Pakistan (2026)",
@@ -69,7 +123,7 @@ export const DEFAULT_BLOG_POSTS = [
     "id": "commercial-coffee-machine-price-in-pakistan",
     "title": "Commercial Coffee Machine Price in Pakistan (2026): Buying & Budgeting Guide",
     "seoTitle": "Commercial Coffee Machine Price in Pakistan (2026 Guide)",
-    "description": "Commercial coffee machine price in Pakistan: single vs 2-group vs 3-group sizing, La Marzocco, Nuova Simonelli and Rancilio compared, setup costs and budgeting. Coffee Machines Hub, Lahore.",
+    "description": "Commercial coffee machine price in Pakistan: 1, 2 and 3-group sizing, La Marzocco, Nuova Simonelli and Rancilio compared, plus setup costs and budgeting.",
     "excerpt": "What does a commercial coffee machine cost in Pakistan? Size single, double and three-group machines, compare the Italian brands and budget the hidden setup costs, from Coffee Machines Hub in Lahore.",
     "date": "December 12, 2026",
     "isoDate": "2026-12-12",
@@ -96,7 +150,7 @@ export const DEFAULT_BLOG_POSTS = [
     "id": "best-espresso-machine-for-home-in-pakistan",
     "title": "Best Espresso Machine for Home in Pakistan (2026): Quick Buying Guide",
     "seoTitle": "Best Espresso Machine for Home in Pakistan (2026 Guide)",
-    "description": "Best espresso machine for home in Pakistan: machine types, PID, portafilter size and 220V tips explained simply. Coffee Machines Hub specialises in commercial coffee machines and café equipment.",
+    "description": "Best espresso machine for home in Pakistan: machine types, PID, portafilter size and 220V tips explained simply, from Coffee Machines Hub in Lahore.",
     "excerpt": "A short guide to choosing a home or office espresso machine in Pakistan: machine types, the specs that matter and 220V tips. Planning a café or commercial bar? Coffee Machines Hub specialises in commercial coffee machines.",
     "date": "December 12, 2026",
     "isoDate": "2026-12-12",
@@ -123,7 +177,7 @@ export const DEFAULT_BLOG_POSTS = [
     "id": "how-to-choose-coffee-machine-for-cafe-in-pakistan",
     "title": "How to Choose a Coffee Machine for a Café in Pakistan: Step-by-Step Planning Guide",
     "seoTitle": "How to Choose a Coffee Machine for a Café in Pakistan",
-    "description": "Step-by-step café equipment planning for Pakistan: peak-hour sizing, boiler types, Mahlkönig and Fiorenzato grinders, PUQpress and bar layout from Coffee Machines Hub.",
+    "description": "Café equipment planning for Pakistan: peak-hour sizing, boiler types, Mahlkönig and Fiorenzato grinders, PUQpress and bar layout, step by step.",
     "excerpt": "Opening a café in Lahore, Islamabad or Karachi? Size your commercial espresso machine, pair the right automatic coffee grinder and avoid costly mistakes with Coffee Machines Hub.",
     "date": "December 12, 2026",
     "isoDate": "2026-12-12",
@@ -151,7 +205,7 @@ export const DEFAULT_BLOG_POSTS = [
     "id": "espresso-machine-water-filtration-descaling-pakistan",
     "title": "Espresso Machine Water Filtration & Descaling in Pakistan: Hard Water Guide",
     "seoTitle": "Espresso Machine Water Filter & Descaling Guide Pakistan",
-    "description": "Espresso machine water filtration and descaling in Pakistan: ideal water spec, commercial inline filters, replacement schedule and a step-by-step descaling tutorial. Coffee Machines Hub, Lahore.",
+    "description": "Espresso machine water filtration and descaling in Pakistan: ideal water, commercial inline filters, cartridge schedule and a step-by-step descaling tutorial.",
     "excerpt": "Hard water scales boilers quickly in Pakistan. Learn the ideal water spec, how to choose an inline filter for a commercial espresso machine and how to descale step by step.",
     "date": "December 12, 2026",
     "isoDate": "2026-12-12",
@@ -183,7 +237,7 @@ export const DEFAULT_BLOG_POSTS = [
     "id": "burr-grinder-vs-blade-grinder-pakistan",
     "title": "Burr Grinder vs Blade Grinder in Pakistan: Espresso Grinder Guide & Calibration",
     "seoTitle": "Burr Grinder vs Blade Grinder: Espresso Grinder Guide Pakistan",
-    "description": "Burr grinder vs blade grinder in Pakistan: flat vs conical burrs, pairing an automatic coffee grinder with your espresso machine, plus a cleaning and calibration tutorial.",
+    "description": "Burr vs blade grinder in Pakistan: flat vs conical burrs, pairing an automatic coffee grinder with your espresso machine, plus cleaning and calibration.",
     "excerpt": "Why an automatic burr coffee grinder beats a blade grinder for espresso, how flat and conical burrs differ, and how to clean and calibrate your grinder. From Coffee Machines Hub, Lahore.",
     "date": "December 12, 2026",
     "isoDate": "2026-12-12",
@@ -243,7 +297,7 @@ export const DEFAULT_BLOG_POSTS = [
     "id": "espresso-machine-daily-cleaning-backflushing-tutorial",
     "title": "How to Backflush & Clean Your Espresso Machine: Daily, Weekly & Monthly Tutorial",
     "seoTitle": "How to Backflush & Clean an Espresso Machine (Tutorial)",
-    "description": "How to backflush and clean a commercial espresso machine: step-by-step backflush, group gasket, steam wand care and café opening and closing checklists. Coffee Machines Hub.",
+    "description": "How to backflush and clean a commercial espresso machine: step-by-step backflush, group gasket and steam wand care, plus café opening and closing checklists.",
     "excerpt": "A short daily, weekly and monthly cleaning routine for commercial espresso machines, with a step-by-step backflush tutorial and opening and closing checklists.",
     "date": "December 12, 2026",
     "isoDate": "2026-12-12",
@@ -271,7 +325,7 @@ export const DEFAULT_BLOG_POSTS = [
     "id": "commercial-espresso-machine-installation-guide-pakistan",
     "title": "Commercial Espresso Machine Installation Guide for Pakistani Cafés",
     "seoTitle": "Commercial Espresso Machine Installation Guide Pakistan",
-    "description": "Commercial espresso machine installation guide for Pakistan: 220V vs 380V power, stabilizer, plumbing, drain, filter and calibration checklist. Coffee Machines Hub, Lahore.",
+    "description": "Commercial espresso machine installation in Pakistan: 220V vs 380V power, stabilizer, plumbing, drain, filter and calibration checklist. Coffee Machines Hub.",
     "excerpt": "A short installation checklist for Pakistani cafés: 220V and 380V power, stabilizer, water line, drain and calibration. Coffee Machines Hub offers free delivery and installation in Lahore and Islamabad.",
     "date": "December 12, 2026",
     "isoDate": "2026-12-12",
@@ -299,7 +353,7 @@ export const DEFAULT_BLOG_POSTS = [
     "id": "how-to-dial-in-commercial-coffee-grinder-tutorial",
     "title": "How to Dial In & Maintain a Commercial Coffee Grinder (Mahlkönig & Fiorenzato)",
     "seoTitle": "How to Dial In a Commercial Coffee Grinder (Tutorial)",
-    "description": "How to dial in and maintain a commercial automatic coffee grinder: morning routine, timed dosing, humidity tips and burr replacement for Mahlkönig and Fiorenzato. Coffee Machines Hub.",
+    "description": "How to dial in and maintain a commercial automatic coffee grinder: morning routine, timed dosing, humidity and burr replacement for Mahlkönig and Fiorenzato.",
     "excerpt": "A short morning dial-in routine for a commercial automatic coffee grinder, plus timed dosing, humidity tips, burr cleaning and replacement intervals.",
     "date": "December 12, 2026",
     "isoDate": "2026-12-12",

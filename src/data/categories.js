@@ -13,9 +13,9 @@ export const SHOP_CATEGORIES = [
   {
     name: 'Machines',
     slug: 'commercial-coffee-machines', // primary URL (was /category/machines, now a 301)
-    guides: [{ label: 'Commercial coffee machine price in Pakistan', path: '/blogs/commercial-coffee-machine-price-in-pakistan' }, { label: 'How to choose a coffee machine for your café', path: '/blogs/how-to-choose-coffee-machine-for-cafe-in-pakistan' }], // buying guides linked under the category intro
+    guides: [{ label: 'Commercial coffee machine price in Pakistan', path: '/blogs/commercial-coffee-machine-price-in-pakistan' }, { label: 'How to choose a coffee machine for your café', path: '/blogs/how-to-choose-coffee-machine-for-cafe-in-pakistan' }, { label: 'Coffee machine repair & servicing in Lahore', path: '/blogs/coffee-machine-repair-servicing-lahore' }], // buying guides linked under the category intro
     title: 'Commercial Espresso Machines in Pakistan | Coffee Machines Hub',
-    description: 'Italian commercial espresso machines for cafés, restaurants and hotels: La Marzocco, Sanremo, Nuova Simonelli and more. Price on request, free installation in Lahore.',
+    description: 'Italian commercial espresso machines for cafés, restaurants and hotels: La Marzocco, Sanremo, Nuova Simonelli. Price on request, free installation in Lahore.',
     h1: 'Commercial Espresso Machines',
     intro: 'Commercial coffee machines and espresso machines for cafés, restaurants, hotels and offices, from Italian brands such as La Marzocco, Sanremo, Nuova Simonelli, Victoria Arduino, Faema and Rancilio. Every machine is quoted on request, with Free Delivery & Installation in Lahore and Islamabad.',
     match: ['machines', 'espresso machine', 'commercial espresso machines', 'commercial coffee machine', 'coffee machine', 'multi group machines'],
@@ -48,6 +48,7 @@ export const SHOP_CATEGORIES = [
     description: 'Commercial and bar blenders for cafés, juice bars and restaurants in Pakistan. Ask Coffee Machines Hub for models, prices and delivery on WhatsApp.',
     h1: 'Commercial Blenders',
     intro: 'High-performance commercial and bar blenders for frappés, smoothies and iced drinks on a busy café menu. Message us with your menu and volume and we will suggest a model and share a quote.',
+    guides: [{ label: 'Coffee shop equipment list for Pakistan', path: '/blogs/coffee-shop-equipment-list-pakistan' }], // buying guides linked under the category intro
     match: ['blenders', 'blender', 'commercial blenders', 'bar blenders', 'high performance'],
     chips: [
       { label: 'Commercial Blenders', match: ['commercial blenders'] },
@@ -74,7 +75,7 @@ export const SHOP_CATEGORIES = [
     slug: 'pre-owned',
     guides: [{ label: 'Used commercial coffee machine buying checklist', path: '/blogs/used-commercial-coffee-machine-pakistan-buying-checklist' }, { label: 'Commercial coffee machine price in Pakistan', path: '/blogs/commercial-coffee-machine-price-in-pakistan' }], // buying guides linked under the category intro
     title: 'Pre-Owned Commercial Espresso Machines | Coffee Machines Hub',
-    description: 'Pre-owned Italian commercial espresso machines, inspected, serviced and calibrated by Coffee Machines Hub technicians. Free delivery & installation in Lahore, Islamabad.',
+    description: 'Pre-owned Italian commercial espresso machines, serviced and calibrated by Coffee Machines Hub technicians. Free delivery & installation in Lahore, Islamabad.',
     h1: 'Pre-Owned Commercial Espresso Machines',
     intro: 'Pre-owned Italian commercial espresso machines, inspected, serviced, descaled and calibrated by Coffee Machines Hub technicians before handover. Ask on WhatsApp for a condition report and photos of any machine. Free Delivery & Installation in Lahore and Islamabad.',
     match: ['pre owned', 'pre owned commercial espresso machines'],

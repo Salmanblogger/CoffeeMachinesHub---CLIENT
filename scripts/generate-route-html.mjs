@@ -23,7 +23,7 @@ import { parseBlocks, parseInline, tableOfContents, howToSteps, readTime, countW
 
 const SITE = 'https://www.coffeemachineshub.com';
 // Date of the last site-wide content/markup release (sitemap lastmod for non-blog pages).
-const SITE_UPDATED = '2026-12-15';
+const SITE_UPDATED = '2026-12-16';
 const dist = resolve(process.cwd(), 'dist');
 const indexPath = resolve(dist, 'index.html');
 if (!existsSync(indexPath)) {

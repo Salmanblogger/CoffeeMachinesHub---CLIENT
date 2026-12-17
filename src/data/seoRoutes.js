@@ -33,7 +33,7 @@ export const SEO_ROUTES = {
   "blogs": {
     "path": "/blogs",
     "title": "Coffee Machine Buying Guides Pakistan | Coffee Machines Hub",
-    "description": "Coffee machine buying guides for Pakistan: commercial coffee machine price, café equipment planning, automatic coffee grinders, descaling and installation advice.",
+    "description": "Coffee machine buying guides for Pakistan: commercial espresso machine prices, café equipment, automatic grinders, blenders, descaling and installation.",
     "h1": "Coffee Machine Buying Guides & Café Equipment Advice for Pakistan",
     "intro": "Practical guides on commercial coffee machine prices, café equipment, automatic coffee grinders, water filtration and maintenance in Pakistan."
   },

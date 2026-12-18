@@ -41,7 +41,7 @@ export const SEO_ROUTES = {
     "path": "/contact",
     "title": "Contact Coffee Machines Hub | Lahore & Islamabad Branches",
     "description": "Visit our Lahore Branch in Model Town Extension or Islamabad Branch on Lehtrar Road, open daily 11 AM-11 PM, or WhatsApp +923104811011 for prices.",
-    "h1": "Contact Our Coffee Machine Shop in Lahore",
+    "h1": "Contact Our Coffee Machine Showrooms in Lahore & Islamabad",
     "intro": "Visit Coffee Machines Hub at our Lahore Branch, 189/F, P Block, Model Town Extension, Lahore, or our Islamabad Branch, Street 2, Al Jannat Garden, Lehtrar Road, Islamabad. Open daily 11 AM to 11 PM, or message +923104811011 on WhatsApp."
   }
 };

@@ -13,9 +13,9 @@ export const SHOP_CATEGORIES = [
   {
     name: 'Machines',
     slug: 'commercial-coffee-machines', // primary URL (was /category/machines, now a 301)
-    guides: [{ label: 'Commercial coffee machine price in Pakistan', path: '/blogs/commercial-coffee-machine-price-in-pakistan' }, { label: '1-group vs 2-group vs 3-group machines', path: '/blogs/1-group-vs-2-group-vs-3-group-espresso-machine' }, { label: 'Coffee machine repair & servicing in Lahore', path: '/blogs/coffee-machine-repair-servicing-lahore' }], // buying guides linked under the category intro
+    guides: [{ label: 'Commercial coffee machine price in Pakistan', path: '/blogs/commercial-coffee-machine-price-in-pakistan' }, { label: '1-group vs 2-group vs 3-group machines', path: '/blogs/1-group-vs-2-group-vs-3-group-espresso-machine' }, { label: 'Coffee machine repair & servicing in Lahore', path: '/blogs/coffee-machine-repair-servicing-lahore' }, { label: 'Commercial coffee machine in Islamabad', path: '/blogs/commercial-coffee-machine-islamabad-buying-guide' }], // buying guides linked under the category intro
     title: 'Commercial Espresso Machines in Pakistan | Coffee Machines Hub',
-    description: 'Italian commercial espresso machines for cafés, restaurants and hotels: La Marzocco, Sanremo, Nuova Simonelli. Price on request, free installation in Lahore.',
+    description: 'Italian commercial espresso machines for cafés, restaurants & hotels: La Marzocco, Sanremo, Simonelli. Price on request; free install in Lahore & Islamabad.',
     h1: 'Commercial Espresso Machines',
     intro: 'Commercial coffee machines and espresso machines for cafés, restaurants, hotels and offices, from Italian brands such as La Marzocco, Sanremo, Nuova Simonelli, Victoria Arduino, Faema and Rancilio. Every machine is quoted on request, with Free Delivery & Installation in Lahore and Islamabad.',
     match: ['machines', 'espresso machine', 'commercial espresso machines', 'commercial coffee machine', 'coffee machine', 'multi group machines'],

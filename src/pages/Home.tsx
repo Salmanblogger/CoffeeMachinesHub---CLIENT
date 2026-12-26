@@ -15,6 +15,7 @@ import { DEFAULT_BLOG_POSTS } from '../data/defaultBlogs';
 import { isPlaceholderBlogPost } from '../data/blogFilters';
 import { isQuoteProduct } from '../data/defaultProducts';
 import { productImageAlt } from '../data/productContent';
+import CommercialBuyerGuides from '../components/guides/CommercialBuyerGuides';
 
 const Home: React.FC = () => {
   const [activeTestimonial, setActiveTestimonial] = useState(0);
@@ -359,6 +360,8 @@ const Home: React.FC = () => {
               </div>
             </div>
           </section>
+
+          <CommercialBuyerGuides page="home" tone="paper" />
       </div>
     </div>
   );

@@ -27,10 +27,11 @@ import {
   CAFE_PACKAGES, MATCHER_OVERVIEW, APPROVED_TERMS, findProduct,
 } from '../src/data/phase1Pages.js';
 import { parseBlocks, parseInline, tableOfContents, howToSteps, readTime, countWords, slugify } from '../src/data/blogMarkup.js';
+import { prerenderGuideHtml } from '../src/data/commercialGuidesData.js';
 
 const SITE = 'https://www.coffeemachineshub.com';
 // Date of the last site-wide content/markup release (sitemap lastmod for non-blog pages).
-const SITE_UPDATED = '2026-12-23';
+const SITE_UPDATED = '2026-12-26';
 const dist = resolve(process.cwd(), 'dist');
 const indexPath = resolve(dist, 'index.html');
 if (!existsSync(indexPath)) {
@@ -162,6 +163,22 @@ const build = ({ path, title, description, h1, bodyHtml, type = 'website', image
 };
 
 // ---------- home (index.html itself) ----------
+{
+  const homePath = resolve(dist, 'index.html');
+  let homeHtml = readFileSync(homePath, 'utf8');
+  const homeBody =
+    '<p>' + escText(SEO_ROUTES.home.intro) + '</p>' +
+    prerenderGuideHtml('home') +
+    NAV +
+    ADDRESS;
+  homeHtml = setTag(
+    homeHtml,
+    /<!--seo-fallback:start-->[\s\S]*?<!--seo-fallback:end-->/,
+    '<!--seo-fallback:start-->' + MAIN_OPEN + '<h1>' + escText(SEO_ROUTES.home.h1) + '</h1>' + homeBody + '</main><!--seo-fallback:end-->',
+    'home seo fallback block'
+  );
+  writeFileSync(homePath, homeHtml);
+}
 pages.push({ path: '/', title: SEO_ROUTES.home.title, description: SEO_ROUTES.home.description, lastmod: SITE_UPDATED, changefreq: 'weekly', priority: '1.0', sitemap: true, file: 'index.html' });
 
 // ---------- static routes ----------
@@ -171,8 +188,8 @@ for (const [key, r] of Object.entries(SEO_ROUTES)) {
   if (key === 'home') continue;
   let body = '<p>' + escText(r.intro) + '</p>';
   if (key === 'blogs') body += '<ul>' + DEFAULT_BLOG_POSTS.map((p) => '<li><a href="/blogs/' + p.id + '">' + escText(p.title) + '</a> – ' + escText(p.excerpt) + '</li>').join('') + '</ul>';
-  if (key === 'shop') body += '<h2>Shop by category</h2><ul>' + SHOP_CATEGORIES.map((c) => '<li><a href="/category/' + c.slug + '">' + escText(c.name) + '</a> – ' + escText(c.h1) + '</li>').join('') + '</ul><h2>Buying guides</h2><ul><li><a href="/commercial-coffee-machine-prices-pakistan">Commercial coffee machine prices in Pakistan 2026</a></li><li><a href="/brands/la-marzocco">La Marzocco</a></li><li><a href="/brands/nuova-simonelli">Nuova Simonelli</a></li><li><a href="/brands/rancilio">Rancilio</a></li><li><a href="/commercial-coffee-machines-lahore">Commercial coffee machines in Lahore</a></li><li><a href="/commercial-coffee-machines-islamabad">Commercial coffee machines in Islamabad</a></li><li><a href="/commercial-coffee-grinders-pakistan">Commercial coffee grinders in Pakistan</a></li></ul><h2>Featured machines</h2>' + productLinks(PRODUCTS.filter((p) => !isDemoProduct(p)));
-  if (key === 'services') body += '<p>Repair desks: <a href="/espresso-machine-repair-lahore">Lahore repair</a> · <a href="/espresso-machine-repair-islamabad">Islamabad repair</a> · <a href="/coffee-machine-service-booking">service booking</a> · <a href="/warranty">warranty</a>.</p>';
+  if (key === 'shop') body += '<h2>Shop by category</h2><ul>' + SHOP_CATEGORIES.map((c) => '<li><a href="/category/' + c.slug + '">' + escText(c.name) + '</a> – ' + escText(c.h1) + '</li>').join('') + '</ul><h2>Buying guides</h2><ul><li><a href="/commercial-coffee-machine-prices-pakistan">Commercial coffee machine prices in Pakistan 2026</a></li><li><a href="/brands/la-marzocco">La Marzocco</a></li><li><a href="/brands/nuova-simonelli">Nuova Simonelli</a></li><li><a href="/brands/rancilio">Rancilio</a></li><li><a href="/commercial-coffee-machines-lahore">Commercial coffee machines in Lahore</a></li><li><a href="/commercial-coffee-machines-islamabad">Commercial coffee machines in Islamabad</a></li><li><a href="/commercial-coffee-grinders-pakistan">Commercial coffee grinders in Pakistan</a></li></ul><h2>Featured machines</h2>' + productLinks(PRODUCTS.filter((p) => !isDemoProduct(p))) + prerenderGuideHtml('shop');
+  if (key === 'services') body += '<p>Repair desks: <a href="/espresso-machine-repair-lahore">Lahore repair</a> · <a href="/espresso-machine-repair-islamabad">Islamabad repair</a> · <a href="/coffee-machine-service-booking">service booking</a> · <a href="/warranty">warranty</a>.</p>' + prerenderGuideHtml('services');
   if (key === 'contact') body += '<p>City pages: <a href="/commercial-coffee-machines-lahore">Lahore showroom</a> · <a href="/commercial-coffee-machines-islamabad">Islamabad showroom</a> · <a href="/commercial-coffee-machines-karachi">Karachi delivery</a> · <a href="/book-showroom-demo">book a showroom demo</a>.</p>';
   if (key === 'about') body += '<h2>What we do</h2><p>We supply, install, train and calibrate, and service commercial coffee equipment. Free Delivery &amp; Installation in Lahore and Islamabad, with technical support and servicing across Pakistan.</p><h2>Who we serve</h2><p>Cafés, restaurants, hotels and offices.</p><h2>Brands we supply</h2><p><a href="/brands/la-marzocco">La Marzocco</a>, <a href="/brands/nuova-simonelli">Nuova Simonelli</a>, Victoria Arduino, Faema, Sanremo, <a href="/brands/rancilio">Rancilio</a>, Mahlkönig, Fiorenzato and PUQpress.</p><h2>Our showrooms</h2><p>Lahore Showroom: 189/F, P Block, Model Town Extension, Lahore. Islamabad Showroom: Street 2, Al Jannat Garden, Lehtrar Road, Islamabad. Open daily 11:00 AM – 11:00 PM. WhatsApp +92 310 4811011. Email coffeemachineshub@gmail.com.</p><p><a href="/shop">Shop equipment</a> · <a href="/commercial-coffee-machine-prices-pakistan">2026 price guide</a></p>';
   const [changefreq, priority] = ROUTE_META[key] || ['monthly', '0.6'];
@@ -190,6 +207,7 @@ for (const c of SHOP_CATEGORIES) {
   }
   body += '<p><a href="' + esc(quote) + '" rel="noopener noreferrer">Ask for a quote on WhatsApp</a></p>';
   if (c.slug === 'commercial-coffee-machines') body += '<p>Brand new listing: <a href="/product/nuova-simonelli-appia-life">Nuova Simonelli Appia Life</a> commercial espresso machine in Black and White. Price on Request.</p>';
+  body += prerenderGuideHtml(c.slug);
   body += '<p>Other categories: ' + SHOP_CATEGORIES.filter((o) => o.slug !== c.slug).map((o) => '<a href="/category/' + o.slug + '">' + escText(o.name) + '</a>').join(' · ') + '</p>';
   const jsonLd = list.length ? [{ '@context': 'https://schema.org', '@type': 'ItemList', name: c.h1, itemListElement: list.filter((p) => !isDemoProduct(p)).map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + productPath(p), name: p.title })) }] : [];
   build({
@@ -214,6 +232,7 @@ for (const page of LANDING_PAGES) {
   const real = matches.filter((p) => !isDemoProduct(p));
   const quoted = matches.filter((p) => isDemoProduct(p));
   let body = '<p>' + escText(page.intro) + '</p>';
+  body += prerenderGuideHtml(page.id);
   if (page.address) body += '<p><strong>Showroom:</strong> ' + escText(page.address) + (page.mapUrl ? ' · <a href="' + esc(page.mapUrl) + '" target="_blank" rel="noopener noreferrer">Google Maps</a>' : '') + '</p>';
   for (const section of page.sections) {
     body += '<h2>' + escText(section.h2) + '</h2>';

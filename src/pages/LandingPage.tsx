@@ -7,6 +7,7 @@ import { landingByBrandSlug, landingByPath } from '../data/landingPages';
 import { isDemoProduct } from '../data/productContent';
 import { useSeo, breadcrumbLd, faqLd, whatsAppUrl } from '../utils/seo';
 import NotFound from './NotFound';
+import CommercialBuyerGuides from '../components/guides/CommercialBuyerGuides';
 
 const LandingPage: React.FC = () => {
   const { pathname } = useLocation();
@@ -77,6 +78,10 @@ const LandingPage: React.FC = () => {
               <a href={page.mapUrl} target="_blank" rel="noopener noreferrer" className="inline-block mt-4 text-xs font-bold uppercase tracking-widest text-nomad-gold border-b border-nomad-gold pb-1">Open Google Maps</a>
             )}
           </section>
+        )}
+
+        {(page.id === 'grinders-pakistan' || page.id === 'prices-2026' || page.id === 'repair-lahore' || page.id === 'repair-islamabad') && (
+          <CommercialBuyerGuides page={page.id} tone="paper" embedded />
         )}
 
         {page.sections.map((section) => (

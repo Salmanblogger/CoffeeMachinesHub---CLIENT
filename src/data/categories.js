@@ -14,9 +14,9 @@ export const SHOP_CATEGORIES = [
     name: 'Machines',
     slug: 'commercial-coffee-machines', // primary URL (was /category/machines, now a 301)
     guides: [{ label: '2026 Pakistan price guide', path: '/commercial-coffee-machine-prices-pakistan' }, { label: 'La Marzocco', path: '/brands/la-marzocco' }, { label: 'Nuova Simonelli', path: '/brands/nuova-simonelli' }, { label: 'Rancilio', path: '/brands/rancilio' }, { label: 'Lahore showroom', path: '/commercial-coffee-machines-lahore' }, { label: 'Islamabad showroom', path: '/commercial-coffee-machines-islamabad' }, { label: '1-group vs 2-group vs 3-group machines', path: '/blogs/1-group-vs-2-group-vs-3-group-espresso-machine' }], // buying guides linked under the category intro
-    title: 'Commercial Coffee Machine Prices Pakistan',
-    description: 'Compare commercial coffee machine prices in Pakistan: La Marzocco, Nuova Simonelli, Rancilio and more. Price on Request. Free install in Lahore & Islamabad.',
-    h1: 'Commercial Espresso Machines',
+    title: 'Commercial Espresso Machines for Cafés | Pakistan',
+    description: 'Shop Italian commercial espresso machines for cafés in Pakistan: La Marzocco, Nuova Simonelli, Faema, Rancilio. Free delivery & installation, Lahore, Islamabad.',
+    h1: 'Commercial Espresso Machines in Pakistan',
     intro: 'Commercial coffee machines and espresso machines for cafés, restaurants, hotels and offices, from brands such as La Marzocco, Victoria Arduino, Nuova Simonelli, Faema, La San Marco, Slayer, Conti, CAYE, Tempesta, FETCO and Bunn. Every machine is quoted on request, with Free Delivery & Installation in Lahore and Islamabad.',
     match: ['machines', 'espresso machine', 'commercial espresso machines', 'commercial coffee machine', 'coffee machine', 'multi group machines'],
     chips: [
@@ -30,9 +30,9 @@ export const SHOP_CATEGORIES = [
     name: 'Grinders',
     slug: 'grinders',
     guides: [{ label: 'Commercial coffee grinders in Pakistan', path: '/commercial-coffee-grinders-pakistan' }, { label: 'Commercial coffee grinder price in Pakistan', path: '/blogs/commercial-coffee-grinder-price-in-pakistan' }, { label: 'Burr vs blade grinders', path: '/blogs/burr-grinder-vs-blade-grinder-pakistan' }], // buying guides linked under the category intro
-    title: 'Shop Automatic Coffee Grinders | Coffee Machines Hub',
+    title: 'Commercial Coffee Grinders in Pakistan | Shop',
     description: 'Shop commercial coffee grinders in Pakistan. Manual from PKR 80,000, automatic from PKR 180,000. Free delivery and installation in Lahore and Islamabad.',
-    h1: 'Automatic Coffee Grinders',
+    h1: 'Commercial Coffee Grinders',
     intro: 'On-demand commercial grinders from Mazzer, Ceado, Ditting, Anfim, Compak, Fiorenzato, Sanremo, Eureka, La Cimbali, Obel, Cunill and other café grinders, plus PUQpress automatic tampers, matched to your espresso machine and daily volume. Tell us your machine and cups per day and we will recommend the right grinder and share a written quote.',
     match: ['grinders', 'grinder', 'automatic coffee grinders', 'commercial grinders', 'tampers & dosing'],
     chips: [
@@ -74,10 +74,10 @@ export const SHOP_CATEGORIES = [
     name: 'Pre-Owned',
     slug: 'pre-owned',
     guides: [{ label: 'Used commercial coffee machine buying checklist', path: '/blogs/used-commercial-coffee-machine-pakistan-buying-checklist' }, { label: 'Commercial coffee machine price in Pakistan', path: '/blogs/commercial-coffee-machine-price-in-pakistan' }], // buying guides linked under the category intro
-    title: 'Pre-Owned Commercial Espresso Machines | Coffee Machines Hub',
-    description: 'Pre-owned Italian commercial espresso machines serviced by Coffee Machines Hub technicians. Free delivery and installation in Lahore and Islamabad.',
-    h1: 'Pre-Owned Commercial Espresso Machines',
-    intro: 'Pre-owned commercial espresso machines from La Cimbali, Nuova Simonelli, Rancilio, Promac, Conti, Rocket, Casadio and other café brands, inspected, serviced, descaled and calibrated by Coffee Machines Hub technicians before handover. Ask on WhatsApp for a condition report and photos of any machine. Free Delivery & Installation in Lahore and Islamabad.',
+    title: 'Used & Pre-Owned Commercial Espresso Machines Pakistan',
+    description: 'Used and pre-owned Italian commercial espresso machines, inspected and serviced by Coffee Machines Hub. Free delivery and installation in Lahore and Islamabad.',
+    h1: 'Used & Pre-Owned Commercial Espresso Machines',
+    intro: 'Used commercial coffee machines and pre-owned Italian commercial espresso machines from La Cimbali, Nuova Simonelli, Rancilio, Promac, Conti, Rocket, Casadio and other café brands, inspected, serviced, descaled and calibrated by Coffee Machines Hub technicians before handover. Read the used commercial coffee machine buying checklist before you choose, then ask on WhatsApp for a condition report and photos of any machine. Free Delivery & Installation in Lahore and Islamabad.',
     match: ['pre owned', 'pre owned commercial espresso machines'],
     chips: [
       { label: '2-Group', match: ['2 group'] },

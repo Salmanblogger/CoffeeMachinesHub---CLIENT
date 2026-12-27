@@ -91,6 +91,8 @@ export interface BlogPost {
   seoTitle?: string;
   description?: string;
   isoDate?: string;
+  /** Optional YYYY-MM-DD freshness date for sitemap lastmod and BlogPosting dateModified. */
+  dateModified?: string;
   keywords?: string;
   /** Optional HowTo structured data: name, ISO 8601 duration and the H2 heading whose numbered list holds the steps. */
   howTo?: { name: string; totalTime?: string; section?: string };

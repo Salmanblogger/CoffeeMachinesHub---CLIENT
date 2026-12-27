@@ -225,17 +225,17 @@ export const productLd = (p: ProductLike) => {
   };
 };
 
-export const articleLd = (post: { id: string; title: string; excerpt?: string; image?: string; author?: string; date?: string; isoDate?: string }) => ({
+export const articleLd = (post: { id: string; title: string; excerpt?: string; image?: string; author?: string; date?: string; isoDate?: string; dateModified?: string }) => ({
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
   headline: post.title,
   description: truncate(post.excerpt || post.title, 300),
   image: post.image ? [absoluteUrl(post.image)] : undefined,
   datePublished: post.isoDate,
-  dateModified: post.isoDate,
+  dateModified: post.dateModified || post.isoDate,
   inLanguage: 'en-PK',
-  author: { '@type': 'Person', name: post.author || SITE_NAME },
-  publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL, logo: { '@type': 'ImageObject', url: SITE_LOGO } },
+  author: { '@type': 'Organization', name: post.author || SITE_NAME, url: SITE_URL },
+  publisher: { '@id': SITE_URL + '/#store' },
   mainEntityOfPage: absoluteUrl('/blogs/' + encodeURIComponent(post.id)),
 });
 

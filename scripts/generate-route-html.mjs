@@ -22,6 +22,7 @@ import {
 } from '../src/data/productContent.js';
 import { BRANCH_MAPS } from '../src/data/branchMaps.js';
 import { LANDING_PAGES } from '../src/data/landingPages.js';
+import { branchCityForLanding, branchStoreLd, SHOWROOM_BRANCHES } from '../src/data/branchJsonLd.js';
 import {
   PHASE1_PAGES, ROI_FAQS, DEMO_FAQS, MATCHER_FAQS, BOOKING_FAQS, WARRANTY_FAQS, PACKAGE_FAQS,
   CAFE_PACKAGES, MATCHER_OVERVIEW, APPROVED_TERMS, findProduct,
@@ -30,7 +31,7 @@ import { parseBlocks, parseInline, tableOfContents, howToSteps, readTime, countW
 
 const SITE = 'https://www.coffeemachineshub.com';
 // Date of the last site-wide content/markup release (sitemap lastmod for non-blog pages).
-const SITE_UPDATED = '2026-12-23';
+const SITE_UPDATED = '2026-12-26';
 const dist = resolve(process.cwd(), 'dist');
 const indexPath = resolve(dist, 'index.html');
 if (!existsSync(indexPath)) {
@@ -69,7 +70,13 @@ const inlineHtml = (tokens) =>
     .join('');
 const inline = (text) => inlineHtml(parseInline(text));
 
-const articleHtml = (content) => {
+const hasFaqHeading = (content) =>
+  parseBlocks(content).some((b) => (b.type === 'h2' || b.type === 'h3') && /frequently asked questions|\bfaq\b/i.test(b.text));
+
+const blogFaqHtml = (faq) =>
+  '<h2>Frequently Asked Questions</h2>' + faq.map((f) => '<h3>' + escText(f.question) + '</h3><p>' + escText(f.answer) + '</p>').join('');
+
+const articleHtml = (content, faq) => {
   const blocks = parseBlocks(content);
   const toc = tableOfContents(blocks);
   let html = '<p><strong>' + readTime(content) + ' min read</strong></p>';
@@ -85,8 +92,11 @@ const articleHtml = (content) => {
     else if (b.type === 'callout') html += '<aside><p>' + (b.label ? '<strong>' + escText(b.label) + ':</strong> ' : '') + inline(b.text) + '</p></aside>';
     else html += '<p>' + inline(b.text) + '</p>';
   }
+  if (faq && faq.length && !hasFaqHeading(content)) html += blogFaqHtml(faq);
   return html;
 };
+
+const contentLastmod = (entry, fallback) => entry.dateModified || fallback;
 
 const crumbsHtml = (items) =>
   '<nav aria-label="Breadcrumb"><ol style="list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px">' +
@@ -214,6 +224,7 @@ for (const page of LANDING_PAGES) {
   const real = matches.filter((p) => !isDemoProduct(p));
   const quoted = matches.filter((p) => isDemoProduct(p));
   let body = '<p>' + escText(page.intro) + '</p>';
+  if (page.summary) body += '<p>' + escText(page.summary) + '</p>';
   if (page.address) body += '<p><strong>Showroom:</strong> ' + escText(page.address) + (page.mapUrl ? ' · <a href="' + esc(page.mapUrl) + '" target="_blank" rel="noopener noreferrer">Google Maps</a>' : '') + '</p>';
   for (const section of page.sections) {
     body += '<h2>' + escText(section.h2) + '</h2>';
@@ -231,16 +242,17 @@ for (const page of LANDING_PAGES) {
     path: page.path, title: page.title, description: page.description, h1: page.h1, bodyHtml: body, image: page.image,
     jsonLd: [
       faqJsonLd(page.faqs),
+      ...((page.id === 'lahore' || page.id === 'islamabad') && branchStoreLd(page.id) ? [branchStoreLd(page.id)] : []),
       ...((page.id === 'repair-lahore' || page.id === 'repair-islamabad') ? [{
         '@context': 'https://schema.org', '@type': 'Service', name: page.h1,
         serviceType: 'Commercial espresso machine repair and servicing',
-        provider: { '@type': 'Store', name: 'Coffee Machines Hub' },
+        provider: { '@id': SHOWROOM_BRANCHES[branchCityForLanding(page.id)].schemaId },
         areaServed: page.id === 'repair-islamabad' ? ['Islamabad', 'Rawalpindi'] : 'Lahore',
         telephone: '+923104811011',
       }] : []),
     ],
     crumbs: [{ name: 'Home', path: '/' }, { name: page.h1, path: page.path }],
-    file: page.file, changefreq: 'weekly', priority: '0.8',
+    file: page.file, lastmod: contentLastmod(page, SITE_UPDATED), changefreq: 'weekly', priority: '0.8',
   });
 }
 
@@ -330,7 +342,7 @@ for (const [key, page] of Object.entries(PHASE1_PAGES)) {
 const blogJsonLd = (p, path, image) => {
   const url = SITE + path;
   const ld = [
-    { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.description || p.excerpt, image: [image], datePublished: p.isoDate, dateModified: p.isoDate, inLanguage: 'en-PK', keywords: p.keywords, wordCount: countWords(p.content), author: { '@type': 'Organization', name: p.author, url: SITE }, publisher: { '@type': 'Organization', name: 'Coffee Machines Hub', url: SITE, logo: { '@type': 'ImageObject', url: SITE + '/icon-512.png' } }, mainEntityOfPage: url },
+    { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.description || p.excerpt, image: [image], datePublished: p.isoDate, dateModified: p.dateModified || p.isoDate, inLanguage: 'en-PK', keywords: p.keywords, wordCount: countWords(p.content), author: { '@type': 'Organization', name: p.author, url: SITE }, publisher: { '@id': SITE + '/#store' }, mainEntityOfPage: url },
   ];
   if (p.howTo) {
     const steps = howToSteps(parseBlocks(p.content), p.howTo.section);
@@ -349,8 +361,8 @@ for (const p of DEFAULT_BLOG_POSTS) {
     path, title: p.seoTitle || p.title, description: p.description || p.excerpt, h1: p.title, type: 'article', image,
     jsonLd: blogJsonLd(p, path, image),
     crumbs: [{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blogs' }, { name: p.title, path }],
-    bodyHtml: '<p><em>' + escText(p.excerpt) + '</em></p>' + articleHtml(p.content),
-    file: 'blogs/' + p.id + '.html', lastmod: p.isoDate || SITE_UPDATED, changefreq: 'monthly', priority: '0.7',
+    bodyHtml: '<p>Published ' + escText(p.date) + ' · By Coffee Machines Hub</p><p><em>' + escText(p.excerpt) + '</em></p>' + articleHtml(p.content, p.faq),
+    file: 'blogs/' + p.id + '.html', lastmod: contentLastmod(p, p.isoDate || SITE_UPDATED), changefreq: 'monthly', priority: '0.7',
   });
 }
 

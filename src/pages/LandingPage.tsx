@@ -6,6 +6,7 @@ import ProductCard from '../components/ProductCard';
 import { landingByBrandSlug, landingByPath } from '../data/landingPages';
 import { isDemoProduct } from '../data/productContent';
 import { useSeo, breadcrumbLd, faqLd, whatsAppUrl } from '../utils/seo';
+import { branchCityForLanding, branchStoreLd, SHOWROOM_BRANCHES } from '../data/branchJsonLd';
 import NotFound from './NotFound';
 
 const LandingPage: React.FC = () => {
@@ -26,14 +27,15 @@ const LandingPage: React.FC = () => {
     jsonLd: [
       breadcrumbLd(crumbs),
       faqLd(page.faqs),
-      ...(page.address ? [{
+      ...((page.id === 'lahore' || page.id === 'islamabad') && branchStoreLd(page.id) ? [branchStoreLd(page.id)] : []),
+      ...((page.id === 'repair-lahore' || page.id === 'repair-islamabad') ? [{
         '@context': 'https://schema.org',
-        '@type': page.id === 'repair-lahore' || page.id === 'repair-islamabad' ? 'Service' : 'Store',
+        '@type': 'Service',
         name: page.h1,
         url: 'https://www.coffeemachineshub.com' + page.path,
-        areaServed: page.id === 'islamabad' || page.id === 'repair-islamabad' ? ['Islamabad', 'Rawalpindi'] : page.id === 'karachi' ? 'Karachi' : 'Lahore',
-        provider: { '@type': 'Store', name: 'Coffee Machines Hub' },
-        address: page.address,
+        serviceType: 'Commercial espresso machine repair and servicing',
+        provider: { '@id': SHOWROOM_BRANCHES[branchCityForLanding(page.id) || 'lahore'].schemaId },
+        areaServed: page.id === 'repair-islamabad' ? ['Islamabad', 'Rawalpindi'] : 'Lahore',
         telephone: '+923104811011',
       }] : []),
     ],
@@ -59,6 +61,9 @@ const LandingPage: React.FC = () => {
           <p className="font-sans text-nomad-gold text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase mb-4">{page.eyebrow}</p>
           <h1 className="font-serif font-bold text-4xl md:text-6xl leading-[0.95] mb-6">{page.h1}</h1>
           <p className="text-white/80 text-base md:text-xl max-w-3xl leading-relaxed">{page.intro}</p>
+          {page.summary && (
+            <p className="text-white/80 text-base md:text-lg max-w-3xl leading-relaxed mt-4">{page.summary}</p>
+          )}
           <div className="mt-8 flex flex-wrap gap-4">
             <a href={wa} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-green-600 hover:bg-green-500 text-white px-6 py-3 rounded-full text-xs font-bold uppercase tracking-widest">
               <MessageCircle size={16} /> {page.ctaLabel || 'WhatsApp quote'}

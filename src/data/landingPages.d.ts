@@ -13,6 +13,10 @@ export interface LandingPageData {
   h1: string;
   eyebrow: string;
   intro: string;
+  /** Optional local-entity summary shown near the top of city landing pages. */
+  summary?: string;
+  /** Optional YYYY-MM-DD freshness date for sitemap lastmod. */
+  dateModified?: string;
   image: string;
   whatsapp: string;
   ctaLabel?: string;

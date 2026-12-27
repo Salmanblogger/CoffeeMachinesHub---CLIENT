@@ -29,10 +29,16 @@ import {
 } from '../src/data/phase1Pages.js';
 import { parseBlocks, parseInline, tableOfContents, howToSteps, readTime, countWords, slugify } from '../src/data/blogMarkup.js';
 import { prerenderGuideHtml } from '../src/data/commercialGuidesData.js';
+import {
+  ACADEMY_PAGE, ACADEMY_FACTS, ACADEMY_COURSE_POINTS, ACADEMY_FAQS,
+  BUNDLES_PAGE, CAFE_BUNDLES, BUNDLE_FAQS,
+  OFFICE_PAGE, OFFICE_POINTS, OFFICE_FAQS,
+  AMC_SECTION,
+} from '../src/data/growthPages.js';
 
 const SITE = 'https://www.coffeemachineshub.com';
 // Date of the last site-wide content/markup release (sitemap lastmod for non-blog pages).
-const SITE_UPDATED = '2026-12-26';
+const SITE_UPDATED = '2026-12-27';
 const dist = resolve(process.cwd(), 'dist');
 const indexPath = resolve(dist, 'index.html');
 if (!existsSync(indexPath)) {
@@ -48,7 +54,7 @@ const abs = (p) => (/^https?:/i.test(p) ? p : SITE + p);
 const NAV = '<nav aria-label="Main"><a href="/shop">Shop coffee machines</a> · ' +
   SHOP_CATEGORIES.map((c) => '<a href="/category/' + c.slug + '">' + escText(c.name) + '</a>').join(' · ') +
   ' · <a href="/commercial-coffee-machine-prices-pakistan">2026 price guide</a> · <a href="/brands/la-marzocco">La Marzocco</a> · <a href="/brands/nuova-simonelli">Nuova Simonelli</a> · <a href="/brands/rancilio">Rancilio</a> · <a href="/commercial-coffee-machines-lahore">Lahore</a> · <a href="/commercial-coffee-machines-islamabad">Islamabad</a> · <a href="/commercial-coffee-machines-karachi">Karachi</a> · <a href="/commercial-coffee-grinders-pakistan">Commercial grinders</a> · <a href="/espresso-machine-repair-lahore">Lahore repair</a> · <a href="/espresso-machine-repair-islamabad">Islamabad repair</a>' +
-  ' · <a href="/services">Services</a> · <a href="/about">About</a> · <a href="/blogs">Blog</a> · <a href="/contact">Contact</a> · <a href="/cafe-roi-calculator">ROI calculator</a> · <a href="/cafe-setup-matcher">Setup matcher</a> · <a href="/cafe-setup-packages">Café packages</a> · <a href="/book-showroom-demo">Book a demo</a> · <a href="/coffee-machine-service-booking">Service booking</a> · <a href="/warranty">Warranty</a></nav>';
+  ' · <a href="/services">Services</a> · <a href="/about">About</a> · <a href="/blogs">Blog</a> · <a href="/contact">Contact</a> · <a href="/cafe-roi-calculator">ROI calculator</a> · <a href="/cafe-setup-matcher">Setup matcher</a> · <a href="/cafe-setup-packages">Café packages</a> · <a href="/cafe-setup-bundles-pakistan">Café setup bundles</a> · <a href="/office-coffee-machines-pakistan">Office coffee machines</a> · <a href="/coffee-academy-pakistan">Coffee Academy Pakistan</a> · <a href="/book-showroom-demo">Book a demo</a> · <a href="/coffee-machine-service-booking">Service booking</a> · <a href="/warranty">Warranty</a></nav>';
 const ADDRESS = '<p>Lahore Showroom: 189/F, P Block, Model Town Extension, Lahore (<a href="' + esc(BRANCH_MAPS[0].mapUrl) + '" target="_blank" rel="noopener noreferrer">map</a>) · Islamabad Showroom: Street 2, Al Jannat Garden, Lehtrar Road, Islamabad (<a href="' + esc(BRANCH_MAPS[1].mapUrl) + '" target="_blank" rel="noopener noreferrer">map</a>) · Open daily 11:00 AM – 11:00 PM · WhatsApp +92 310 4811011 · <a href="mailto:coffeemachineshub@gmail.com">coffeemachineshub@gmail.com</a> · Free Delivery &amp; Installation in Lahore and Islamabad</p>';
 const APPIA_ADDRESS = '<p>Coffee Machines Hub: 189/F, P Block, Model Town Extension, Lahore (<a href="' + esc(BRANCH_MAPS[0].mapUrl) + '" target="_blank" rel="noopener noreferrer">map</a>) · Coffee Machines Hub: Street 2, Al Jannat Garden, Lehtrar Road, Islamabad (<a href="' + esc(BRANCH_MAPS[1].mapUrl) + '" target="_blank" rel="noopener noreferrer">map</a>) · Open daily 11:00 AM – 11:00 PM · WhatsApp +923104811011 · <a href="mailto:coffeemachineshub@gmail.com">coffeemachineshub@gmail.com</a> · Nationwide delivery all over Pakistan · Free Delivery &amp; Installation in Lahore and Islamabad</p>';
 
@@ -199,7 +205,8 @@ for (const [key, r] of Object.entries(SEO_ROUTES)) {
   let body = '<p>' + escText(r.intro) + '</p>';
   if (key === 'blogs') body += '<ul>' + DEFAULT_BLOG_POSTS.map((p) => '<li><a href="/blogs/' + p.id + '">' + escText(p.title) + '</a> – ' + escText(p.excerpt) + '</li>').join('') + '</ul>';
   if (key === 'shop') body += '<h2>Shop by category</h2><ul>' + SHOP_CATEGORIES.map((c) => '<li><a href="/category/' + c.slug + '">' + escText(c.name) + '</a> – ' + escText(c.h1) + '</li>').join('') + '</ul><h2>Buying guides</h2><ul><li><a href="/commercial-coffee-machine-prices-pakistan">Commercial coffee machine prices in Pakistan 2026</a></li><li><a href="/brands/la-marzocco">La Marzocco</a></li><li><a href="/brands/nuova-simonelli">Nuova Simonelli</a></li><li><a href="/brands/rancilio">Rancilio</a></li><li><a href="/commercial-coffee-machines-lahore">Commercial coffee machines in Lahore</a></li><li><a href="/commercial-coffee-machines-islamabad">Commercial coffee machines in Islamabad</a></li><li><a href="/commercial-coffee-grinders-pakistan">Commercial coffee grinders in Pakistan</a></li></ul><h2>Featured machines</h2>' + productLinks(PRODUCTS.filter((p) => !isDemoProduct(p))) + prerenderGuideHtml('shop');
-  if (key === 'services') body += '<p>Repair desks: <a href="/espresso-machine-repair-lahore">Lahore repair</a> · <a href="/espresso-machine-repair-islamabad">Islamabad repair</a> · <a href="/coffee-machine-service-booking">service booking</a> · <a href="/warranty">warranty</a>.</p>' + prerenderGuideHtml('services');
+  if (key === 'services') body += '<p>Repair desks: <a href="/espresso-machine-repair-lahore">Lahore repair</a> · <a href="/espresso-machine-repair-islamabad">Islamabad repair</a> · <a href="/coffee-machine-service-booking">service booking</a> · <a href="/warranty">warranty</a> · <a href="/coffee-academy-pakistan">Coffee Academy Pakistan</a> · <a href="/cafe-setup-bundles-pakistan">café setup bundles</a> · <a href="/office-coffee-machines-pakistan">office coffee machines</a>.</p><h2>' + escText(AMC_SECTION.h2) + '</h2><p>' + escText(AMC_SECTION.intro) + '</p><ul>' + AMC_SECTION.bullets.map((b) => '<li>' + escText(b) + '</li>').join('') + '</ul>' + prerenderGuideHtml('services');
+  if (key === 'shop') body += '<p><a href="/cafe-setup-bundles-pakistan">Turnkey café and matcha / cold bar setup bundles</a></p>';
   if (key === 'contact') body += '<p>City pages: <a href="/commercial-coffee-machines-lahore">Lahore showroom</a> · <a href="/commercial-coffee-machines-islamabad">Islamabad showroom</a> · <a href="/commercial-coffee-machines-karachi">Karachi delivery</a> · <a href="/book-showroom-demo">book a showroom demo</a>.</p>';
   if (key === 'about') body += '<h2>What we do</h2><p>We supply, install, train and calibrate, and service commercial coffee equipment. Free Delivery &amp; Installation in Lahore and Islamabad, with technical support and servicing across Pakistan.</p><h2>Who we serve</h2><p>Cafés, restaurants, hotels and offices.</p><h2>Brands we supply</h2><p><a href="/brands/la-marzocco">La Marzocco</a>, <a href="/brands/nuova-simonelli">Nuova Simonelli</a>, Victoria Arduino, Faema, Sanremo, <a href="/brands/rancilio">Rancilio</a>, Mahlkönig, Fiorenzato and PUQpress.</p><h2>Our showrooms</h2><p>Lahore Showroom: 189/F, P Block, Model Town Extension, Lahore. Islamabad Showroom: Street 2, Al Jannat Garden, Lehtrar Road, Islamabad. Open daily 11:00 AM – 11:00 PM. WhatsApp +92 310 4811011. Email coffeemachineshub@gmail.com.</p><p><a href="/shop">Shop equipment</a> · <a href="/commercial-coffee-machine-prices-pakistan">2026 price guide</a></p>';
   const [changefreq, priority] = ROUTE_META[key] || ['monthly', '0.6'];
@@ -250,6 +257,7 @@ for (const page of LANDING_PAGES) {
     (section.paragraphs || []).forEach((p) => { body += '<p>' + escText(p) + '</p>'; });
     if (section.bullets) body += '<ul>' + section.bullets.map((b) => '<li>' + escText(b) + '</li>').join('') + '</ul>';
     if (section.table) body += '<div style="overflow-x:auto"><table><thead><tr>' + section.table.head.map((h) => '<th>' + escText(h) + '</th>').join('') + '</tr></thead><tbody>' + section.table.rows.map((r) => '<tr>' + r.map((c) => '<td>' + escText(c) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
+    if (section.links) body += '<p>' + section.links.map((l) => '<a href="' + esc(l.path) + '">' + escText(l.label) + '</a>').join(' · ') + '</p>';
   }
   if (real.length) body += '<h2>Available listings</h2>' + productLinks(real);
   if (quoted.length) body += '<h2>Models we can quote</h2><ul>' + quoted.map((p) => '<li>' + escText(p.title) + (p.category === 'Pre-Owned' ? ' · Pre-Owned' : '') + '</li>').join('') + '</ul>';
@@ -356,6 +364,61 @@ for (const [key, page] of Object.entries(PHASE1_PAGES)) {
     file: page.file, changefreq: 'weekly', priority: '0.8',
   });
 }
+
+// ---------- growth pages ----------
+build({
+  path: ACADEMY_PAGE.path, title: ACADEMY_PAGE.title, description: ACADEMY_PAGE.description, h1: ACADEMY_PAGE.h1,
+  bodyHtml:
+    '<p>' + escText(ACADEMY_PAGE.intro) + '</p>' +
+    '<h2>Academy facts</h2><ul>' + ACADEMY_FACTS.map((f) => '<li><strong>' + escText(f.label) + ':</strong> ' + escText(f.value) + '</li>').join('') + '</ul>' +
+    '<h2>Coffee Basic Course</h2><p>7-day hands-on course for Rs 25,000 at the Lahore Showroom.</p><ul>' + ACADEMY_COURSE_POINTS.map((p) => '<li>' + escText(p) + '</li>').join('') + '</ul>' +
+    '<p>Instagram: <a href="https://www.instagram.com/thecoffeeacademy.pk" rel="noopener noreferrer">@thecoffeeacademy.pk</a> · WhatsApp <a href="https://wa.me/923104811011">+92 310 4811011</a></p>' +
+    faqHtml(ACADEMY_FAQS),
+  jsonLd: [
+    faqJsonLd(ACADEMY_FAQS),
+    {
+      '@context': 'https://schema.org', '@type': 'EducationalOrganization', name: 'Coffee Academy Pakistan',
+      url: SITE + ACADEMY_PAGE.path, foundingDate: '2026', sameAs: ['https://www.instagram.com/thecoffeeacademy.pk'],
+      telephone: '+923104811011',
+      address: { '@type': 'PostalAddress', streetAddress: '189/F, P Block, Model Town Extension', addressLocality: 'Lahore', addressCountry: 'PK' },
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'Course', name: 'Coffee Basic Course',
+      description: '7-day hands-on course covering espresso extraction, milk steaming and latte art, commercial machine and grinder operation, bar workflow, and hygiene.',
+      provider: { '@type': 'EducationalOrganization', name: 'Coffee Academy Pakistan', sameAs: 'https://www.instagram.com/thecoffeeacademy.pk' },
+      offers: { '@type': 'Offer', price: '25000', priceCurrency: 'PKR', category: 'Paid' },
+    },
+  ],
+  crumbs: [{ name: 'Home', path: '/' }, { name: 'Coffee Academy Pakistan', path: ACADEMY_PAGE.path }],
+  file: ACADEMY_PAGE.file, changefreq: 'weekly', priority: '0.8',
+});
+
+build({
+  path: BUNDLES_PAGE.path, title: BUNDLES_PAGE.title, description: BUNDLES_PAGE.description, h1: BUNDLES_PAGE.h1,
+  bodyHtml:
+    '<p>' + escText(BUNDLES_PAGE.intro) + '</p>' +
+    '<p>Manual commercial grinders start from Rs 80,000. Automatic grinders start from Rs 180,000. Every bundle is Price on Request.</p>' +
+    CAFE_BUNDLES.map((b) => '<h2>' + escText(b.name) + '</h2><p>' + escText(b.summary) + '</p><p>' + escText(b.fit) + ' Price on Request.</p><ul>' + b.includes.map((i) => '<li>' + escText(i) + '</li>').join('') + '</ul>').join('') +
+    faqHtml(BUNDLE_FAQS),
+  jsonLd: [faqJsonLd(BUNDLE_FAQS)],
+  crumbs: [{ name: 'Home', path: '/' }, { name: 'Café setup bundles', path: BUNDLES_PAGE.path }],
+  file: BUNDLES_PAGE.file, changefreq: 'weekly', priority: '0.8',
+});
+
+build({
+  path: OFFICE_PAGE.path, title: OFFICE_PAGE.title, description: OFFICE_PAGE.description, h1: OFFICE_PAGE.h1,
+  bodyHtml:
+    '<p>' + escText(OFFICE_PAGE.intro) + '</p>' +
+    '<h2>What office setups include</h2><ul>' + OFFICE_POINTS.map((p) => '<li>' + escText(p) + '</li>').join('') + '</ul>' +
+    '<p>Lahore Showroom: 189/F, P Block, Model Town Extension, Lahore. Islamabad Showroom: Street 2, Al Jannat Garden, Lehtrar Road, Islamabad. Open daily 11:00 AM – 11:00 PM. WhatsApp +92 310 4811011. Commercial machines are Price on Request.</p>' +
+    faqHtml(OFFICE_FAQS),
+  jsonLd: [
+    faqJsonLd(OFFICE_FAQS),
+    { '@context': 'https://schema.org', '@type': 'Service', name: OFFICE_PAGE.h1, serviceType: 'Office and corporate commercial coffee machine setup', provider: { '@type': 'Store', name: 'Coffee Machines Hub' }, areaServed: 'Pakistan', telephone: '+923104811011' },
+  ],
+  crumbs: [{ name: 'Home', path: '/' }, { name: 'Office coffee machines', path: OFFICE_PAGE.path }],
+  file: OFFICE_PAGE.file, changefreq: 'weekly', priority: '0.8',
+});
 
 // ---------- blogs ----------
 const blogJsonLd = (p, path, image) => {

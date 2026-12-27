@@ -40,6 +40,8 @@ export const SIDEBAR_SECTIONS: SidebarSection[] = [
       { label: 'Café Setup Matcher', href: '/cafe-setup-matcher' },
       { label: 'Café ROI Calculator', href: '/cafe-roi-calculator' },
       { label: 'Turnkey Café Packages', href: '/cafe-setup-packages' },
+      { label: 'Café Setup Bundles', href: '/cafe-setup-bundles-pakistan' },
+      { label: 'Office Coffee Machines', href: '/office-coffee-machines-pakistan' },
       { label: 'Book Showroom Demo', href: '/book-showroom-demo' },
     ],
   },
@@ -47,6 +49,7 @@ export const SIDEBAR_SECTIONS: SidebarSection[] = [
     title: 'Service & Showrooms',
     links: [
       { label: 'Services Hub', href: '/services' },
+      { label: 'Coffee Academy Pakistan', href: '/coffee-academy-pakistan' },
       { label: 'Book a Technician', href: '/coffee-machine-service-booking' },
       { label: 'Lahore Repair', href: '/espresso-machine-repair-lahore' },
       { label: 'Islamabad Repair', href: '/espresso-machine-repair-islamabad' },

@@ -107,23 +107,23 @@ export const SITE_READINESS_GUIDE = {
   eyebrow: 'Before installation',
   title: 'Pakistan Café Site-Readiness & Installation Checklist',
   intro:
-    'Prepare power, water, plumbing and the counter before delivery day. Coffee Machines Hub includes Free Delivery & Installation in Lahore and Islamabad, and supports nationwide setup for cafés, restaurants, hotels and offices.',
+    'Prepare power, plumbing, the counter and ventilation before delivery day. Coffee Machines Hub includes Free Delivery & Installation in Lahore and Islamabad, and supports nationwide setup for cafés, restaurants, hotels and offices.',
   items: [
     {
       title: 'Dedicated breaker and voltage stabilization',
       text: 'Give the machine its own correctly rated breaker. Add a voltage stabilizer sized to the rating plate so load-shedding and generator switchovers do not damage heating elements or control boards. Confirm 220V single-phase or 380V three-phase before the machine is dispatched.',
     },
     {
-      title: 'Water hardness, TDS and an inline softener or filter',
-      text: 'Test water hardness and TDS on site. Municipal and bore water in Lahore, Islamabad and Karachi often carries enough mineral content to scale a boiler, flowmeter and valves. Fit an inline water softener or commercial water filter before the machine, and replace the cartridge on schedule.',
-    },
-    {
-      title: 'Dedicated ¾-inch water line and gravity drain',
-      text: 'Run a dedicated ¾-inch water line to the bar with a shutoff valve. Provide a gravity drain within reach of the drip tray, sloped and free of kinks, so waste water leaves the counter without a pump.',
+      title: 'Plumbing water inlet and gravity drain',
+      text: 'Run a dedicated water line to the bar with a shutoff valve. Provide a gravity drain within reach of the drip tray, sloped and free of kinks, so waste water leaves the counter without a pump.',
     },
     {
       title: 'Counter depth and load clearance',
       text: 'Measure counter depth, width and height for the machine, grinder and knock box. Leave service clearance behind and beside the machine. Confirm the counter can carry a commercial espresso machine, which commonly weighs 60 to 120 kg.',
+    },
+    {
+      title: 'Ventilation and service clearance',
+      text: 'Leave space around the machine for heat, steam and technician access. Keep the rear and side panels reachable so boilers, pumps and valves can be serviced without dismantling the counter.',
     },
   ],
   support:
@@ -159,7 +159,7 @@ export const MAINTENANCE_GUIDE = {
       ],
       [
         'Monthly',
-        'Water filter and TDS check, burr alignment, extraction pressure check',
+        'Burr alignment, extraction pressure check and steam recovery check',
         'Manager, with technician support if readings drift',
       ],
       [
@@ -192,7 +192,7 @@ export const PREOWNED_GUIDE = {
     'Pump noise, brew pressure and solenoid response on every group',
     'Steam and hot water valves: dry steam, no leaks at the wand or tap',
     'Group gaskets, shower screens, leaks under the drip tray and inside the panels',
-    'Scale history: whether the machine ran on a water filter or softener',
+    'Service history: last descaling, gasket refresh and technician notes',
     'Spare parts availability in Pakistan for that brand and model',
   ],
   hubChecks: [

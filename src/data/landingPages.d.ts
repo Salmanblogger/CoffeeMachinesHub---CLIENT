@@ -3,6 +3,7 @@ export interface LandingSection {
   paragraphs?: string[];
   bullets?: string[];
   table?: { head: string[]; rows: string[][] };
+  links?: { label: string; path: string }[];
 }
 export interface LandingPageData {
   id: string;

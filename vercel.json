@@ -2,6 +2,21 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/blogs/espresso-machine-water-filtration-descaling-pakistan",
+      "destination": "/blogs/espresso-machine-descaling-pakistan",
+      "permanent": true
+    },
+    {
+      "source": "/product/espresso-machine-water-filter-cartridge",
+      "destination": "/category/accessories",
+      "permanent": true
+    },
+    {
+      "source": "/product/inline-water-filter-housing",
+      "destination": "/category/accessories",
+      "permanent": true
+    },
+    {
       "source": "/product/la-marzocco-strada-mp-3-group",
       "destination": "/product/la-marzocco-strada-ee-3-group",
       "permanent": true
@@ -202,8 +217,8 @@
       "destination": "/blogs/how-to-choose-coffee-machine-for-cafe-in-pakistan.html"
     },
     {
-      "source": "/blogs/espresso-machine-water-filtration-descaling-pakistan",
-      "destination": "/blogs/espresso-machine-water-filtration-descaling-pakistan.html"
+      "source": "/blogs/espresso-machine-descaling-pakistan",
+      "destination": "/blogs/espresso-machine-descaling-pakistan.html"
     },
     {
       "source": "/blogs/burr-grinder-vs-blade-grinder-pakistan",
@@ -516,14 +531,6 @@
     {
       "source": "/product/bench-knock-box",
       "destination": "/product/bench-knock-box.html"
-    },
-    {
-      "source": "/product/espresso-machine-water-filter-cartridge",
-      "destination": "/product/espresso-machine-water-filter-cartridge.html"
-    },
-    {
-      "source": "/product/inline-water-filter-housing",
-      "destination": "/product/inline-water-filter-housing.html"
     },
     {
       "source": "/product/espresso-machine-cleaning-tablets",
@@ -1124,6 +1131,18 @@
     {
       "source": "/cafe-setup-packages",
       "destination": "/cafe-setup-packages.html"
+    },
+    {
+      "source": "/coffee-academy-pakistan",
+      "destination": "/coffee-academy-pakistan.html"
+    },
+    {
+      "source": "/cafe-setup-bundles-pakistan",
+      "destination": "/cafe-setup-bundles-pakistan.html"
+    },
+    {
+      "source": "/office-coffee-machines-pakistan",
+      "destination": "/office-coffee-machines-pakistan.html"
     },
     {
       "source": "/404",

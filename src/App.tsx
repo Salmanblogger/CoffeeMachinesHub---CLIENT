@@ -24,6 +24,9 @@ const CafeSetupMatcher = React.lazy(() => import('./pages/CafeSetupMatcher'));
 const CoffeeMachineServiceBooking = React.lazy(() => import('./pages/CoffeeMachineServiceBooking'));
 const Warranty = React.lazy(() => import('./pages/Warranty'));
 const CafeSetupPackages = React.lazy(() => import('./pages/CafeSetupPackages'));
+const CoffeeAcademyPakistan = React.lazy(() => import('./pages/CoffeeAcademyPakistan'));
+const CafeSetupBundles = React.lazy(() => import('./pages/CafeSetupBundles'));
+const OfficeCoffeeMachines = React.lazy(() => import('./pages/OfficeCoffeeMachines'));
 const Cart = React.lazy(() => import('./pages/Cart'));
 const Login = React.lazy(() => import('./pages/Login'));
 const Profile = React.lazy(() => import('./pages/Profile'));
@@ -198,6 +201,9 @@ const AppContent = () => {
                   <Route path="/coffee-machine-service-booking" element={<CoffeeMachineServiceBooking />} />
                   <Route path="/warranty" element={<Warranty />} />
                   <Route path="/cafe-setup-packages" element={<CafeSetupPackages />} />
+                  <Route path="/coffee-academy-pakistan" element={<CoffeeAcademyPakistan />} />
+                  <Route path="/cafe-setup-bundles-pakistan" element={<CafeSetupBundles />} />
+                  <Route path="/office-coffee-machines-pakistan" element={<OfficeCoffeeMachines />} />
                   <Route path="/brands/:slug" element={<LandingPage />} />
                   <Route path="/cart" element={<Cart />} />
                   <Route path="/login" element={<Login />} />

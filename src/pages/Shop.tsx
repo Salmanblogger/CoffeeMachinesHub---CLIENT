@@ -202,6 +202,8 @@ const Shop: React.FC = () => {
                <Link to="/commercial-coffee-machines-lahore" className="text-nomad-gold hover:underline">Lahore</Link>
                {' · '}
                <Link to="/commercial-coffee-machines-islamabad" className="text-nomad-gold hover:underline">Islamabad</Link>
+               {' · '}
+               <Link to="/cafe-setup-bundles-pakistan" className="text-nomad-gold hover:underline">Café setup bundles</Link>
              </p>
            ) : null}
            {knownCategory?.guides?.length && !searchParam ? (

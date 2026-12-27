@@ -58,7 +58,7 @@ export const SHOP_CATEGORIES = [
   {
     name: 'Accessories',
     slug: 'accessories',
-    guides: [{ label: 'Barista tools & espresso accessories checklist', path: '/blogs/barista-tools-commercial-espresso-accessories-checklist-pakistan' }, { label: 'Daily cleaning & backflushing', path: '/blogs/espresso-machine-daily-cleaning-backflushing-tutorial' }, { label: 'Water filters & descaling', path: '/blogs/espresso-machine-water-filtration-descaling-pakistan' }], // buying guides linked under the category intro
+    guides: [{ label: 'Barista tools & espresso accessories checklist', path: '/blogs/barista-tools-commercial-espresso-accessories-checklist-pakistan' }, { label: 'Daily cleaning & backflushing', path: '/blogs/espresso-machine-daily-cleaning-backflushing-tutorial' }, { label: 'Descaling & servicing', path: '/blogs/espresso-machine-descaling-pakistan' }], // buying guides linked under the category intro
     title: 'Barista Equipment & Accessories Pakistan | Coffee Machines Hub',
     description: 'Barista tools, tampers, pitchers, knock boxes, scales, cleaning supplies and spare parts for commercial espresso machines in Pakistan.',
     h1: 'Barista Equipment & Accessories',

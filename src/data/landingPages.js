@@ -3,6 +3,8 @@
 // Prices are either owner-verified starting prices or indicative ranges already
 // published on this site. Machine listings in the catalog are Price on Request.
 
+import { AMC_SECTION, CITY_MARKET } from './growthPages.js';
+
 export const PRICE_NOTE =
   'Indicative PKR starting ranges are approximate and subject to configuration, brand, condition and the exchange rate. Confirm a written quote on WhatsApp +923104811011.';
 
@@ -57,7 +59,7 @@ export const LANDING_PAGES = [
         h2: 'What else to budget',
         bullets: [
           'Automatic or manual commercial grinder matched to daily volume',
-          'Inline water filter or softener for Pakistani tap water',
+          'Dedicated water inlet, shutoff valve and gravity drain',
           'Voltage stabilizer, dedicated circuit and plumbing',
           'Barista tools, tampers and cleaning supplies',
           'Free Delivery & Installation in Lahore and Islamabad',
@@ -78,6 +80,8 @@ export const LANDING_PAGES = [
       { label: 'Rancilio in Pakistan', path: '/brands/rancilio' },
       { label: 'Commercial coffee grinders in Pakistan', path: '/commercial-coffee-grinders-pakistan' },
       { label: 'Price guide article', path: '/blogs/commercial-coffee-machine-price-in-pakistan' },
+      { label: 'Café setup bundles', path: '/cafe-setup-bundles-pakistan' },
+      { label: 'Office coffee machines', path: '/office-coffee-machines-pakistan' },
     ],
   },
   {
@@ -213,7 +217,7 @@ export const LANDING_PAGES = [
     ],
     faqs: [
       { question: 'What is the Rancilio price in Pakistan?', answer: 'Rancilio commercial espresso machines at Coffee Machines Hub are Price on Request. Ask on WhatsApp +923104811011 for the current Classe model, group count and a written PKR quote.' },
-      { question: 'Is Rancilio suitable for a first café in Pakistan?', answer: 'Yes. Rancilio is a common shortlist for first cafés and training bars because the machines are durable and straightforward to maintain. Pair the machine with a commercial grinder and water filter.' },
+      { question: 'Is Rancilio suitable for a first café in Pakistan?', answer: 'Yes. Rancilio is a common shortlist for first cafés and training bars because the machines are durable and straightforward to maintain. Pair the machine with a commercial grinder and a dedicated water inlet.' },
       { question: 'Where can I see Rancilio machines?', answer: 'Visit Coffee Machines Hub in Lahore at 189/F, P Block, Model Town Extension, or in Islamabad at Street 2, Al Jannat Garden, Lehtrar Road. Free Delivery & Installation is available in both cities.' },
     ],
     related: [
@@ -262,6 +266,7 @@ export const LANDING_PAGES = [
           'Lahore cafés can book espresso machine repair and servicing, including maintenance, descaling, calibration and spare parts, with a 6 months service warranty for commercial machines.',
         ],
       },
+      CITY_MARKET.lahore,
     ],
     faqs: [
       { question: 'Where is the Coffee Machines Hub showroom in Lahore?', answer: 'The Lahore showroom is at 189/F, P Block, Model Town Extension, Lahore. Open daily 11:00 AM – 11:00 PM. WhatsApp +92 310 4811011.' },
@@ -272,6 +277,8 @@ export const LANDING_PAGES = [
       { label: 'Commercial coffee machines', path: '/category/commercial-coffee-machines' },
       { label: 'Islamabad commercial machines', path: '/commercial-coffee-machines-islamabad' },
       { label: 'Espresso machine repair in Lahore', path: '/espresso-machine-repair-lahore' },
+      { label: 'Coffee Academy Pakistan', path: '/coffee-academy-pakistan' },
+      { label: 'Café setup bundles', path: '/cafe-setup-bundles-pakistan' },
       { label: '2026 Pakistan price guide', path: '/commercial-coffee-machine-prices-pakistan' },
       { label: 'Contact and maps', path: '/contact' },
     ],
@@ -308,6 +315,7 @@ export const LANDING_PAGES = [
           'Free delivery and installation in Islamabad',
         ],
       },
+      CITY_MARKET.islamabad,
     ],
     faqs: [
       { question: 'Where is the Coffee Machines Hub showroom in Islamabad?', answer: 'The Islamabad showroom is at Street 2, Al Jannat Garden, Lehtrar Road, Islamabad. Open daily 11:00 AM – 11:00 PM. WhatsApp +92 310 4811011.' },
@@ -318,6 +326,8 @@ export const LANDING_PAGES = [
       { label: 'Commercial coffee machines', path: '/category/commercial-coffee-machines' },
       { label: 'Lahore commercial machines', path: '/commercial-coffee-machines-lahore' },
       { label: 'Islamabad buying guide', path: '/blogs/commercial-coffee-machine-islamabad-buying-guide' },
+      { label: 'Café setup bundles', path: '/cafe-setup-bundles-pakistan' },
+      { label: 'Office coffee machines', path: '/office-coffee-machines-pakistan' },
       { label: '2026 Pakistan price guide', path: '/commercial-coffee-machine-prices-pakistan' },
       { label: 'Contact and maps', path: '/contact' },
     ],
@@ -414,6 +424,7 @@ export const LANDING_PAGES = [
           'Commercial machines include a 6 months service warranty. We diagnose first and quote before work starts.',
         ],
       },
+      { h2: AMC_SECTION.h2, paragraphs: [AMC_SECTION.intro], bullets: AMC_SECTION.bullets },
     ],
     faqs: [
       { question: 'Do you repair commercial espresso machines in Lahore?', answer: 'Yes. Coffee Machines Hub repairs and services commercial espresso machines in Lahore, including maintenance, descaling, calibration and spare parts. Book on WhatsApp +923104811011.' },
@@ -425,7 +436,7 @@ export const LANDING_PAGES = [
       { label: 'All services', path: '/services' },
       { label: 'Lahore commercial machines', path: '/commercial-coffee-machines-lahore' },
       { label: 'Repair and servicing guide', path: '/blogs/coffee-machine-repair-servicing-lahore' },
-      { label: 'Water filters and descaling', path: '/blogs/espresso-machine-water-filtration-descaling-pakistan' },
+      { label: 'Descaling and servicing', path: '/blogs/espresso-machine-descaling-pakistan' },
       { label: 'Contact', path: '/contact' },
       { label: 'Islamabad repair', path: '/espresso-machine-repair-islamabad' },
       { label: 'Book a technician', path: '/coffee-machine-service-booking' },
@@ -470,6 +481,7 @@ export const LANDING_PAGES = [
           'You can also use the coffee machine service booking form. We diagnose first and quote before work starts.',
         ],
       },
+      { h2: AMC_SECTION.h2, paragraphs: [AMC_SECTION.intro], bullets: AMC_SECTION.bullets },
     ],
     faqs: [
       { question: 'Do you repair commercial espresso machines in Islamabad?', answer: 'Yes. Coffee Machines Hub repairs and services commercial espresso machines in Islamabad and Rawalpindi, including maintenance, descaling, calibration and spare parts. Book on WhatsApp +92 310 4811011.' },
@@ -520,6 +532,7 @@ export const LANDING_PAGES = [
           'Karachi buyers receive basic operational guidance plus 1 staff training session with commercial machine supply, and a 6 months service warranty for commercial machines. Technician dispatch across Pakistan is confirmed on the written quote.',
         ],
       },
+      CITY_MARKET.karachi,
     ],
     faqs: [
       { question: 'Do you supply commercial coffee machines to Karachi?', answer: 'Yes. Coffee Machines Hub supplies commercial espresso machines, grinders and barista equipment to Karachi from the Lahore and Islamabad showrooms. Message WhatsApp +92 310 4811011 for a quote.' },
@@ -530,6 +543,7 @@ export const LANDING_PAGES = [
       { label: 'Commercial coffee machines', path: '/category/commercial-coffee-machines' },
       { label: 'Karachi buying guide', path: '/blogs/commercial-coffee-machine-karachi-buying-guide' },
       { label: 'Café setup packages', path: '/cafe-setup-packages' },
+      { label: 'Café setup bundles', path: '/cafe-setup-bundles-pakistan' },
       { label: '2026 price guide', path: '/commercial-coffee-machine-prices-pakistan' },
       { label: 'Book a showroom demo', path: '/book-showroom-demo' },
     ],

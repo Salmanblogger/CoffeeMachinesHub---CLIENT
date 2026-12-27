@@ -1,0 +1,232 @@
+// Growth landing pages: Coffee Academy Pakistan, café setup bundles and office
+// coffee setups. Shared by React pages and scripts/generate-route-html.mjs.
+
+export const ACADEMY_PAGE = {
+  path: '/coffee-academy-pakistan',
+  file: 'coffee-academy-pakistan.html',
+  title: 'Coffee Academy Pakistan | Lahore Barista Course',
+  description:
+    'Coffee Academy Pakistan in Lahore: 7-day Coffee Basic Course for Rs 25,000. Hands-on barista training with Coffee Machines Hub. WhatsApp to enroll.',
+  h1: 'Coffee Academy Pakistan: Hands-On Barista Training in Lahore',
+  eyebrow: 'Established 2026 · Lahore',
+  intro:
+    'Coffee Academy Pakistan is a practical barista and commercial coffee training academy in Lahore, established in 2026 with Coffee Machines Hub. Training runs on real commercial Italian espresso machines and grinders at the Lahore Showroom.',
+};
+
+export const ACADEMY_FACTS = [
+  { label: 'Academy', value: 'Coffee Academy Pakistan' },
+  { label: 'Established', value: '2026, in Lahore, with Coffee Machines Hub' },
+  { label: 'Instagram', value: '@thecoffeeacademy.pk' },
+  { label: 'Featured course', value: 'Coffee Basic Course · 7 days · Rs 25,000' },
+  { label: 'Location', value: 'Lahore Showroom, 189/F, P Block, Model Town Extension, Lahore' },
+  { label: 'Hours', value: 'Open daily 11:00 AM – 11:00 PM' },
+];
+
+export const ACADEMY_COURSE_POINTS = [
+  'Espresso extraction on commercial machines',
+  'Milk steaming and latte art',
+  'Commercial machine and grinder operation',
+  'Bar workflow for café service',
+  'Hygiene on real commercial Italian espresso machines and grinders',
+];
+
+export const ACADEMY_FAQS = [
+  {
+    question: 'What is Coffee Academy Pakistan?',
+    answer:
+      'Coffee Academy Pakistan is a practical hands-on barista and commercial coffee training academy in Lahore, established in 2026 with Coffee Machines Hub. Follow @thecoffeeacademy.pk on Instagram.',
+  },
+  {
+    question: 'What does the Coffee Basic Course cover?',
+    answer:
+      'The Coffee Basic Course is a 7-day hands-on course for Rs 25,000. It covers espresso extraction, milk steaming and latte art, commercial machine and grinder operation, bar workflow, and hygiene on real commercial Italian espresso machines and grinders.',
+  },
+  {
+    question: 'Where is Coffee Academy Pakistan located?',
+    answer:
+      'Training is held at the Lahore Showroom, 189/F, P Block, Model Town Extension, Lahore. The showroom is open daily 11:00 AM – 11:00 PM.',
+  },
+  {
+    question: 'How do I enroll in the Coffee Basic Course?',
+    answer:
+      'Message WhatsApp +92 310 4811011 or Instagram @thecoffeeacademy.pk to ask about dates and enrollment for the Coffee Basic Course.',
+  },
+];
+
+export const BUNDLES_PAGE = {
+  path: '/cafe-setup-bundles-pakistan',
+  file: 'cafe-setup-bundles-pakistan.html',
+  title: 'Café Setup Bundles Pakistan | Matcha & Cold Bar',
+  description:
+    'Turnkey café, matcha and cold-bar setup bundles in Pakistan. 1-group, 2-group and pre-owned commercial packages. Price on Request. WhatsApp for a quote.',
+  h1: 'Turnkey Café and Matcha / Cold Bar Setup Bundles in Pakistan',
+  eyebrow: 'Turnkey commercial packages',
+  intro:
+    'Coffee Machines Hub packages commercial espresso machines, grinders, blenders and barista tools for bakeries, specialty cafés and first-time operators in Lahore, Islamabad and across Pakistan. Every bundle is Price on Request.',
+};
+
+export const CAFE_BUNDLES = [
+  {
+    id: 'kiosk-bakery',
+    name: 'Kiosk, Bakery & Dessert Bar Bundle (1-Group)',
+    summary:
+      'Commercial 1-group espresso machine + commercial grinder + essential barista accessories. Ideal for bakeries, dessert bars and compact kiosks.',
+    fit: 'Best for a short counter and steady pastry-plus-coffee service.',
+    includes: [
+      'Commercial 1-group espresso machine',
+      'Commercial grinder',
+      'Essential barista accessories',
+    ],
+  },
+  {
+    id: 'specialty-matcha',
+    name: 'Specialty Café + Matcha & Cold Bar Bundle (2-Group)',
+    summary:
+      'Commercial 2-group espresso machine + automatic on-demand grinder + heavy-duty commercial blender for iced lattes, frappes and matcha/cold-bar drinks + barista tools. Built for high-volume cafés in Lahore, Islamabad and Karachi.',
+    fit: 'Best for cafés that serve espresso drinks and a busy cold bar.',
+    includes: [
+      'Commercial 2-group espresso machine',
+      'Automatic on-demand grinder',
+      'Heavy-duty commercial blender',
+      'Barista tools',
+    ],
+  },
+  {
+    id: 'preowned-starter',
+    name: 'Pre-Owned Café Starter Bundle',
+    summary:
+      'Showroom-tested pre-owned commercial espresso machine + commercial grinder + 6-month service warranty + Free Delivery & Installation in Lahore and Islamabad.',
+    fit: 'Best for a first café that wants inspected used commercial equipment.',
+    includes: [
+      'Showroom-tested pre-owned commercial espresso machine',
+      'Commercial grinder',
+      '6-month service warranty',
+      'Free Delivery & Installation in Lahore and Islamabad',
+    ],
+  },
+];
+
+export const BUNDLE_FAQS = [
+  {
+    question: 'How much do café setup bundles cost?',
+    answer:
+      'Every turnkey bundle is Price on Request. Manual commercial grinders start from Rs 80,000 and automatic grinders start from Rs 180,000. Message WhatsApp +92 310 4811011 for a written quote.',
+  },
+  {
+    question: 'What is included in the matcha and cold-bar bundle?',
+    answer:
+      'The Specialty Café + Matcha & Cold Bar Bundle pairs a commercial 2-group espresso machine with an automatic on-demand grinder, a heavy-duty commercial blender for iced lattes, frappes and matcha drinks, plus barista tools.',
+  },
+  {
+    question: 'Are pre-owned bundle machines brand new?',
+    answer:
+      'No. The Pre-Owned Café Starter Bundle uses a showroom-tested pre-owned commercial espresso machine. Pre-owned units are used machines, backed by a 6-month service warranty and Free Delivery & Installation in Lahore and Islamabad.',
+  },
+];
+
+export const OFFICE_PAGE = {
+  path: '/office-coffee-machines-pakistan',
+  file: 'office-coffee-machines-pakistan.html',
+  title: 'Office Coffee Machines Pakistan | Corporate Setup',
+  description:
+    'Office and corporate coffee machine setups in Pakistan. Super-automatic and compact espresso machines for offices, clinics and lounges. WhatsApp a quote.',
+  h1: 'Office and Corporate Coffee Machine Setups in Pakistan',
+  eyebrow: 'Offices, clinics and lounges',
+  intro:
+    'Coffee Machines Hub supplies commercial super-automatic and compact espresso machine setups for corporate offices, coworking spaces, clinics and executive lounges in Lahore, Islamabad and nationwide.',
+};
+
+export const OFFICE_POINTS = [
+  'Fast one-touch operation for staff who are not full-time baristas',
+  'Reliable daily output for offices, coworking spaces, clinics and executive lounges',
+  'Free Delivery & Installation in Lahore and Islamabad',
+  '6-month service warranty on commercial machines',
+  'WhatsApp consultation on +92 310 4811011',
+];
+
+export const OFFICE_FAQS = [
+  {
+    question: 'Which coffee machines suit a corporate office in Pakistan?',
+    answer:
+      'Most offices, coworking spaces and clinics start with a commercial super-automatic machine or a compact espresso machine. Coffee Machines Hub matches the setup to daily cups, counter space and whether staff will steam milk.',
+  },
+  {
+    question: 'Do you install office coffee machines in Lahore and Islamabad?',
+    answer:
+      'Yes. Free Delivery & Installation apply in Lahore and Islamabad. Delivery and installation charges apply for other cities across Pakistan. Commercial machines include a 6-month service warranty.',
+  },
+  {
+    question: 'How do I request an office coffee setup quote?',
+    answer:
+      'Message WhatsApp +92 310 4811011 with your city, daily cups and whether you need a super-automatic or compact espresso machine. Every commercial machine is Price on Request.',
+  },
+];
+
+export const AMC_SECTION = {
+  h2: 'Annual Maintenance Contracts (AMC)',
+  intro:
+    'Coffee Machines Hub offers Annual Maintenance Contracts for cafés, restaurants, hotels and corporate offices. AMC work covers commercial coffee equipment servicing only, with priority technician support from our Lahore and Islamabad showrooms.',
+  bullets: [
+    'Scheduled boiler descaling',
+    'Group-head gasket and shower-screen replacement',
+    'Steam valve and wand maintenance',
+    'Pump pressure and temperature calibration',
+    'Grinder burr inspection and alignment',
+    'Priority technician support from the Lahore and Islamabad showrooms',
+  ],
+};
+
+export const AMC_FAQS = [
+  {
+    question: 'What does a Coffee Machines Hub AMC cover?',
+    answer:
+      'An Annual Maintenance Contract covers commercial coffee equipment servicing: scheduled boiler descaling, group-head gasket and shower-screen replacement, steam valve and wand maintenance, pump pressure and temperature calibration, grinder burr inspection and alignment, and priority technician support from the Lahore and Islamabad showrooms.',
+  },
+  {
+    question: 'Who can book an Annual Maintenance Contract?',
+    answer:
+      'Cafés, restaurants, hotels and corporate offices can ask for an AMC on WhatsApp +92 310 4811011. Showrooms are open daily 11:00 AM – 11:00 PM.',
+  },
+];
+
+export const MARKET_NATIONAL =
+  'Pakistan-wide, 3,254 cafés were mapped in 2026 (+12.0% growth), 97.4% independent, with an average café age of about 1 year 11 months. Growth is expanding beyond major metros into Tier-2 cities including Faisalabad, Multan and Peshawar. Green coffee imports nearly doubled from 81 tonnes to 159.9 tonnes in 2024, and the café market is projected to reach $151.3M by 2031 (7.79% CAGR).';
+
+export const CITY_MARKET = {
+  lahore: {
+    h2: '2026 Coffee Scene & Market Insights',
+    paragraphs: [
+      'Lahore mapped 286 cafés in 2026, up 10.0% versus 2023. 88.8% of those cafés are independent, the average café age is about 2 years 8 months, and more than 100 cafés serve specialty coffee. The median latte price is around Rs 710.',
+      'Interest in barista skills and coffee education is growing quickly in Lahore. Coffee Academy Pakistan runs practical hands-on training at the Lahore Showroom.',
+      MARKET_NATIONAL,
+    ],
+    links: [
+      { label: 'Coffee Academy Pakistan', path: '/coffee-academy-pakistan' },
+      { label: 'Café setup bundles', path: '/cafe-setup-bundles-pakistan' },
+    ],
+  },
+  islamabad: {
+    h2: '2026 Coffee Scene & Market Insights',
+    paragraphs: [
+      'Islamabad mapped 160 cafés in 2026, up 16.8% — Pakistan’s fastest café growth rate. 90.6% of those cafés are independent, and the average café age is about 2 years 5 months. Hybrid café formats and iced or matcha cold-bar demand are strong.',
+      'Visit the Islamabad Showroom at Street 2, Al Jannat Garden, Lehtrar Road, Islamabad, or ask about a turnkey café and cold-bar bundle.',
+      MARKET_NATIONAL,
+    ],
+    links: [
+      { label: 'Café setup bundles', path: '/cafe-setup-bundles-pakistan' },
+      { label: 'Islamabad showroom contact', path: '/contact' },
+    ],
+  },
+  karachi: {
+    h2: '2026 Coffee Scene & Market Insights',
+    paragraphs: [
+      'Karachi mapped 391 cafés in 2026, up 13.2%. 95.7% of those cafés are independent. Karachi is Pakistan’s largest specialty café market, with about twice Lahore’s specialty café count.',
+      'Coffee Machines Hub supports Karachi buyers with nationwide commercial equipment delivery and consultation from the Lahore and Islamabad showrooms.',
+      MARKET_NATIONAL,
+    ],
+    links: [
+      { label: 'Café setup bundles', path: '/cafe-setup-bundles-pakistan' },
+      { label: 'Office coffee machines', path: '/office-coffee-machines-pakistan' },
+    ],
+  },
+};

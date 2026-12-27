@@ -98,6 +98,13 @@ const LandingPage: React.FC = () => {
                 {section.bullets.map((b) => <li key={b} className="flex gap-3"><span className="mt-2 h-2 w-2 rounded-full bg-nomad-gold shrink-0"></span><span>{b}</span></li>)}
               </ul>
             )}
+            {section.links && (
+              <p className="mt-4 flex flex-wrap gap-3">
+                {section.links.map((link) => (
+                  <Link key={link.path} to={link.path} className="px-4 py-2 rounded-full border border-nomad-black/10 text-sm hover:border-nomad-gold hover:text-nomad-gold">{link.label}</Link>
+                ))}
+              </p>
+            )}
             {section.table && (
               <div className="overflow-x-auto mt-4">
                 <table className="w-full text-left text-sm bg-white rounded-2xl overflow-hidden">

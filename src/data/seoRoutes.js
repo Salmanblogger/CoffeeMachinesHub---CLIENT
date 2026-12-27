@@ -35,7 +35,7 @@ export const SEO_ROUTES = {
     "title": "Coffee Machine Buying Guides Pakistan | Coffee Machines Hub",
     "description": "Coffee machine buying guides for Pakistan: commercial espresso machine prices, café equipment, automatic grinders, blenders, descaling and installation.",
     "h1": "Coffee Machine Buying Guides & Café Equipment Advice for Pakistan",
-    "intro": "Practical guides on commercial coffee machine prices, café equipment, automatic coffee grinders, water filters and maintenance in Pakistan."
+    "intro": "Practical guides on commercial coffee machine prices, café equipment, automatic coffee grinders, descaling and maintenance in Pakistan."
   },
   "contact": {
     "path": "/contact",

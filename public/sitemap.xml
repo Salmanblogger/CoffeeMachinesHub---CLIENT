@@ -1158,4 +1158,16 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://www.coffeemachineshub.com/blogs/commercial-coffee-machine-bakeries-dessert-bars-kiosks-pakistan</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.coffeemachineshub.com/blogs/commercial-milk-steaming-frothing-cafes-pakistan</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>

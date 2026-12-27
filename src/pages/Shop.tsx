@@ -10,6 +10,7 @@ import { SEO_ROUTES } from '../data/seoRoutes';
 import { SHOP_CATEGORIES, categoryBySlug, categoryByName, categoryPath, categorySlug, productInCategory, productMatchesChip } from '../data/categories';
 import { SHOP_CATEGORY_LINKS, isSidebarLinkActive } from '../data/sidebarNav';
 import { whatsAppUrl } from '../utils/seo';
+import CommercialBuyerGuides from '../components/guides/CommercialBuyerGuides';
 
 type SortOption = 'featured' | 'newest' | 'price-low' | 'price-high';
 
@@ -247,7 +248,8 @@ const Shop: React.FC = () => {
 
       {/* --- Main Content Area (Rounded Cut Top) --- */}
       <div className="bg-nomad-paper rounded-t-[3rem] md:rounded-t-[5rem] -mt-16 md:-mt-24 relative z-20 pt-8 pb-20 shadow-[0_-20px_60px_rgba(0,0,0,0.1)]">
-          
+          {/* Sticky filter stays with the product grid so it cannot cover the buyer guides below. */}
+          <div>
           {/* --- Sticky Filter Bar --- */}
           <div className="sticky top-[70px] md:top-[74px] z-40 transition-all duration-300 mb-8">
             <div className="container mx-auto px-6 md:px-12">
@@ -360,6 +362,15 @@ const Shop: React.FC = () => {
                  )}
             </div>
           </div>
+          </div>
+
+          {!searchParam && (
+            <CommercialBuyerGuides
+              page={slug || 'shop'}
+              tone="white"
+              className="mt-16"
+            />
+          )}
       </div>
 
       {/* --- Filter Drawer (Right Side) --- */}

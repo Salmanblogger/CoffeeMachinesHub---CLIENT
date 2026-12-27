@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { useSeo, breadcrumbLd, faqLd } from '../utils/seo';
 import { SEO_ROUTES } from '../data/seoRoutes';
 import { PHONE_DISPLAY, HOURS } from '../data/phase1Pages';
+import CommercialBuyerGuides from '../components/guides/CommercialBuyerGuides';
 
 const SERVICE_FAQS = [
   { question: 'Do you offer free delivery and installation for coffee machines?', answer: 'Yes. Coffee Machines Hub offers free delivery and installation in Lahore and Islamabad. Delivery and installation charges apply for other cities across Pakistan, including Karachi.' },
@@ -75,6 +76,8 @@ const Services: React.FC = () => {
             </div>
           ))}
         </section>
+
+        <CommercialBuyerGuides page="services" tone="paper" embedded />
 
         <section>
           <h2 className="text-3xl font-serif font-bold text-nomad-black mb-8">Coffee Machine Service FAQs</h2>

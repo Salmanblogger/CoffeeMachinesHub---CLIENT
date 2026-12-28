@@ -65,9 +65,9 @@ const renderBlock = (b: Block, idx: number): React.ReactNode => {
     case 'table':
       return (
         <div key={idx} className="mb-10 -mx-2 md:mx-0 overflow-x-auto rounded-2xl border border-gray-200 shadow-sm" role="region" aria-label="Comparison table" tabIndex={0}>
-          <table className="w-full min-w-[560px] border-collapse text-left text-sm md:text-base">
+          <table className="w-full min-w-0 md:min-w-[560px] border-collapse text-left text-sm md:text-base">
             <thead className="bg-nomad-black text-white">
-              <tr>{b.head.map((h, j) => <th key={j} scope="col" className="px-4 py-3 font-semibold whitespace-nowrap"><Text text={h} /></th>)}</tr>
+              <tr>{b.head.map((h, j) => <th key={j} scope="col" className="px-4 py-3 font-semibold md:whitespace-nowrap"><Text text={h} /></th>)}</tr>
             </thead>
             <tbody>
               {b.rows.map((row, r) => (
@@ -166,7 +166,7 @@ const BlogPost: React.FC = () => {
     <div className="animate-fade-in bg-nomad-paper pb-20">
 
       {/* Hero */}
-      <div className="relative w-full h-[70vh] min-h-[500px] flex flex-col justify-center items-center text-center px-6">
+      <div className="relative w-full min-h-[70vh] flex flex-col justify-center items-center text-center px-6 pt-28 pb-32">
          <div className="absolute inset-0 overflow-hidden">
             <img src={post.image} alt={post.title} className="w-full h-full object-cover" fetchPriority="high" decoding="async" />
             <div className="absolute inset-0 bg-black/50"></div>

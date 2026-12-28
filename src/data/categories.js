@@ -13,7 +13,7 @@ export const SHOP_CATEGORIES = [
   {
     name: 'Machines',
     slug: 'commercial-coffee-machines', // primary URL (was /category/machines, now a 301)
-    guides: [{ label: '2026 Pakistan price guide', path: '/commercial-coffee-machine-prices-pakistan' }, { label: 'La Marzocco', path: '/brands/la-marzocco' }, { label: 'Nuova Simonelli', path: '/brands/nuova-simonelli' }, { label: 'Rancilio', path: '/brands/rancilio' }, { label: 'Lahore showroom', path: '/commercial-coffee-machines-lahore' }, { label: 'Islamabad showroom', path: '/commercial-coffee-machines-islamabad' }, { label: '1-group vs 2-group vs 3-group machines', path: '/blogs/1-group-vs-2-group-vs-3-group-espresso-machine' }], // buying guides linked under the category intro
+    guides: [{ label: '2026 Pakistan price guide', path: '/commercial-coffee-machine-prices-pakistan' }, { label: 'La Marzocco', path: '/brands/la-marzocco' }, { label: 'Nuova Simonelli', path: '/brands/nuova-simonelli' }, { label: 'Rancilio', path: '/brands/rancilio' }, { label: 'Lahore showroom', path: '/commercial-coffee-machines-lahore' }, { label: 'Islamabad showroom', path: '/commercial-coffee-machines-islamabad' }, { label: '1-group vs 2-group vs 3-group machines', path: '/blogs/1-group-vs-2-group-vs-3-group-espresso-machine' }, { label: 'Commercial café bar layout & workflow', path: '/blogs/commercial-cafe-bar-layout-workflow-pakistan' }], // buying guides linked under the category intro
     title: 'Commercial Espresso Machines for Cafés | Pakistan',
     description: 'Shop Italian commercial espresso machines for cafés in Pakistan: La Marzocco, Nuova Simonelli, Faema, Rancilio. Free delivery & installation, Lahore, Islamabad.',
     h1: 'Commercial Espresso Machines in Pakistan',
@@ -29,7 +29,7 @@ export const SHOP_CATEGORIES = [
   {
     name: 'Grinders',
     slug: 'grinders',
-    guides: [{ label: 'Commercial coffee grinders in Pakistan', path: '/commercial-coffee-grinders-pakistan' }, { label: 'Commercial coffee grinder price in Pakistan', path: '/blogs/commercial-coffee-grinder-price-in-pakistan' }, { label: 'Burr vs blade grinders', path: '/blogs/burr-grinder-vs-blade-grinder-pakistan' }], // buying guides linked under the category intro
+    guides: [{ label: 'Commercial coffee grinders in Pakistan', path: '/commercial-coffee-grinders-pakistan' }, { label: 'Commercial coffee grinder price in Pakistan', path: '/blogs/commercial-coffee-grinder-price-in-pakistan' }, { label: 'Burr vs blade grinders', path: '/blogs/burr-grinder-vs-blade-grinder-pakistan' }, { label: 'Automatic grinder burr size & dosing guide', path: '/blogs/automatic-coffee-grinder-burr-size-dosing-guide-pakistan' }], // buying guides linked under the category intro
     title: 'Commercial Coffee Grinders in Pakistan | Shop',
     description: 'Shop commercial coffee grinders in Pakistan. Manual from PKR 80,000, automatic from PKR 180,000. Free delivery and installation in Lahore and Islamabad.',
     h1: 'Commercial Coffee Grinders',

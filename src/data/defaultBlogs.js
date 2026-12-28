@@ -8,12 +8,82 @@
 // Prices are indicative market estimates; always confirm a current quote on WhatsApp.
 export const DEFAULT_BLOG_POSTS = [
   {
+    "id": "commercial-cafe-bar-layout-workflow-pakistan",
+    "title": "Commercial Café Bar Layout & Workflow: Planning an Espresso Station in Pakistan",
+    "seoTitle": "Commercial Café Bar Layout & Workflow Guide Pakistan",
+    "description": "Plan a commercial café bar layout in Pakistan: espresso machine and grinder placement, workflow zones, utilities and counter space. Coffee Machines Hub.",
+    "excerpt": "A practical bar layout guide for Pakistani cafés: where the commercial espresso machine, grinder, knock box and milk station go, and how to plan utilities before installation.",
+    "date": "December 28, 2026",
+    "isoDate": "2026-12-28",
+    "image": "/images/cafe-equipment-bar.jpg",
+    "author": "Coffee Machines Hub",
+    "keywords": "commercial cafe bar layout pakistan, cafe bar workflow, commercial espresso machine station, commercial coffee machine lahore, commercial espresso machine pakistan, coffee shop equipment, coffee machines hub",
+    "faq": [
+      {
+        "question": "Where should the commercial espresso machine sit on a café bar?",
+        "answer": "Place the commercial espresso machine where baristas can reach the grinder, knock box and milk fridge without crossing paths, and where the pickup point is easy to serve. Coffee Machines Hub reviews counter drawings with café owners before installation."
+      },
+      {
+        "question": "How much counter space does a commercial espresso machine need?",
+        "answer": "Allow space for the machine itself plus the grinder beside it, a knock box, tamping area and cup storage. A 2-group machine needs more width than a 1-group machine, and a 3-group machine needs the widest counter. Confirm exact dimensions on the product quote."
+      },
+      {
+        "question": "What utilities should be ready before the bar is built?",
+        "answer": "Plan a dedicated water inlet with shutoff, a drain, a suitable power circuit and a voltage stabilizer, plus ventilation and service access around the machine. See our commercial espresso machine installation guide for the full site checklist."
+      },
+      {
+        "question": "Can Coffee Machines Hub help plan my café bar layout?",
+        "answer": "Yes. Visit the Lahore or Islamabad showroom, open daily 11:00 AM – 11:00 PM, or message WhatsApp +923104811011 with your counter size and menu. Free Delivery & Installation in Lahore and Islamabad."
+      }
+    ],
+    "howTo": {
+      "name": "Plan a commercial café bar layout in 6 steps",
+      "section": "Plan your café bar layout in 6 steps"
+    },
+    "content": "A well-planned bar layout keeps a café moving when orders stack up. The **commercial espresso machine**, grinder, knock box and milk fridge should sit in the order drinks are made. **Coffee Machines Hub** helps café owners in Lahore and Islamabad plan that station before the counter is built.\n\nThis guide covers espresso station zones, equipment placement, utilities and a step-by-step layout plan for a **commercial coffee machine** bar. Catalog machines are **Price on Request**.\n\n![Commercial espresso machine and grinders arranged on a café bar counter](/images/cafe-equipment-bar.jpg)\n\n## Why bar layout matters for a commercial espresso machine\n\nOn a commercial bar, a barista grinds, doses, tamps, pulls the shot, steams milk and hands over the cup, often for several drinks at once. If the grinder is far from the group heads, or the knock box is on the wrong side, every drink takes extra steps.\n\nGood layout also protects the equipment. The machine needs clearance for ventilation and service access, and utilities should be reachable without dismantling the counter.\n\nIf you are still choosing machine size, start with our [1-group vs 2-group vs 3-group guide](/blogs/1-group-vs-2-group-vs-3-group-espresso-machine) and the [café equipment planning guide](/blogs/how-to-choose-coffee-machine-for-cafe-in-pakistan).\n\n## The main zones of a commercial café bar\n\n| Zone | Main equipment | Layout tip |\n| --- | --- | --- |\n| Espresso station | Commercial espresso machine, espresso grinder, knock box, tamper | Grinder within arm's reach of the group heads |\n| Milk station | Steam wands, milk fridge, pitchers | Fridge or pitcher storage close to the steam wands |\n| Cold drinks | Commercial blender, ice, syrups | Separate from the espresso station to reduce noise and spills |\n| Service and pickup | Cups, lids, pickup counter | Clear path from the machine to the handover point |\n| Washing | Sink, cleaning supplies | Away from the dosing area but easy to reach at closing |\n\n![Commercial coffee equipment displayed in the Coffee Machines Hub showroom](/images/about-showroom.jpg)\n\n## Where to place the machine, grinder and accessories\n\nPut the **commercial espresso machine** at the centre of the espresso station, with the espresso grinder beside it. Keep a [bench knock box](/product/bench-knock-box) or an [under-counter knock box](/product/under-counter-knock-box) next to the grinder, with a tamping mat and tamper in the same area.\n\nKeep cup storage, milk pitchers and the milk fridge close to the machine and steam wands. For the full tool list, see our [barista tools and commercial espresso accessories checklist](/blogs/barista-tools-commercial-espresso-accessories-checklist-pakistan).\n\nBrowse [commercial coffee machines](/category/commercial-coffee-machines), including the [Nuova Simonelli Appia Life](/product/nuova-simonelli-appia-life) and the [La Marzocco Linea PB 2-Group](/product/la-marzocco-linea-pb-av-2-group), and pair the machine with a grinder from [commercial coffee grinders](/category/grinders). If cold drinks are a big part of the menu, leave a separate spot for a unit from [commercial blenders](/category/blenders).\n\n## Utilities to plan before the counter is built\n\nConfirm utilities before the counter design is locked:\n\n- **Water:** a dedicated inlet with a shutoff valve.\n- **Drain:** a drain point close to the machine's drip tray outlet.\n- **Power:** a suitable circuit for the machine and grinder, confirmed by an electrician.\n- **Voltage stabilizer:** protects the control board and pump from voltage swings.\n- **Ventilation and service access:** space behind and beside the machine for airflow and technician access.\n\nSee the [commercial espresso machine installation guide](/blogs/commercial-espresso-machine-installation-guide-pakistan) for power, water and drain checks, and the [commercial coffee machine price in Pakistan guide](/blogs/commercial-coffee-machine-price-in-pakistan) for setup costs.\n\n## Plan your café bar layout in 6 steps\n\n1. **Map the menu:** List espresso, milk and cold drinks, and estimate your busiest hour.\n2. **Choose machine and grinder size:** Match group count and grinder type to that peak volume.\n3. **Sketch the zones:** Draw the espresso, milk, cold drinks, pickup and washing zones on the counter plan.\n4. **Mark utilities:** Show the water inlet, drain, power points and stabilizer position on the same drawing.\n5. **Check the workflow:** Walk through a busy order on paper and remove any crossing paths.\n6. **Review with a supplier:** Share the drawing before installation so equipment fit and clearances are confirmed.\n\n> **Pro Tip:** Leave spare counter space beside the grinder in case you add a second grinder later.\n\n## Common layout mistakes to avoid\n\n- Placing the grinder too far from the machine, which slows dosing.\n- Forgetting service access behind the machine.\n- Putting the blender right next to the espresso station.\n- Building the counter before confirming water, drain and power positions.\n- Leaving no space for cups and takeaway packaging. A [pre-owned commercial coffee machine](/category/pre-owned) follows the same layout rules, so check its footprint on the quote.\n\n## Plan your café bar with Coffee Machines Hub\n\nCoffee Machines Hub supplies commercial espresso machines, automatic grinders and barista equipment, and can review your counter plan. Showrooms are open daily **11:00 AM – 11:00 PM**. **Free Delivery & Installation in Lahore and Islamabad.** For servicing after opening, see [Coffee Machines Hub Services](/services).\n\nBrowse the [shop](/shop) or message [WhatsApp +923104811011](https://wa.me/923104811011) with your counter size, menu and city."
+  },
+  {
+    "id": "automatic-coffee-grinder-burr-size-dosing-guide-pakistan",
+    "title": "Automatic Coffee Grinder Burr Size & Dosing Guide for Cafés in Pakistan",
+    "seoTitle": "Automatic Coffee Grinder Burr Size & Dosing Guide",
+    "description": "Automatic coffee grinder guide for Pakistani cafés: burr size, flat vs conical burrs, on-demand, timed and doser grinding. Coffee Machines Hub, Lahore.",
+    "excerpt": "How burr size, flat vs conical burrs and dosing style affect a commercial coffee grinder, and how to match an automatic grinder to your café's peak hour.",
+    "date": "December 28, 2026",
+    "isoDate": "2026-12-28",
+    "image": "/images/commercial-grinder.jpg",
+    "author": "Coffee Machines Hub",
+    "keywords": "automatic coffee grinder pakistan, commercial coffee grinder burr size, flat vs conical burrs, on-demand vs doser grinder, commercial coffee grinder pakistan, coffee grinder price in pakistan, coffee machines hub",
+    "faq": [
+      {
+        "question": "Does a bigger burr size make a better commercial coffee grinder?",
+        "answer": "Larger burrs give more cutting surface, which generally helps speed and repeated use during a rush. Motor, cooling, burr condition and adjustment also matter, so compare burr size with your peak-hour volume."
+      },
+      {
+        "question": "Are flat or conical burrs better for espresso?",
+        "answer": "Both are used in commercial espresso grinders. Flat burrs are known for uniform particles, while conical burrs are often quieter. Grinder build and burr maintenance matter more than shape alone."
+      },
+      {
+        "question": "What is the difference between on-demand and doser grinders?",
+        "answer": "On-demand grinders grind straight into the portafilter for each drink, often by time or weight. Doser grinders grind into a chamber, and the barista releases portions with a lever."
+      },
+      {
+        "question": "How much does an automatic coffee grinder cost in Pakistan?",
+        "answer": "At Coffee Machines Hub, automatic grinders start from Rs 180,000 and manual grinders from Rs 80,000. Individual models are Price on Request on WhatsApp +923104811011."
+      }
+    ],
+    "howTo": {
+      "name": "Match an automatic coffee grinder to your café in 6 steps",
+      "section": "Match the grinder to your café volume"
+    },
+    "content": "The grinder decides how evenly espresso extracts, and burr size and dosing style shape how fast a busy bar can work. **Coffee Machines Hub** supplies **automatic coffee grinders** for cafés, including on-demand and doser models from Mazzer, Ceado, Ditting, Anfim, Compak and Fiorenzato.\n\nThis guide explains burr size, flat vs conical burrs, and timed vs doser grinding, so you can choose a **commercial coffee grinder** that fits your menu and peak hour. Manual grinders start from **Rs 80,000** and automatic grinders from **Rs 180,000**. Individual models are **Price on Request**.\n\n![Commercial automatic coffee grinder for café espresso service](/images/commercial-grinder.jpg)\n\n## Why burr size matters on a commercial grinder\n\nBurrs are the cutting surfaces inside the grinder. Larger burrs give more cutting surface, which generally helps a grinder work through doses quickly and handle repeated use during a rush. Smaller burrs can suit lower-volume counters where speed is less critical.\n\nBurr size is only one factor. Motor power, cooling, burr condition and grind adjustment also affect consistency, so compare burr size with your expected drinks per hour.\n\n## Flat vs conical burrs\n\nBoth flat and conical burrs are used in commercial espresso grinders.\n\n| Burr type | Typical traits | Often chosen for |\n| --- | --- | --- |\n| Flat burrs | Two parallel rings; uniform grind particles | Busy espresso bars that want consistency |\n| Conical burrs | Cone-shaped inner burr; often quieter | Counters that value lower noise |\n\nNeither type is automatically better. Taste preference, grinder build and how well the burrs are maintained matter more than the shape alone. For the basics, read [burr grinder vs blade grinder](/blogs/burr-grinder-vs-blade-grinder-pakistan).\n\n![Mazzer 83mm electronic doser commercial coffee grinder](/images/products/mazzer-83mm-electronic-doser.jpg)\n\n## Dosing styles: on-demand, timed and doser grinders\n\nCommercial grinders deliver coffee in different ways:\n\n- **On-demand grinders** grind straight into the portafilter when the barista starts a dose. Many use timed dosing, where the grind time sets the dose.\n- **Gravimetric grinders** weigh the dose and stop when the target weight is reached, which helps keep doses consistent.\n- **Doser grinders** grind into a chamber, and the barista pulls a lever to release portions into the portafilter.\n\nOn-demand grinding keeps coffee fresher in the portafilter because it is ground for each drink. Doser grinders can be quick on a busy bar, but ground coffee sits in the chamber between orders. Choose based on your workflow, staff habits and drink volume. Our [commercial coffee grinder price in Pakistan guide](/blogs/commercial-coffee-grinder-price-in-pakistan) compares on-demand and doser grinders further.\n\nBrowse [commercial coffee grinders](/category/grinders), including the [Ceado 83mm On-Demand](/product/ceado-83mm-on-demand), the [Mazzer 83mm Electronic Doser](/product/mazzer-83mm-electronic-doser) and the [Fiorenzato F64E](/product/fiorenzato-f64e). See also [commercial coffee grinders in Pakistan](/commercial-coffee-grinders-pakistan).\n\n![Ceado 83mm on-demand commercial coffee grinder](/images/products/ceado-83mm-on-demand.jpg)\n\n## Match the grinder to your café volume\n\n1. **Estimate peak-hour drinks:** Count espresso-based drinks in your busiest hour.\n2. **Check group count:** Pair grinder output with the machine, using our [grinder and espresso machine pairing guide](/blogs/commercial-grinder-espresso-machine-pairing-pakistan).\n3. **Choose a dosing style:** On-demand for freshness per drink, doser if your team prefers lever portions.\n4. **Compare burr size and type:** Ask for burr size, flat or conical burrs, and adjustment type on the quote.\n5. **Plan for a second grinder:** High-volume bars or menus with decaf may need two grinders.\n6. **Test before buying:** Try dosing and adjustment in the showroom where possible.\n\n> **Pro Tip:** Keep a [digital espresso scale with timer](/product/digital-barista-scale-with-timer) at the grinder. Checking dose weight regularly shows when grind settings or burrs need attention.\n\n## Keeping doses consistent\n\nOnce the grinder is installed, consistency depends on routine. Dial in each morning, purge a little coffee after changing the grind, and record dose, yield and time. Our [commercial coffee grinder dial-in tutorial](/blogs/how-to-dial-in-commercial-coffee-grinder-tutorial) covers the morning routine, retention and burr cleaning.\n\nClean burrs on schedule and replace them when shots become harder to dial in or grind time drifts. Humidity can also shift the grind during the day, so taste shots regularly. If the motor struggles or the grinder makes unusual noise, book a technician through [Coffee Machines Hub Services](/services).\n\nA [magnetic 58mm dosing funnel](/product/magnetic-58mm-dosing-funnel) helps keep grounds in the portafilter, and a [PUQpress Q2 automatic tamper](/product/puqpress-q2-automatic-tamper) gives even tamping. Find more tools in [barista equipment](/category/accessories).\n\n## Pair the grinder with the right machine\n\nThe grinder and the **commercial espresso machine** should be chosen together. A capable machine cannot fix uneven grinding, and a fast grinder is wasted if the machine cannot keep up. Browse [commercial coffee machines](/category/commercial-coffee-machines) or the full [shop](/shop), and compare [pre-owned commercial coffee machines](/category/pre-owned) if budget is tight.\n\n## Choose a commercial grinder with Coffee Machines Hub\n\nCoffee Machines Hub helps cafés choose automatic coffee grinders by burr size, dosing style and volume. Showrooms are open daily **11:00 AM – 11:00 PM**. **Free Delivery & Installation in Lahore and Islamabad.**\n\nMessage [WhatsApp +923104811011](https://wa.me/923104811011) with your machine model, menu and peak-hour volume for a grinder recommendation and quote."
+  },
+  {
     "id": "lahore-coffee-scene-2026-market-research-cafe-growth",
     "title": "Lahore's Coffee Scene in 2026: Café Growth, Specialty Culture & Barista Demand",
     "seoTitle": "Lahore Coffee Scene 2026: Café Growth & Barista Demand",
     "description": "Lahore coffee scene 2026: 286 mapped cafés, 88.8% independent, specialty culture and barista demand. Commercial equipment advice from Coffee Machines Hub.",
     "excerpt": "A 2026 market briefing on Lahore café growth, independent specialty culture, latte pricing and the barista skills new commercial bars now need.",
-    "date": "2026-12-28",
+    "date": "December 28, 2026",
     "isoDate": "2026-12-28",
     "image": "/images/about-showroom.jpg",
     "author": "Coffee Machines Hub",
@@ -44,7 +114,7 @@ export const DEFAULT_BLOG_POSTS = [
     "seoTitle": "Islamabad & Karachi Coffee Culture 2026 Café Trends",
     "description": "Islamabad and Karachi coffee culture 2026: 160 and 391 mapped cafés, independent growth, cold-bar menus and commercial equipment takeaways for founders.",
     "excerpt": "A 2026 briefing on Islamabad and Karachi café growth, hybrid cold-bar menus, specialty competition and the commercial equipment both cities now need.",
-    "date": "2026-12-28",
+    "date": "December 28, 2026",
     "isoDate": "2026-12-28",
     "image": "/images/hero-machines.jpg",
     "author": "Coffee Machines Hub",
@@ -75,7 +145,7 @@ export const DEFAULT_BLOG_POSTS = [
     "seoTitle": "Pakistan Café Boom 2026: 3,254 Cafés & Setup Guide",
     "description": "Pakistan café boom 2026: 3,254 mapped cafés, Tier-2 city expansion, green coffee imports and a commercial café setup guide for new founders nationwide.",
     "excerpt": "National 2026 café data for Pakistan, including Tier-2 expansion, import growth, market outlook and a commercial equipment roadmap for new founders.",
-    "date": "2026-12-28",
+    "date": "December 28, 2026",
     "isoDate": "2026-12-28",
     "image": "/images/cafe-equipment-bar.jpg",
     "author": "Coffee Machines Hub",

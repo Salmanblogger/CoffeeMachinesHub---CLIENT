@@ -181,7 +181,7 @@ export const REAL_PRODUCTS = [
     pairings: [
       'Mahlkönig or Fiorenzato automatic commercial coffee grinder',
       'PUQpress automatic tamper',
-      'Ask about a commercial water filter for your site',
+      'Confirm a dedicated water inlet and gravity drain for your site',
     ],
     features: [
       { title: 'Multi-Boiler PID Control', icon: 'thermometer', content: 'Independent PID temperature control per group head keeps every shot stable, even when all three groups are running at peak hours.' },
@@ -225,7 +225,7 @@ export const REAL_PRODUCTS = [
     ],
     pairings: [
       'Mahlkönig E65S / E80S or Fiorenzato F64E automatic commercial grinder',
-      'Ask about a commercial water filter for your site',
+      'Confirm a dedicated water inlet and gravity drain for your site',
     ],
     features: [
       { title: 'EE Electronic Paddle Control', icon: 'layers', content: 'The semi-automatic EE paddle is a simple on/off electronic brew activation that gives the barista tactile, hands-on control of every shot.' },
@@ -275,7 +275,7 @@ export const REAL_PRODUCTS = [
     ],
     pairings: [
       'Mahlkönig or Fiorenzato automatic commercial coffee grinder',
-      'Ask about a commercial water filter for your site',
+      'Confirm a dedicated water inlet and gravity drain for your site',
     ],
     features: [
       { title: 'LCD Display & Scheduling', icon: 'cpu', content: 'The LCD display controls boiler temperature, programs on/off/day-off scheduling and shows the drink counter, water consumption and technical and scheduled maintenance alerts.' },

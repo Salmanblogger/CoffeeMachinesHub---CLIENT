@@ -129,7 +129,7 @@ export const productIncluded = (p) => {
   if (p.included && p.included.length) return p.included;
   const list = [
     OFFER_TEXT + ' (nationwide delivery and technician dispatch available across Pakistan)',
-    'Pre-installation electrical, plumbing and water filters consultation',
+    'Pre-installation electrical, plumbing and counter consultation',
     'On-site pressure and temperature calibration plus barista handover',
   ];
   if (isPreOwnedProduct(p)) {

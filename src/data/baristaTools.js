@@ -254,58 +254,6 @@ export const BARISTA_TOOLS = [
     imageAlt: 'Heavy-duty bench knock box for commercial espresso counters at Coffee Machines Hub',
   }),
   tool({
-    id: 'espresso-machine-water-filter-cartridge',
-    title: 'Espresso Machine Water Filter Cartridge',
-    image: '/images/products/espresso-machine-water-filter-cartridge.jpg',
-    tags: ['Parts & Spares', 'Water Filter'],
-    subtitle: 'Replacement water filter cartridge for commercial espresso machines.',
-    description:
-      'This espresso machine water filter cartridge is a spare for commercial water-filter setups. Send us your machine and filter housing model so we can confirm the correct cartridge.',
-    specs: [
-      { label: 'Type', value: 'Water filter cartridge for commercial espresso machines' },
-      { label: 'Fit', value: 'Confirm machine and housing model on WhatsApp' },
-      { label: 'Best suited for', value: 'Cafés maintaining commercial espresso water filters' },
-    ],
-    idealFor: [
-      'Cafés replacing spent filter cartridges',
-      'Sites with inline commercial water filters',
-      'Bars protecting boilers from scale',
-    ],
-    features: [
-      { title: 'Matched to your setup', icon: 'droplet', content: 'We confirm the cartridge against your machine and filter housing before you order.' },
-      { title: 'Commercial spare', icon: 'box', content: 'Keep a spare cartridge on site so cartridge changes do not interrupt service.' },
-    ],
-    seoTitle: 'Espresso Water Filter Cartridge | Coffee Machines Hub',
-    seoDescription: 'Water filter cartridge for commercial espresso machines in Pakistan. Price on request from Coffee Machines Hub.',
-    imageAlt: 'Water filter cartridge for commercial espresso machines at Coffee Machines Hub',
-  }),
-  tool({
-    id: 'inline-water-filter-housing',
-    title: 'Inline Water Filter Housing',
-    image: '/images/products/inline-water-filter-housing.jpg',
-    tags: ['Parts & Spares', 'Water Filter'],
-    subtitle: 'Inline water filter housing for commercial espresso machine water lines.',
-    description:
-      'This inline water filter housing sits on the water line feeding a commercial espresso machine. Pair it with the correct cartridge for your site water and machine model.',
-    specs: [
-      { label: 'Type', value: 'Inline water filter housing for commercial espresso machines' },
-      { label: 'Fit', value: 'Confirm plumbing size and machine model on WhatsApp' },
-      { label: 'Best suited for', value: 'Café, restaurant and hotel espresso installations' },
-    ],
-    idealFor: [
-      'New commercial espresso installations',
-      'Sites adding a water filter to an existing water line',
-      'Bars protecting boilers and valves from scale',
-    ],
-    features: [
-      { title: 'Inline installation', icon: 'droplet', content: 'The housing mounts on the water line that feeds the commercial espresso machine.' },
-      { title: 'Serviceable cartridge', icon: 'settings', content: 'Cartridges can be changed without replacing the whole housing.' },
-    ],
-    seoTitle: 'Inline Water Filter Housing | Coffee Machines Hub',
-    seoDescription: 'Inline water filter housing for commercial espresso machines in Pakistan. Price on request from Coffee Machines Hub.',
-    imageAlt: 'Inline water filter housing for commercial espresso machines at Coffee Machines Hub',
-  }),
-  tool({
     id: 'espresso-machine-cleaning-tablets',
     title: 'Espresso Machine Cleaning Tablets',
     image: '/images/products/espresso-machine-cleaning-tablets.jpg',
@@ -338,7 +286,7 @@ export const BARISTA_TOOLS = [
     tags: ['Cleaning Supplies'],
     subtitle: 'Descaling solution for commercial espresso machine boilers and water paths.',
     description:
-      'This espresso machine descaler is used on commercial equipment when scale builds up in boilers and water paths. Ask us which product suits your machine and water filters setup.',
+      'This espresso machine descaler is used on commercial equipment when scale builds up in boilers and water paths. Ask us which product suits your machine.',
     specs: [
       { label: 'Type', value: 'Descaling solution for commercial espresso machines' },
       { label: 'Use', value: 'Confirm the correct descaler for your machine on WhatsApp' },

@@ -58,7 +58,7 @@ export const PRE_OWNED_CATALOG = [
     ],
     "pairings": [
       "On-demand commercial coffee grinder matched to daily volume",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -151,7 +151,7 @@ export const PRE_OWNED_CATALOG = [
     ],
     "pairings": [
       "On-demand commercial coffee grinder matched to daily volume",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -235,7 +235,7 @@ export const PRE_OWNED_CATALOG = [
     ],
     "pairings": [
       "On-demand commercial coffee grinder matched to daily volume",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -319,7 +319,7 @@ export const PRE_OWNED_CATALOG = [
     ],
     "pairings": [
       "On-demand commercial coffee grinder matched to daily volume",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -403,7 +403,7 @@ export const PRE_OWNED_CATALOG = [
     ],
     "pairings": [
       "On-demand commercial coffee grinder matched to daily volume",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -487,7 +487,7 @@ export const PRE_OWNED_CATALOG = [
     ],
     "pairings": [
       "On-demand commercial coffee grinder matched to daily volume",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -576,7 +576,7 @@ export const PRE_OWNED_CATALOG = [
     ],
     "pairings": [
       "On-demand commercial coffee grinder matched to daily volume",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -660,7 +660,7 @@ export const PRE_OWNED_CATALOG = [
     ],
     "pairings": [
       "On-demand commercial coffee grinder matched to daily volume",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -744,7 +744,7 @@ export const PRE_OWNED_CATALOG = [
     ],
     "pairings": [
       "On-demand commercial coffee grinder matched to daily volume",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -829,7 +829,7 @@ export const PRE_OWNED_CATALOG = [
     ],
     "pairings": [
       "On-demand commercial coffee grinder matched to daily volume",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -913,7 +913,7 @@ export const PRE_OWNED_CATALOG = [
     ],
     "pairings": [
       "On-demand commercial coffee grinder matched to daily volume",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -997,7 +997,7 @@ export const PRE_OWNED_CATALOG = [
     ],
     "pairings": [
       "On-demand commercial coffee grinder matched to daily volume",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -1081,7 +1081,7 @@ export const PRE_OWNED_CATALOG = [
     ],
     "pairings": [
       "On-demand commercial coffee grinder matched to daily volume",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -1165,7 +1165,7 @@ export const PRE_OWNED_CATALOG = [
     ],
     "pairings": [
       "On-demand commercial coffee grinder matched to daily volume",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -1249,7 +1249,7 @@ export const PRE_OWNED_CATALOG = [
     ],
     "pairings": [
       "On-demand commercial coffee grinder matched to daily volume",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -1333,7 +1333,7 @@ export const PRE_OWNED_CATALOG = [
     ],
     "pairings": [
       "On-demand commercial coffee grinder matched to daily volume",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -1417,7 +1417,7 @@ export const PRE_OWNED_CATALOG = [
     ],
     "pairings": [
       "On-demand commercial coffee grinder matched to daily volume",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -1501,7 +1501,7 @@ export const PRE_OWNED_CATALOG = [
     ],
     "pairings": [
       "On-demand commercial coffee grinder matched to daily volume",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -1585,7 +1585,7 @@ export const PRE_OWNED_CATALOG = [
     ],
     "pairings": [
       "On-demand commercial coffee grinder matched to daily volume",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {

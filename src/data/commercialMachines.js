@@ -54,7 +54,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -135,7 +135,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -216,7 +216,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -297,7 +297,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -378,7 +378,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -459,7 +459,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -540,7 +540,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -628,7 +628,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -709,7 +709,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -790,7 +790,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -871,7 +871,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -952,7 +952,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -1033,7 +1033,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -1114,7 +1114,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -1195,7 +1195,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -1276,7 +1276,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -1357,7 +1357,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -1438,7 +1438,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -1519,7 +1519,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -1600,7 +1600,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -1681,7 +1681,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -1762,7 +1762,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -1842,7 +1842,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -1930,7 +1930,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -2011,7 +2011,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -2092,7 +2092,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -2172,7 +2172,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -2253,7 +2253,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -2319,7 +2319,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -2385,7 +2385,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -2451,7 +2451,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -2517,7 +2517,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -2583,7 +2583,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -2648,7 +2648,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -2683,7 +2683,7 @@ export const COMMERCIAL_MACHINES = [
     "isFeatured": false,
     "isRecommended": false,
     "subtitle": "La Marzocco 2-group commercial espresso machine for cafés, restaurants and hotels.",
-    "description": "The La Marzocco GB5 X AV 2-Group is a commercial espresso machine. The La Marzocco GB5 X blends classic European aesthetics with cutting-edge technology for unmatched performance. Featuring white logos and lilies, it offers independent boilers for precise temperature control, a hot water economizer, and a dynamic pre-heater for stability. The ABR model includes patented scale technology, while an advanced water sensor monitors quality and filtration in real time. Coffee Machines Hub supplies the La Marzocco GB5 X AV 2-Group as a commercial espresso machine for cafés, restaurants, hotels and offices. Price on Request: message us on WhatsApp for a current written quote, availability and a demo. Free Delivery & Installation in Lahore and Islamabad.",
+    "description": "The La Marzocco GB5 X AV 2-Group is a commercial espresso machine. The La Marzocco GB5 X blends classic European aesthetics with cutting-edge technology for unmatched performance. Featuring white logos and lilies, it offers independent boilers for precise temperature control, a hot water economizer, and a dynamic pre-heater for stability. The ABR model includes patented scale technology, while an advanced water sensor monitors water quality in real time. Coffee Machines Hub supplies the La Marzocco GB5 X AV 2-Group as a commercial espresso machine for cafés, restaurants, hotels and offices. Price on Request: message us on WhatsApp for a current written quote, availability and a demo. Free Delivery & Installation in Lahore and Islamabad.",
     "specs": [
       {
         "label": "Brand / Model",
@@ -2714,7 +2714,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -2730,7 +2730,7 @@ export const COMMERCIAL_MACHINES = [
       {
         "title": "The ABR model includes patented",
         "icon": "settings",
-        "content": "The ABR model includes patented scale technology, while an advanced water sensor monitors quality and filtration in real time"
+        "content": "The ABR model includes patented scale technology, while an advanced water sensor monitors water quality in real time"
       },
       {
         "title": "Installation & Support",
@@ -2759,7 +2759,7 @@ export const COMMERCIAL_MACHINES = [
     "isFeatured": false,
     "isRecommended": false,
     "subtitle": "La Marzocco 3-group commercial espresso machine for cafés, restaurants and hotels.",
-    "description": "The La Marzocco GB5 X AV 3-Group is a commercial espresso machine. The La Marzocco GB5 X blends classic European aesthetics with cutting-edge technology for unmatched performance. Featuring white logos and lilies, it offers independent boilers for precise temperature control, a hot water economizer, and a dynamic pre-heater for stability. The ABR model includes patented scale technology, while an advanced water sensor monitors quality and filtration in real time. Coffee Machines Hub supplies the La Marzocco GB5 X AV 3-Group as a commercial espresso machine for cafés, restaurants, hotels and offices. Price on Request: message us on WhatsApp for a current written quote, availability and a demo. Free Delivery & Installation in Lahore and Islamabad.",
+    "description": "The La Marzocco GB5 X AV 3-Group is a commercial espresso machine. The La Marzocco GB5 X blends classic European aesthetics with cutting-edge technology for unmatched performance. Featuring white logos and lilies, it offers independent boilers for precise temperature control, a hot water economizer, and a dynamic pre-heater for stability. The ABR model includes patented scale technology, while an advanced water sensor monitors water quality in real time. Coffee Machines Hub supplies the La Marzocco GB5 X AV 3-Group as a commercial espresso machine for cafés, restaurants, hotels and offices. Price on Request: message us on WhatsApp for a current written quote, availability and a demo. Free Delivery & Installation in Lahore and Islamabad.",
     "specs": [
       {
         "label": "Brand / Model",
@@ -2790,7 +2790,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -2806,7 +2806,7 @@ export const COMMERCIAL_MACHINES = [
       {
         "title": "The ABR model includes patented",
         "icon": "settings",
-        "content": "The ABR model includes patented scale technology, while an advanced water sensor monitors quality and filtration in real time"
+        "content": "The ABR model includes patented scale technology, while an advanced water sensor monitors water quality in real time"
       },
       {
         "title": "Installation & Support",
@@ -2866,7 +2866,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -2942,7 +2942,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -3018,7 +3018,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -3099,7 +3099,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -3180,7 +3180,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -3261,7 +3261,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -3342,7 +3342,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -3413,7 +3413,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -3489,7 +3489,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -3565,7 +3565,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -3646,7 +3646,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -3727,7 +3727,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -3808,7 +3808,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -3889,7 +3889,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -3954,7 +3954,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -4030,7 +4030,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -4106,7 +4106,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -4181,7 +4181,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -4262,7 +4262,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -4347,7 +4347,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -4423,7 +4423,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -4499,7 +4499,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -4579,7 +4579,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -4660,7 +4660,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -4741,7 +4741,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -4822,7 +4822,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -4903,7 +4903,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -4984,7 +4984,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -5065,7 +5065,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -5146,7 +5146,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -5227,7 +5227,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -5306,7 +5306,7 @@ export const COMMERCIAL_MACHINES = [
     ],
     "pairings": [
       "On-board commercial grinder (confirm hopper and milk system on quote)",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -5385,7 +5385,7 @@ export const COMMERCIAL_MACHINES = [
     ],
     "pairings": [
       "On-board commercial grinder (confirm hopper and milk system on quote)",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -5466,7 +5466,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -5547,7 +5547,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -5628,7 +5628,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -5707,7 +5707,7 @@ export const COMMERCIAL_MACHINES = [
     ],
     "pairings": [
       "Commercial batch grinder matched to the brewer",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -5786,7 +5786,7 @@ export const COMMERCIAL_MACHINES = [
     ],
     "pairings": [
       "Commercial batch grinder matched to the brewer",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -5867,7 +5867,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {
@@ -5948,7 +5948,7 @@ export const COMMERCIAL_MACHINES = [
     "pairings": [
       "Mahlkönig or Fiorenzato automatic commercial coffee grinder",
       "PUQpress automatic tamper",
-      "Ask about a commercial water filter for your site"
+      "Confirm a dedicated water inlet and gravity drain for your site"
     ],
     "features": [
       {

@@ -4,12 +4,15 @@ import { Link } from 'react-router-dom';
 import { useSeo, breadcrumbLd, faqLd } from '../utils/seo';
 import { SEO_ROUTES } from '../data/seoRoutes';
 import { PHONE_DISPLAY, HOURS } from '../data/phase1Pages';
+import CommercialBuyerGuides from '../components/guides/CommercialBuyerGuides';
+import { AMC_SECTION, AMC_FAQS } from '../data/growthPages';
 
 const SERVICE_FAQS = [
   { question: 'Do you offer free delivery and installation for coffee machines?', answer: 'Yes. Coffee Machines Hub offers free delivery and installation in Lahore and Islamabad. Delivery and installation charges apply for other cities across Pakistan, including Karachi.' },
   { question: 'Where can I book commercial espresso machine repair?', answer: 'Book Lahore repair, Islamabad and Rawalpindi repair, or use the coffee machine service booking form. WhatsApp +92 310 4811011. Showrooms are open daily 11:00 AM – 11:00 PM.' },
   { question: 'What warranty comes with commercial machines?', answer: 'Coffee Machines Hub provides a 6 months service warranty for commercial machines, plus basic operational guidance and 1 staff training session.' },
   { question: 'Can you help set up a commercial espresso machine for my café?', answer: 'Yes. We help you choose a machine and grinder for your daily volume, install the equipment in Lahore and Islamabad, and train your team.' },
+  ...AMC_FAQS,
 ];
 
 const HUB_LINKS = [
@@ -19,6 +22,9 @@ const HUB_LINKS = [
   { title: 'Warranty', path: '/warranty', text: 'Approved 6 months service warranty, delivery and training terms.' },
   { title: 'Showroom demo', path: '/book-showroom-demo', text: 'See machines at the Lahore or Islamabad showroom.' },
   { title: 'Café setup packages', path: '/cafe-setup-packages', text: 'Turnkey machine and grinder bundles, Price on Request.' },
+  { title: 'Café setup bundles', path: '/cafe-setup-bundles-pakistan', text: 'Kiosk, matcha cold-bar and pre-owned café bundles, Price on Request.' },
+  { title: 'Office coffee machines', path: '/office-coffee-machines-pakistan', text: 'Super-automatic and compact setups for offices, clinics and lounges.' },
+  { title: 'Coffee Academy Pakistan', path: '/coffee-academy-pakistan', text: 'Hands-on barista training in Lahore. Coffee Basic Course, Rs 25,000.' },
 ];
 
 const Services: React.FC = () => {
@@ -63,7 +69,17 @@ const Services: React.FC = () => {
         <section>
           <h2 className="text-3xl font-serif font-bold text-nomad-black mb-4">Repair, maintenance and installation</h2>
           <p className="text-gray-600 leading-relaxed mb-4">Coffee Machines Hub services commercial espresso machines for cafés, restaurants, hotels and offices. Work includes preventive maintenance, descaling, calibration, spare parts and installation. Free delivery and installation apply in Lahore and Islamabad. Delivery and installation charges apply for other cities across Pakistan.</p>
-          <p className="text-gray-600 leading-relaxed">Read the <Link to="/blogs/espresso-machine-water-filtration-descaling-pakistan" className="text-nomad-gold underline">descaling and water filter guide</Link>, then book a technician on WhatsApp {PHONE_DISPLAY}.</p>
+          <p className="text-gray-600 leading-relaxed">Read the <Link to="/blogs/espresso-machine-descaling-pakistan" className="text-nomad-gold underline">descaling and servicing guide</Link>, then book a technician on WhatsApp {PHONE_DISPLAY}.</p>
+        </section>
+
+        <section>
+          <h2 className="text-3xl font-serif font-bold text-nomad-black mb-4">{AMC_SECTION.h2}</h2>
+          <p className="text-gray-600 leading-relaxed mb-4">{AMC_SECTION.intro}</p>
+          <ul className="space-y-2 text-gray-600">
+            {AMC_SECTION.bullets.map((item) => (
+              <li key={item} className="flex gap-3"><span className="mt-2 h-2 w-2 rounded-full bg-nomad-gold shrink-0" /><span>{item}</span></li>
+            ))}
+          </ul>
         </section>
 
         <section className="grid sm:grid-cols-2 gap-6">
@@ -75,6 +91,8 @@ const Services: React.FC = () => {
             </div>
           ))}
         </section>
+
+        <CommercialBuyerGuides page="services" tone="paper" embedded />
 
         <section>
           <h2 className="text-3xl font-serif font-bold text-nomad-black mb-8">Coffee Machine Service FAQs</h2>

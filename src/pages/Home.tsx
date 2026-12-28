@@ -15,6 +15,7 @@ import { DEFAULT_BLOG_POSTS } from '../data/defaultBlogs';
 import { isPlaceholderBlogPost } from '../data/blogFilters';
 import { isQuoteProduct } from '../data/defaultProducts';
 import { productImageAlt } from '../data/productContent';
+import CommercialBuyerGuides from '../components/guides/CommercialBuyerGuides';
 
 const Home: React.FC = () => {
   const [activeTestimonial, setActiveTestimonial] = useState(0);
@@ -354,11 +355,13 @@ const Home: React.FC = () => {
                   ))}
                 </ul>
                 <p className="mt-8 text-gray-600">
-                  Need a coffee machine repair, installation or barista training? See our <Link to="/services" className="text-nomad-gold underline">services</Link>, <Link to="/espresso-machine-repair-lahore" className="text-nomad-gold underline">Lahore repair</Link>, <Link to="/espresso-machine-repair-islamabad" className="text-nomad-gold underline">Islamabad repair</Link>, <Link to="/cafe-setup-matcher" className="text-nomad-gold underline">café setup matcher</Link>, <Link to="/cafe-roi-calculator" className="text-nomad-gold underline">ROI calculator</Link> or <Link to="/book-showroom-demo" className="text-nomad-gold underline">book a showroom demo</Link>, or message us on <a href={contactWhatsApp} target="_blank" rel="noreferrer" className="text-nomad-gold underline">WhatsApp +923104811011</a>.
+                  Need a coffee machine repair, installation or barista training? See our <Link to="/services" className="text-nomad-gold underline">services</Link>, <Link to="/espresso-machine-repair-lahore" className="text-nomad-gold underline">Lahore repair</Link>, <Link to="/espresso-machine-repair-islamabad" className="text-nomad-gold underline">Islamabad repair</Link>, <Link to="/cafe-setup-bundles-pakistan" className="text-nomad-gold underline">café setup bundles</Link>, <Link to="/office-coffee-machines-pakistan" className="text-nomad-gold underline">office coffee machines</Link>, <Link to="/coffee-academy-pakistan" className="text-nomad-gold underline">Coffee Academy Pakistan</Link>, <Link to="/cafe-setup-matcher" className="text-nomad-gold underline">café setup matcher</Link>, <Link to="/cafe-roi-calculator" className="text-nomad-gold underline">ROI calculator</Link> or <Link to="/book-showroom-demo" className="text-nomad-gold underline">book a showroom demo</Link>, or message us on <a href={contactWhatsApp} target="_blank" rel="noreferrer" className="text-nomad-gold underline">WhatsApp +923104811011</a>.
                 </p>
               </div>
             </div>
           </section>
+
+          <CommercialBuyerGuides page="home" tone="paper" />
       </div>
     </div>
   );

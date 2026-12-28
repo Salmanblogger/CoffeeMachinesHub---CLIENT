@@ -46,7 +46,7 @@ const Header: React.FC = () => {
 
   // Determine transparent routes (Home and Shop)
   const isHome = location.pathname === '/';
-  const isTransparentRoute = isHome || location.pathname === '/shop' || location.pathname.startsWith('/category/') || location.pathname.startsWith('/brands/') || ['/commercial-coffee-machine-prices-pakistan', '/commercial-coffee-machines-lahore', '/commercial-coffee-machines-islamabad', '/commercial-coffee-machines-karachi', '/commercial-coffee-grinders-pakistan', '/espresso-machine-repair-lahore', '/espresso-machine-repair-islamabad', '/cafe-roi-calculator', '/book-showroom-demo', '/cafe-setup-matcher', '/coffee-machine-service-booking', '/warranty', '/cafe-setup-packages', '/services'].includes(location.pathname);
+  const isTransparentRoute = isHome || location.pathname === '/shop' || location.pathname.startsWith('/category/') || location.pathname.startsWith('/brands/') || ['/commercial-coffee-machine-prices-pakistan', '/commercial-coffee-machines-lahore', '/commercial-coffee-machines-islamabad', '/commercial-coffee-machines-karachi', '/commercial-coffee-grinders-pakistan', '/espresso-machine-repair-lahore', '/espresso-machine-repair-islamabad', '/cafe-roi-calculator', '/book-showroom-demo', '/cafe-setup-matcher', '/coffee-machine-service-booking', '/warranty', '/cafe-setup-packages', '/services', '/coffee-academy-pakistan', '/cafe-setup-bundles-pakistan', '/office-coffee-machines-pakistan'].includes(location.pathname);
   
   const cartCount = cart.reduce((acc, item) => acc + item.quantity, 0);
 

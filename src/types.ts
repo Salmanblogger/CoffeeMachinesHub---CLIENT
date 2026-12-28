@@ -30,7 +30,7 @@ export interface Product {
   brand?: string;
   /** Technical specification rows shown in the Overview & Specs tab. */
   specs?: { label: string; value: string }[];
-  /** Recommended commercial pairings (grinders, tampers, filtration). */
+  /** Recommended commercial pairings (grinders, tampers, accessories). */
   pairings?: string[];
   /** Who the product suits (shown as 'Ideal for'). */
   idealFor?: string[];

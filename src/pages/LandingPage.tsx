@@ -8,6 +8,7 @@ import { isDemoProduct } from '../data/productContent';
 import { useSeo, breadcrumbLd, faqLd, whatsAppUrl } from '../utils/seo';
 import { branchCityForLanding, branchStoreLd, SHOWROOM_BRANCHES } from '../data/branchJsonLd';
 import NotFound from './NotFound';
+import CommercialBuyerGuides from '../components/guides/CommercialBuyerGuides';
 
 const LandingPage: React.FC = () => {
   const { pathname } = useLocation();
@@ -84,6 +85,10 @@ const LandingPage: React.FC = () => {
           </section>
         )}
 
+        {(page.id === 'grinders-pakistan' || page.id === 'prices-2026' || page.id === 'repair-lahore' || page.id === 'repair-islamabad') && (
+          <CommercialBuyerGuides page={page.id} tone="paper" embedded />
+        )}
+
         {page.sections.map((section) => (
           <section key={section.h2}>
             <h2 className="text-2xl md:text-4xl font-serif font-bold text-nomad-black mb-4">{section.h2}</h2>
@@ -92,6 +97,13 @@ const LandingPage: React.FC = () => {
               <ul className="space-y-2 text-gray-600">
                 {section.bullets.map((b) => <li key={b} className="flex gap-3"><span className="mt-2 h-2 w-2 rounded-full bg-nomad-gold shrink-0"></span><span>{b}</span></li>)}
               </ul>
+            )}
+            {section.links && (
+              <p className="mt-4 flex flex-wrap gap-3">
+                {section.links.map((link) => (
+                  <Link key={link.path} to={link.path} className="px-4 py-2 rounded-full border border-nomad-black/10 text-sm hover:border-nomad-gold hover:text-nomad-gold">{link.label}</Link>
+                ))}
+              </p>
             )}
             {section.table && (
               <div className="overflow-x-auto mt-4">

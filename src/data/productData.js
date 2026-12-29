@@ -69,7 +69,7 @@ export const REAL_PRODUCTS = [
     isFeatured: true,
     isRecommended: true,
     seoTitle: 'Nuova Simonelli Appia Life Price in Pakistan | Coffee Machines Hub',
-    seoDescription: 'Brand new Nuova Simonelli Appia Life commercial espresso machine in Black & White. Price on request. Nationwide delivery; free delivery & installation in Lahore & Islamabad.',
+    seoDescription: 'Nuova Simonelli Appia Life commercial espresso machine in Black & White. Price on request. Free delivery & installation in Lahore & Islamabad.',
     pageHeading: 'Nuova Simonelli Appia Life – Commercial Espresso Machine (Black & White)',
     seoJsonLdDescription: 'Brand new Nuova Simonelli Appia Life, an Italian commercial coffee machine for cafés in Pakistan. Standard 2-group model without display, available in Black or White. Price on request from Coffee Machines Hub, with free delivery and installation in Lahore and Islamabad.',
     overviewHeading: 'Appia Life price in Pakistan: Price on Request via WhatsApp',

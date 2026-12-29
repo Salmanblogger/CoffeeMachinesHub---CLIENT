@@ -127,18 +127,6 @@
       "permanent": true
     },
     {
-      "source": "/category/accessories",
-      "has": [
-        {
-          "type": "query",
-          "key": "subcategory",
-          "value": "Drinkware"
-        }
-      ],
-      "destination": "/category/accessories",
-      "permanent": true
-    },
-    {
       "source": "/shop",
       "has": [
         {
@@ -323,6 +311,14 @@
     {
       "source": "/blogs/automatic-coffee-grinder-burr-size-dosing-guide-pakistan",
       "destination": "/blogs/automatic-coffee-grinder-burr-size-dosing-guide-pakistan.html"
+    },
+    {
+      "source": "/blogs/commercial-espresso-machine-power-backup-pakistan",
+      "destination": "/blogs/commercial-espresso-machine-power-backup-pakistan.html"
+    },
+    {
+      "source": "/blogs/new-vs-preowned-commercial-coffee-machine-total-cost-pakistan",
+      "destination": "/blogs/new-vs-preowned-commercial-coffee-machine-total-cost-pakistan.html"
     },
     {
       "source": "/category/commercial-coffee-machines",

@@ -30,6 +30,9 @@ export interface MarketSection {
 export const ACADEMY_PAGE: GrowthPageMeta;
 export const ACADEMY_FACTS: { label: string; value: string }[];
 export const ACADEMY_COURSE_POINTS: string[];
+export const ACADEMY_DAYS: { day: string; title: string; text: string }[];
+export const ACADEMY_AUDIENCE: { title: string; text: string }[];
+export const ACADEMY_INCLUDED: string[];
 export const ACADEMY_FAQS: GrowthFaq[];
 export const BUNDLES_PAGE: GrowthPageMeta;
 export const CAFE_BUNDLES: CafeBundle[];

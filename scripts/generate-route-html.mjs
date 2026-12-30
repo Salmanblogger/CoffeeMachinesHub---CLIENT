@@ -30,7 +30,7 @@ import {
 import { parseBlocks, parseInline, tableOfContents, howToSteps, readTime, countWords, slugify } from '../src/data/blogMarkup.js';
 import { prerenderGuideHtml } from '../src/data/commercialGuidesData.js';
 import {
-  ACADEMY_PAGE, ACADEMY_FACTS, ACADEMY_COURSE_POINTS, ACADEMY_FAQS,
+  ACADEMY_PAGE, ACADEMY_FACTS, ACADEMY_COURSE_POINTS, ACADEMY_DAYS, ACADEMY_AUDIENCE, ACADEMY_INCLUDED, ACADEMY_FAQS,
   BUNDLES_PAGE, CAFE_BUNDLES, BUNDLE_FAQS,
   OFFICE_PAGE, OFFICE_POINTS, OFFICE_FAQS,
   AMC_SECTION,
@@ -387,8 +387,13 @@ build({
   bodyHtml:
     '<p>' + escText(ACADEMY_PAGE.intro) + '</p>' +
     '<h2>Academy facts</h2><ul>' + ACADEMY_FACTS.map((f) => '<li><strong>' + escText(f.label) + ':</strong> ' + escText(f.value) + '</li>').join('') + '</ul>' +
-    '<h2>Coffee Basic Course</h2><p>7-day hands-on course for Rs 25,000 at the Lahore Showroom.</p><ul>' + ACADEMY_COURSE_POINTS.map((p) => '<li>' + escText(p) + '</li>').join('') + '</ul>' +
+    '<h2>7-day Coffee Basic Course · Rs 25,000</h2><p>Hands-on training at the Lahore Showroom on commercial Italian espresso machines and grinders.</p><ul>' + ACADEMY_COURSE_POINTS.map((p) => '<li>' + escText(p) + '</li>').join('') + '</ul>' +
+    '<h2>What students learn, day by day</h2>' + ACADEMY_DAYS.map((d) => '<h3>' + escText(d.day) + ': ' + escText(d.title) + '</h3><p>' + escText(d.text) + '</p>').join('') +
+    '<h2>Who the course is for</h2>' + ACADEMY_AUDIENCE.map((a) => '<h3>' + escText(a.title) + '</h3><p>' + escText(a.text) + '</p>').join('') +
+    '<h2>What is included</h2><ul>' + ACADEMY_INCLUDED.map((i) => '<li>' + escText(i) + '</li>').join('') + '</ul>' +
+    '<h2>Lahore Showroom, schedule and booking</h2><p>189/F, P Block, Model Town Extension, Lahore. Open daily 11:00 AM – 11:00 PM. Course dates are confirmed on WhatsApp +92 310 4811011.</p>' +
     '<p>Instagram: <a href="https://www.instagram.com/thecoffeeacademy.pk" rel="noopener noreferrer">@thecoffeeacademy.pk</a> · WhatsApp <a href="https://wa.me/923104811011">+92 310 4811011</a></p>' +
+    '<p>Related: <a href="/category/commercial-coffee-machines">commercial coffee machines</a> · <a href="/category/grinders">commercial grinders</a> · <a href="/cafe-setup-bundles-pakistan">café setup bundles</a> · <a href="/cafe-setup-packages">café setup packages</a> · <a href="/commercial-coffee-machines-lahore">Lahore showroom</a></p>' +
     faqHtml(ACADEMY_FAQS),
   jsonLd: [
     faqJsonLd(ACADEMY_FAQS),
@@ -400,7 +405,7 @@ build({
     },
     {
       '@context': 'https://schema.org', '@type': 'Course', name: 'Coffee Basic Course',
-      description: '7-day hands-on course covering espresso extraction, milk steaming and latte art, commercial machine and grinder operation, bar workflow, and hygiene.',
+      description: '7-day hands-on course covering espresso extraction, grinder dialling, milk steaming and latte art, machine cleaning and maintenance, and café workflow and hygiene.',
       provider: { '@type': 'EducationalOrganization', name: 'Coffee Academy Pakistan', sameAs: 'https://www.instagram.com/thecoffeeacademy.pk' },
       offers: { '@type': 'Offer', price: '25000', priceCurrency: 'PKR', category: 'Paid' },
     },

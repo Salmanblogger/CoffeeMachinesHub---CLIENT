@@ -4,13 +4,13 @@
 export const ACADEMY_PAGE = {
   path: '/coffee-academy-pakistan',
   file: 'coffee-academy-pakistan.html',
-  title: 'Coffee Academy Pakistan | Lahore Barista Course',
+  title: 'Coffee Academy Pakistan | 7-Day Barista Course Lahore',
   description:
-    'Coffee Academy Pakistan in Lahore: 7-day Coffee Basic Course for Rs 25,000. Hands-on barista training with Coffee Machines Hub. WhatsApp to enroll.',
-  h1: 'Coffee Academy Pakistan: Hands-On Barista Training in Lahore',
-  eyebrow: 'Established 2026 · Lahore',
+    'Coffee Academy Pakistan in Lahore: 7-day Coffee Basic Course for Rs 25,000. Espresso, grinders, milk, latte art and café workflow. WhatsApp to book.',
+  h1: 'Coffee Academy Pakistan: 7-Day Barista Course in Lahore',
+  eyebrow: 'Established 2026 · Lahore Showroom',
   intro:
-    'Coffee Academy Pakistan is a practical barista and commercial coffee training academy in Lahore, established in 2026 with Coffee Machines Hub. Training runs on real commercial Italian espresso machines and grinders at the Lahore Showroom.',
+    'Coffee Academy Pakistan trains baristas and café teams on commercial Italian espresso machines and grinders at the Lahore Showroom. The featured Coffee Basic Course runs for 7 days and costs Rs 25,000. Book dates on WhatsApp +92 310 4811011.',
 };
 
 export const ACADEMY_FACTS = [
@@ -19,15 +19,77 @@ export const ACADEMY_FACTS = [
   { label: 'Instagram', value: '@thecoffeeacademy.pk' },
   { label: 'Featured course', value: 'Coffee Basic Course · 7 days · Rs 25,000' },
   { label: 'Location', value: 'Lahore Showroom, 189/F, P Block, Model Town Extension, Lahore' },
-  { label: 'Hours', value: 'Open daily 11:00 AM – 11:00 PM' },
+  { label: 'Hours', value: 'Showroom open daily 11:00 AM – 11:00 PM' },
+  { label: 'Booking', value: 'WhatsApp +92 310 4811011' },
 ];
 
 export const ACADEMY_COURSE_POINTS = [
   'Espresso extraction on commercial machines',
+  'Grinder dialling for café service',
   'Milk steaming and latte art',
-  'Commercial machine and grinder operation',
-  'Bar workflow for café service',
-  'Hygiene on real commercial Italian espresso machines and grinders',
+  'Machine cleaning and maintenance',
+  'Café workflow and hygiene',
+];
+
+export const ACADEMY_DAYS = [
+  {
+    day: 'Day 1',
+    title: 'Café workflow and hygiene',
+    text: 'Students learn how a commercial bar is set up, how to keep the station clean, and how service moves from order to cup.',
+  },
+  {
+    day: 'Day 2',
+    title: 'Grinder dialling',
+    text: 'Hands-on practice adjusting a commercial grinder so the dose and grind suit the espresso machine and the drink.',
+  },
+  {
+    day: 'Day 3',
+    title: 'Espresso extraction',
+    text: 'Students pull espresso on commercial machines, watch shot time and yield, and correct common extraction faults.',
+  },
+  {
+    day: 'Day 4',
+    title: 'Milk steaming',
+    text: 'Practice steaming milk for café drinks, including texture, temperature and pitcher control on a commercial steam wand.',
+  },
+  {
+    day: 'Day 5',
+    title: 'Latte art',
+    text: 'Students pour simple latte art patterns and connect milk texture to a finished café drink.',
+  },
+  {
+    day: 'Day 6',
+    title: 'Machine cleaning and maintenance',
+    text: 'Daily cleaning, backflushing and basic commercial machine care so the bar stays ready for service.',
+  },
+  {
+    day: 'Day 7',
+    title: 'Café workflow practice',
+    text: 'A full practice service that combines grinding, extraction, milk, cleaning and hygiene on the Lahore Showroom bar.',
+  },
+];
+
+export const ACADEMY_AUDIENCE = [
+  {
+    title: 'New café owners',
+    text: 'Owners who need a practical start on commercial machines before opening or expanding a café.',
+  },
+  {
+    title: 'Baristas',
+    text: 'Baristas who want structured practice on espresso extraction, grinder dialling, milk steaming and latte art.',
+  },
+  {
+    title: 'Businesses buying machines',
+    text: 'Cafés, restaurants, hotels and offices that buy commercial equipment from Coffee Machines Hub and want staff training.',
+  },
+];
+
+export const ACADEMY_INCLUDED = [
+  '7 days of hands-on practice at the Lahore Showroom',
+  'Training on commercial Italian espresso machines and grinders',
+  'Espresso extraction, grinder dialling, milk steaming and latte art',
+  'Machine cleaning, maintenance, café workflow and hygiene',
+  'Course fee of Rs 25,000',
 ];
 
 export const ACADEMY_FAQS = [
@@ -39,7 +101,12 @@ export const ACADEMY_FAQS = [
   {
     question: 'What does the Coffee Basic Course cover?',
     answer:
-      'The Coffee Basic Course is a 7-day hands-on course for Rs 25,000. It covers espresso extraction, milk steaming and latte art, commercial machine and grinder operation, bar workflow, and hygiene on real commercial Italian espresso machines and grinders.',
+      'The Coffee Basic Course is a 7-day hands-on course for Rs 25,000. Students learn espresso extraction, grinder dialling, milk steaming and latte art, machine cleaning and maintenance, and café workflow and hygiene.',
+  },
+  {
+    question: 'Who is the Coffee Basic Course for?',
+    answer:
+      'The course is for new café owners, baristas, and businesses that buy commercial machines and want staff training.',
   },
   {
     question: 'Where is Coffee Academy Pakistan located?',
@@ -47,9 +114,14 @@ export const ACADEMY_FAQS = [
       'Training is held at the Lahore Showroom, 189/F, P Block, Model Town Extension, Lahore. The showroom is open daily 11:00 AM – 11:00 PM.',
   },
   {
-    question: 'How do I enroll in the Coffee Basic Course?',
+    question: 'How do I book the Coffee Basic Course?',
     answer:
-      'Message WhatsApp +92 310 4811011 or Instagram @thecoffeeacademy.pk to ask about dates and enrollment for the Coffee Basic Course.',
+      'Message WhatsApp +92 310 4811011 to ask about dates and book the Coffee Basic Course. You can also follow @thecoffeeacademy.pk on Instagram.',
+  },
+  {
+    question: 'When does the course run?',
+    answer:
+      'Course dates and daily session times are confirmed on WhatsApp +92 310 4811011. The Lahore Showroom is open daily 11:00 AM – 11:00 PM.',
   },
 ];
 

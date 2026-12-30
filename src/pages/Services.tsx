@@ -84,7 +84,7 @@ const Services: React.FC = () => {
           <p className="text-gray-600 leading-relaxed">Read the <Link to="/blogs/espresso-machine-descaling-pakistan" className="text-nomad-gold underline">descaling and servicing guide</Link>, then book a technician on <a href="https://wa.me/923104811011" target="_blank" rel="noopener noreferrer" className="text-nomad-gold underline">WhatsApp {PHONE_DISPLAY}</a> or <a href="tel:+923104811011" className="text-nomad-gold underline">call {PHONE_DISPLAY}</a>.</p>
         </section>
 
-        <section>
+        <section id="amc">
           <h2 className="text-3xl font-serif font-bold text-nomad-black mb-4">{AMC_SECTION.h2}</h2>
           <p className="text-gray-600 leading-relaxed mb-4">{AMC_SECTION.intro}</p>
           <ul className="space-y-2 text-gray-600">

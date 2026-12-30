@@ -63,6 +63,7 @@ export const SIDEBAR_PRIMARY_LINKS: SidebarLink[] = [
   { label: 'Home', href: '/' },
   { label: 'Shop', href: '/shop' },
   { label: 'Services', href: '/services' },
+  { label: 'Coffee Academy', href: '/coffee-academy-pakistan' },
   { label: 'Book a Demo', href: '/book-showroom-demo' },
   { label: 'About', href: '/about' },
   { label: 'Blogs', href: '/blogs' },

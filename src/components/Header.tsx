@@ -1,43 +1,39 @@
-
 import SearchSuggest from './SearchSuggest';
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Phone, Search, User, ShoppingBag, Menu, X, ArrowRight, ChevronDown, MessageCircle } from 'lucide-react';
-import { NAVIGATION_LINKS } from '../constants';
+import { Phone, Search, User, ShoppingBag, Menu, X, ChevronDown, MessageCircle } from 'lucide-react';
 import Logo from './Logo';
 import { useStore } from '../context/StoreContext';
-import { Product } from '../types';
 import { categoryPath } from '../data/categories';
-import { SIDEBAR_PRIMARY_LINKS, SIDEBAR_SECTIONS, isSidebarLinkActive } from '../data/sidebarNav';
 import { categoryDisplayLabel, storefrontSubcategories } from '../data/storefrontNav';
+import {
+  MAIN_NAV,
+  isNavHrefActive,
+  type MainNavItem,
+  type NavGroup,
+} from '../data/mainNav';
 
 const Header: React.FC = () => {
-  const { cart, products, categories, siteContent, currentUser } = useStore();
+  const { cart, categories, siteContent, currentUser } = useStore();
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [openDrawerSection, setOpenDrawerSection] = useState<string | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
-  
+
   const searchInputRef = useRef<HTMLInputElement>(null);
-  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const location = useLocation();
   const navigate = useNavigate();
 
-  // Dynamic Phone Number Cleaning
-  const contactPhone = siteContent.contact?.phone || "+923104811011";
-  
-  // Format visual display (e.g. +92 310 481 1011)
+  const contactPhone = siteContent.contact?.phone || '+923104811011';
   const rawDigits = contactPhone.replace(/[^0-9]/g, '');
-  // Default to 11 digits format for PK numbers starting with 03
   let displayPhone = contactPhone;
   if (rawDigits.length === 11 && rawDigits.startsWith('03')) {
-      displayPhone = rawDigits.replace(/(\d{4})(\d{3})(\d{4})/, '$1 $2 $3');
+    displayPhone = rawDigits.replace(/(\d{4})(\d{3})(\d{4})/, '$1 $2 $3');
   } else if (rawDigits.length === 12 && rawDigits.startsWith('923')) {
-      displayPhone = '+' + rawDigits.replace(/(\d{2})(\d{3})(\d{3})(\d{4})/, '$1 $2 $3 $4');
+    displayPhone = '+' + rawDigits.replace(/(\d{2})(\d{3})(\d{3})(\d{4})/, '$1 $2 $3 $4');
   }
-  
-  // Format for WhatsApp (strip non-digits, handle leading 0 for PK)
+
   let waPhone = rawDigits;
   if (waPhone.startsWith('0')) {
     waPhone = '92' + waPhone.substring(1);
@@ -45,38 +41,65 @@ const Header: React.FC = () => {
     waPhone = '92' + waPhone;
   }
 
-  // Determine transparent routes (Home and Shop)
   const isHome = location.pathname === '/';
-  const isTransparentRoute = isHome || location.pathname === '/shop' || location.pathname.startsWith('/category/') || location.pathname.startsWith('/brands/') || ['/commercial-coffee-machine-prices-pakistan', '/commercial-coffee-machines-lahore', '/commercial-coffee-machines-islamabad', '/commercial-coffee-machines-karachi', '/commercial-coffee-grinders-pakistan', '/espresso-machine-repair-lahore', '/espresso-machine-repair-islamabad', '/cafe-roi-calculator', '/book-showroom-demo', '/cafe-setup-matcher', '/coffee-machine-service-booking', '/warranty', '/cafe-setup-packages', '/services', '/coffee-academy-pakistan', '/cafe-setup-bundles-pakistan', '/office-coffee-machines-pakistan'].includes(location.pathname);
-  
+  const isTransparentRoute =
+    isHome ||
+    location.pathname === '/shop' ||
+    location.pathname.startsWith('/category/') ||
+    location.pathname.startsWith('/brands/') ||
+    [
+      '/commercial-coffee-machine-prices-pakistan',
+      '/commercial-coffee-machines-lahore',
+      '/commercial-coffee-machines-islamabad',
+      '/commercial-coffee-machines-karachi',
+      '/commercial-coffee-grinders-pakistan',
+      '/espresso-machine-repair-lahore',
+      '/espresso-machine-repair-islamabad',
+      '/cafe-roi-calculator',
+      '/book-showroom-demo',
+      '/cafe-setup-matcher',
+      '/coffee-machine-service-booking',
+      '/warranty',
+      '/cafe-setup-packages',
+      '/services',
+      '/coffee-academy-pakistan',
+      '/cafe-setup-bundles-pakistan',
+      '/office-coffee-machines-pakistan',
+    ].includes(location.pathname);
+
   const cartCount = cart.reduce((acc, item) => acc + item.quantity, 0);
-
-  const dynamicNavLinks = NAVIGATION_LINKS.map(link => {
-    if (link.label === 'SHOP') {
-      return {
-        ...link,
-        subItems: categories.map((category) => ({
-          ...category,
-          items: storefrontSubcategories(category.items),
-        })),
-      };
-    }
-    return link;
-  });
-
   const trendingTerms = siteContent.home.trendingTags || ['Commercial Machines', 'Espresso Machines', 'Grinders', 'Pre-Owned'];
+
+  const shopGroups: NavGroup[] = [
+    {
+      title: 'Shop categories',
+      links: [
+        { label: 'All equipment', href: '/shop' },
+        ...categories.map((category) => ({
+          label: categoryDisplayLabel(category.title),
+          href: categoryPath(category.title),
+        })),
+      ],
+    },
+    ...categories.map((category) => ({
+      title: categoryDisplayLabel(category.title),
+      links: storefrontSubcategories(category.items).map((item) => ({
+        label: item,
+        href: categoryPath(category.title) + '?subcategory=' + encodeURIComponent(item),
+      })),
+    })),
+  ];
+
+  const navItems: MainNavItem[] = MAIN_NAV.map((item) =>
+    item.label === 'Shop' ? { ...item, groups: shopGroups } : item
+  );
 
   useEffect(() => {
     const handleScroll = () => {
-      // Calculate threshold based on Hero height (100vh) minus Header height (~80px)
-      // This ensures the header turns solid exactly when it hits the paper/white content
       const threshold = isHome ? Math.max(window.innerHeight * 0.55, 280) : 10;
       setIsScrolled(window.scrollY > threshold);
     };
-    
-    // Initial check
     handleScroll();
-
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, [isHome]);
@@ -84,8 +107,8 @@ const Header: React.FC = () => {
   useEffect(() => {
     setMobileMenuOpen(false);
     setActiveDropdown(null);
+    setOpenDrawerSection(null);
     setSearchOpen(false);
-    if (timeoutRef.current) clearTimeout(timeoutRef.current);
   }, [location]);
 
   useEffect(() => {
@@ -106,14 +129,15 @@ const Header: React.FC = () => {
     } else {
       document.body.style.overflow = 'unset';
     }
-    return () => { document.body.style.overflow = 'unset'; };
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
   }, [searchOpen, mobileMenuOpen]);
 
-  // Focus search input when opened
   useEffect(() => {
-      if (searchOpen && searchInputRef.current) {
-          setTimeout(() => searchInputRef.current?.focus(), 100);
-      }
+    if (searchOpen && searchInputRef.current) {
+      setTimeout(() => searchInputRef.current?.focus(), 100);
+    }
   }, [searchOpen]);
 
   const getHeaderClasses = () => {
@@ -123,7 +147,6 @@ const Header: React.FC = () => {
     if (isTransparentRoute && !mobileMenuOpen) {
       return 'bg-transparent py-4 md:py-6 text-white';
     }
-    // Default fallback for other pages when not scrolled (should be paper/solid)
     return 'bg-nomad-paper py-4 md:py-6 text-nomad-black shadow-sm border-b border-nomad-black/5';
   };
 
@@ -134,144 +157,123 @@ const Header: React.FC = () => {
   };
 
   const getNavLinkClass = () => {
-     if (isScrolled) return 'text-nomad-black hover:text-nomad-gold';
-     if (isTransparentRoute && !mobileMenuOpen) return 'text-white hover:text-nomad-paper';
-     return 'text-nomad-black hover:text-nomad-gold';
+    if (isScrolled) return 'text-nomad-black hover:text-nomad-gold';
+    if (isTransparentRoute && !mobileMenuOpen) return 'text-white hover:text-nomad-paper';
+    return 'text-nomad-black hover:text-nomad-gold';
+  };
+
+  const closeMenus = () => {
+    setMobileMenuOpen(false);
+    setActiveDropdown(null);
+    setOpenDrawerSection(null);
   };
 
   return (
     <>
       <header className={`fixed top-0 w-full z-[100] transition-all duration-300 ease-in-out ${getHeaderClasses()}`}>
-        {/* Using a 3-column flex layout to center Nav without transforms */}
-        <div className="container mx-auto px-6 md:px-12 flex items-center h-full relative">
-          
-          {/* 1. Left Side: Mobile Menu Toggle & Desktop Logo */}
-          <div className="flex-1 flex items-center justify-start z-[110]">
-              {/* Sidebar toggle: available on mobile and desktop */}
-              <div className="mr-3">
-                <button 
-                    className="focus:outline-none focus-visible:ring-2 focus-visible:ring-nomad-gold rounded-md min-h-11 min-w-11 inline-flex items-center justify-center"
-                    onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                    aria-label="Toggle Menu"
-                    aria-expanded={mobileMenuOpen}
-                >
-                    {mobileMenuOpen ? <X size={24} className="text-nomad-black" /> : <Menu size={24} className={isTransparentRoute && !isScrolled ? "text-white" : "text-nomad-black"} />}
-                </button>
-              </div>
+        <div className="container mx-auto px-4 md:px-8 xl:px-12 flex items-center h-full relative">
+          <div className="flex items-center justify-start z-[110] shrink-0">
+            <button
+              className="xl:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-nomad-gold rounded-md min-h-11 min-w-11 inline-flex items-center justify-center mr-2"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label="Toggle Menu"
+              aria-expanded={mobileMenuOpen}
+              aria-controls="site-drawer"
+            >
+              {mobileMenuOpen ? <X size={24} className="text-nomad-black" /> : <Menu size={24} className={isTransparentRoute && !isScrolled ? 'text-white' : 'text-nomad-black'} />}
+            </button>
 
-              {/* Desktop Logo */}
-              <Link to="/" className="hidden md:block transition-transform hover:scale-105 origin-left">
-                <Logo 
-                    className={`transition-all duration-300 ${isScrolled ? 'h-14 md:h-16' : 'h-16 md:h-[72px]'}`} 
-                    fill={getLogoFill()}
-                />
-              </Link>
+            <Link to="/" className="hidden md:block transition-transform hover:scale-105 origin-left">
+              <Logo className={`transition-all duration-300 ${isScrolled ? 'h-12 lg:h-14' : 'h-14 lg:h-16'}`} fill={getLogoFill()} />
+            </Link>
           </div>
 
-          {/* 2. Center: Mobile Logo (Absolute) & Desktop Nav (Flex) */}
-          
-          {/* Mobile Logo - Centered Absolutely (fine for mobile view) */}
           <Link to="/" className="md:hidden absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 z-[110]">
-            <Logo 
-                className={`transition-all duration-300 ${isScrolled ? 'h-12' : 'h-14'}`} 
-                fill={mobileMenuOpen ? '#3B261B' : getLogoFill()}
-            />
+            <Logo className={`transition-all duration-300 ${isScrolled ? 'h-12' : 'h-14'}`} fill={mobileMenuOpen ? '#3B261B' : getLogoFill()} />
           </Link>
 
-          {/* Desktop Nav - Centered via Flexbox (No Transform) */}
-          <nav className="hidden md:flex space-x-8 lg:space-x-10 items-center justify-center">
-            {dynamicNavLinks.map((link) => (
-              <div 
-                key={link.label}
-                className="relative h-full flex items-center py-2 group"
-                onMouseEnter={() => link.subItems && setActiveDropdown(link.label)}
-                onMouseLeave={() => setActiveDropdown(null)}
-              >
-                <Link 
-                  to={link.href} 
-                  className={`text-[10px] lg:text-[11px] font-bold tracking-[0.2em] uppercase transition-colors duration-300 flex items-center gap-1 ${getNavLinkClass()} ${location.pathname === link.href ? 'opacity-100 underline decoration-2 underline-offset-4' : 'opacity-90 hover:opacity-100'}`}
+          <nav className="hidden xl:flex flex-1 items-center justify-center gap-4 2xl:gap-6 px-4" aria-label="Main">
+            {navItems.map((item) => {
+              const active = isNavHrefActive(item.href, location.pathname, location.search);
+              const hasMenu = Boolean(item.groups && item.groups.length);
+              return (
+                <div
+                  key={item.label}
+                  className="relative h-full flex items-center py-2"
+                  onMouseEnter={() => hasMenu && setActiveDropdown(item.label)}
+                  onMouseLeave={() => setActiveDropdown(null)}
                 >
-                  {link.label}
-                  {link.subItems && link.subItems.length > 0 && <ChevronDown size={10} className="mt-0.5" />}
-                </Link>
-                
-                {/* MEGA MENU - FULL WIDTH */}
-                {/* Fixed positioning relative to viewport because parent Nav has no transforms */}
-                {link.subItems && link.subItems.length > 0 && activeDropdown === link.label && (
-                  <div className="fixed left-0 top-[88px] md:top-[96px] w-screen bg-nomad-paper shadow-xl z-40 border-t border-nomad-black/5 animate-in fade-in slide-in-from-top-2 text-nomad-black h-auto max-h-[85vh] overflow-y-auto">
-                    <div className="w-full px-8 md:px-12 py-12">
-                      <div className="flex flex-col lg:flex-row gap-12 xl:gap-16">
-                          {/* Categories Grid - Expanded */}
-                          <div className="flex-grow grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 xl:gap-12">
-                              {link.subItems.map((category) => (
-                                <div key={category.title} className="flex flex-col">
-                                  <Link to={categoryPath(category.title)} className="font-serif font-bold text-2xl lg:text-3xl text-nomad-black mb-6 hover:text-nomad-gold transition-colors block">
-                                    {categoryDisplayLabel(category.title)}
-                                  </Link>
-                                  <ul className="space-y-3">
-                                    {category.items.map((item) => (
-                                      <li key={item}>
-                                        <Link 
-                                          to={categoryPath(category.title) + '?subcategory=' + encodeURIComponent(item)} 
-                                          className="text-nomad-black/60 hover:text-nomad-gold font-medium text-sm lg:text-base transition-colors block"
-                                        >
-                                          {item}
-                                        </Link>
-                                      </li>
-                                    ))}
-                                  </ul>
-                                </div>
-                              ))}
-                          </div>
+                  {hasMenu ? (
+                    <button
+                      type="button"
+                      className={`text-[10px] 2xl:text-[11px] font-bold tracking-[0.16em] uppercase transition-colors duration-300 flex items-center gap-1 ${getNavLinkClass()} ${active ? 'opacity-100 underline decoration-2 underline-offset-4' : 'opacity-90 hover:opacity-100'}`}
+                      aria-expanded={activeDropdown === item.label}
+                      aria-haspopup="true"
+                      onClick={() => setActiveDropdown(activeDropdown === item.label ? null : item.label)}
+                    >
+                      {item.label}
+                      <ChevronDown size={10} className="mt-0.5" />
+                    </button>
+                  ) : (
+                    <Link
+                      to={item.href}
+                      className={`text-[10px] 2xl:text-[11px] font-bold tracking-[0.16em] uppercase transition-colors duration-300 ${getNavLinkClass()} ${active ? 'opacity-100 underline decoration-2 underline-offset-4' : 'opacity-90 hover:opacity-100'}`}
+                    >
+                      {item.label}
+                    </Link>
+                  )}
 
-                          <div className="w-full lg:w-72 shrink-0 border-t lg:border-t-0 lg:border-l border-nomad-black/10 pt-8 lg:pt-0 lg:pl-12 space-y-8">
-                              {SIDEBAR_SECTIONS.filter((section) => section.title !== 'Shop Categories').map((section) => (
-                                <div key={section.title}>
-                                  <span className="text-[10px] font-bold uppercase tracking-widest text-nomad-black/40 mb-4 block">{section.title}</span>
-                                  <ul className="space-y-2">
-                                    {section.links.map((item) => (
-                                      <li key={item.href}>
-                                        <Link to={item.href} className="text-sm font-medium text-nomad-black/70 hover:text-nomad-gold">{item.label}</Link>
-                                      </li>
-                                    ))}
-                                  </ul>
-                                </div>
-                              ))}
-                          </div>
-
-                          {/* Featured Card - Right Side */}
-                          <div className="hidden 2xl:block w-96 shrink-0 border-l border-nomad-black/10 pl-12">
-                              <span className="text-[10px] font-bold uppercase tracking-widest text-nomad-black/40 mb-6 block">Featured Collection</span>
-                              <div className="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 group cursor-pointer hover:shadow-md transition-all duration-300" onClick={() => navigate('/shop')}>
-                                  <div className="aspect-[4/3] rounded-xl overflow-hidden mb-4 relative">
-                                      <img 
-                                        src="/images/hero-machines.jpg" 
-                                        alt="Commercial espresso machine setup for a café or restaurant bar" 
-                                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                                        loading="lazy"
-                                        decoding="async"
-                                        width={640}
-                                        height={480} 
-                                      />
-                                      <div className="absolute inset-0 bg-black/5 group-hover:bg-transparent transition-colors"></div>
-                                  </div>
-                                  <h4 className="font-serif font-bold text-xl text-nomad-black mb-2">Professional Setup</h4>
-                                  <p className="text-xs text-gray-500 mb-4 leading-relaxed line-clamp-2">Commercial machines, automatic grinders and barista equipment for your café.</p>
-                                  <span className="text-[10px] font-bold uppercase tracking-widest text-nomad-gold border-b border-nomad-gold/30 pb-1 group-hover:text-nomad-black group-hover:border-nomad-black transition-colors">
-                                      Explore Now
-                                  </span>
+                  {hasMenu && activeDropdown === item.label && item.groups && (
+                    <div className={`absolute top-full pt-3 z-40 ${item.label === 'Shop' ? 'left-0' : 'left-1/2 -translate-x-1/2'}`}>
+                      <div className={`bg-nomad-paper shadow-xl border border-nomad-black/5 text-nomad-black rounded-2xl p-6 ${item.label === 'Shop' ? 'w-[min(92vw,980px)]' : 'w-72'}`}>
+                        {item.label === 'Shop' ? (
+                          <div className="grid grid-cols-2 lg:grid-cols-3 gap-6">
+                            {item.groups.map((group) => (
+                              <div key={group.title}>
+                                <p className="text-[10px] font-bold uppercase tracking-widest text-nomad-black/40 mb-3">{group.title}</p>
+                                <ul className="space-y-2">
+                                  {group.links.map((link) => (
+                                    <li key={link.href + link.label}>
+                                      <Link to={link.href} className="text-sm font-medium text-nomad-black/75 hover:text-nomad-gold" onClick={closeMenus}>
+                                        {link.label}
+                                      </Link>
+                                    </li>
+                                  ))}
+                                </ul>
                               </div>
+                            ))}
                           </div>
+                        ) : (
+                          <ul className="space-y-2">
+                            {item.groups[0].links.map((link) => (
+                              <li key={link.href}>
+                                <Link to={link.href} className="block text-sm font-medium text-nomad-black/75 hover:text-nomad-gold py-1" onClick={closeMenus}>
+                                  {link.label}
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                        {item.label !== 'Shop' && (
+                          <Link to={item.href} className="mt-4 inline-block text-[10px] font-bold uppercase tracking-widest text-nomad-gold" onClick={closeMenus}>
+                            View {item.label}
+                          </Link>
+                        )}
                       </div>
                     </div>
-                  </div>
-                )}
-              </div>
-            ))}
+                  )}
+                </div>
+              );
+            })}
           </nav>
 
-          {/* 3. Right Side: Icons - flex-1 to balance layout */}
-          <div className="flex-1 flex items-center justify-end space-x-2 md:space-x-4 z-[110] pl-4">
+          <div className="flex items-center justify-end space-x-1 md:space-x-2 z-[110] ml-auto shrink-0">
+            <Link
+              to="/book-showroom-demo"
+              className={`hidden 2xl:inline-flex items-center px-4 py-2 rounded-full text-[10px] font-bold uppercase tracking-widest border ${isTransparentRoute && !isScrolled && !mobileMenuOpen ? 'border-white/40 text-white hover:border-nomad-gold hover:text-nomad-gold' : 'border-nomad-black/15 text-nomad-black hover:border-nomad-gold hover:text-nomad-gold'}`}
+            >
+              Book a demo
+            </Link>
             <a href="tel:+923104811011" className={`hidden lg:inline-flex items-center justify-center min-h-11 min-w-11 transition-colors ${getNavLinkClass()}`} aria-label="Call +92 310 4811011">
               <Phone strokeWidth={1.5} size={20} className={mobileMenuOpen ? 'text-nomad-black' : ''} />
             </a>
@@ -281,9 +283,9 @@ const Header: React.FC = () => {
             <button onClick={() => setSearchOpen(true)} className={`transition-colors min-h-11 min-w-11 inline-flex items-center justify-center ${getNavLinkClass()}`} aria-label="Search">
               <Search strokeWidth={1.5} size={22} className={mobileMenuOpen ? 'text-nomad-black' : ''} />
             </button>
-            <Link 
-              to={currentUser ? (currentUser.role === 'admin' ? '/admin' : '/profile') : '/login'} 
-              className={`transition-colors min-h-11 min-w-11 hidden sm:inline-flex items-center justify-center ${getNavLinkClass()}`} 
+            <Link
+              to={currentUser ? (currentUser.role === 'admin' ? '/admin' : '/profile') : '/login'}
+              className={`transition-colors min-h-11 min-w-11 hidden sm:inline-flex items-center justify-center ${getNavLinkClass()}`}
               aria-label="Account"
             >
               <User strokeWidth={1.5} size={22} className={mobileMenuOpen ? 'text-nomad-black' : ''} />
@@ -295,116 +297,123 @@ const Header: React.FC = () => {
           </div>
         </div>
 
-        {/* Full Screen Search Overlay */}
-        <div 
-            className={`fixed inset-0 bg-[#3B261B] z-[200] flex flex-col items-center justify-center transition-all duration-500 ${searchOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
-        >
-            <button 
-                onClick={() => setSearchOpen(false)} 
-                className="absolute top-10 right-10 text-white/50 hover:text-white p-2 transition-transform hover:rotate-90 duration-300"
-                aria-label="Close Search"
-            >
-                <X size={40} strokeWidth={1} />
-            </button>
-            
-            <div className="w-full max-w-5xl px-6 relative animate-slide-up">
-                <SearchSuggest variant="overlay" inputRef={searchInputRef} onNavigate={() => { setSearchOpen(false); setSearchQuery(''); }} />
-
-                <div className="mt-16 text-center">
-                    <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-white/40 block mb-6">Trending Now</span>
-                    <div className="flex flex-wrap justify-center gap-4">
-                        {trendingTerms.map(term => (
-                            <button 
-                                key={term}
-                                onClick={() => {
-                                    setSearchQuery(term);
-                                    navigate(`/shop?search=${encodeURIComponent(term)}`);
-                                    setSearchOpen(false);
-                                }}
-                                className="bg-white/10 hover:bg-white text-white hover:text-[#3B261B] px-6 py-3 rounded-full text-sm font-medium transition-all duration-300"
-                            >
-                                {term}
-                            </button>
-                        ))}
-                    </div>
-                </div>
+        <div className={`fixed inset-0 bg-[#3B261B] z-[200] flex flex-col items-center justify-center transition-all duration-500 ${searchOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
+          <button onClick={() => setSearchOpen(false)} className="absolute top-10 right-10 text-white/50 hover:text-white p-2 transition-transform hover:rotate-90 duration-300" aria-label="Close Search">
+            <X size={40} strokeWidth={1} />
+          </button>
+          <div className="w-full max-w-5xl px-6 relative animate-slide-up">
+            <SearchSuggest variant="overlay" inputRef={searchInputRef} onNavigate={() => setSearchOpen(false)} />
+            <div className="mt-16 text-center">
+              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-white/40 block mb-6">Trending Now</span>
+              <div className="flex flex-wrap justify-center gap-4">
+                {trendingTerms.map((term) => (
+                  <button
+                    key={term}
+                    onClick={() => {
+                      navigate(`/shop?search=${encodeURIComponent(term)}`);
+                      setSearchOpen(false);
+                    }}
+                    className="bg-white/10 hover:bg-white text-white hover:text-[#3B261B] px-6 py-3 rounded-full text-sm font-medium transition-all duration-300"
+                  >
+                    {term}
+                  </button>
+                ))}
+              </div>
             </div>
+          </div>
         </div>
 
-        {/* Sidebar drawer */}
-        <div 
-          className={`fixed inset-y-0 left-0 w-[85%] max-w-sm h-screen bg-nomad-paper z-[150] transform transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] flex flex-col shadow-2xl ${mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'}`}
+        <div
+          id="site-drawer"
+          className={`fixed inset-y-0 left-0 w-[88%] max-w-sm h-screen bg-nomad-paper z-[150] transform transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] flex flex-col shadow-2xl ${mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'}`}
           aria-hidden={!mobileMenuOpen}
         >
-          <div className="p-8 border-b border-gray-200 mt-10 flex items-center justify-between gap-4">
-             <Logo className="h-14 w-auto" fill="#3B261B" />
-             <button
-               type="button"
-               onClick={() => setMobileMenuOpen(false)}
-               className="p-2 rounded-full hover:bg-white text-nomad-black"
-               aria-label="Close menu"
-             >
-               <X size={22} />
-             </button>
+          <div className="p-6 border-b border-gray-200 mt-10 flex items-center justify-between gap-4">
+            <Logo className="h-14 w-auto" fill="#3B261B" />
+            <button type="button" onClick={() => setMobileMenuOpen(false)} className="p-2 rounded-full hover:bg-white text-nomad-black" aria-label="Close menu">
+              <X size={22} />
+            </button>
           </div>
-          <nav className="flex-grow overflow-y-auto p-6 md:p-8 space-y-8" aria-label="Sidebar">
-             <div className="space-y-3">
-               {SIDEBAR_PRIMARY_LINKS.map((link) => {
-                 const active = isSidebarLinkActive(link.href, location.pathname, location.search);
-                 return (
-                   <Link
-                     key={link.href}
-                     to={link.href}
-                     className={`block text-lg font-serif font-bold ${active ? 'text-nomad-gold' : 'text-nomad-black'}`}
-                     onClick={() => setMobileMenuOpen(false)}
-                   >
-                     {link.label}
-                   </Link>
-                 );
-               })}
-             </div>
-             {SIDEBAR_SECTIONS.map((section) => (
-               <div key={section.title}>
-                 <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-nomad-gold mb-3">{section.title}</p>
-                 <div className="space-y-1">
-                   {section.links.map((link) => {
-                     const active = isSidebarLinkActive(link.href, location.pathname, location.search);
-                     return (
-                       <Link
-                         key={link.href}
-                         to={link.href}
-                         className={`block rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors ${active ? 'bg-nomad-black text-white' : 'text-nomad-black hover:bg-white hover:text-nomad-gold'}`}
-                         onClick={() => setMobileMenuOpen(false)}
-                       >
-                         {link.label}
-                       </Link>
-                     );
-                   })}
-                 </div>
-               </div>
-             ))}
+          <nav className="flex-grow overflow-y-auto p-6 space-y-2" aria-label="Mobile">
+            <Link to="/" className={`block rounded-xl px-3 py-3 text-lg font-serif font-bold ${location.pathname === '/' ? 'text-nomad-gold' : 'text-nomad-black'}`} onClick={closeMenus}>
+              Home
+            </Link>
+            {navItems.map((item) => {
+              const hasMenu = Boolean(item.groups && item.groups.length);
+              const expanded = openDrawerSection === item.label;
+              const active = isNavHrefActive(item.href, location.pathname, location.search);
+              if (!hasMenu) {
+                return (
+                  <Link
+                    key={item.label}
+                    to={item.href}
+                    className={`block rounded-xl px-3 py-3 text-lg font-serif font-bold ${active ? 'text-nomad-gold' : 'text-nomad-black'}`}
+                    onClick={closeMenus}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              }
+              return (
+                <div key={item.label} className="rounded-xl">
+                  <div className="flex items-center">
+                    <Link to={item.href} className={`flex-1 px-3 py-3 text-lg font-serif font-bold ${active ? 'text-nomad-gold' : 'text-nomad-black'}`} onClick={closeMenus}>
+                      {item.label}
+                    </Link>
+                    <button
+                      type="button"
+                      className="min-h-11 min-w-11 inline-flex items-center justify-center text-nomad-black"
+                      aria-expanded={expanded}
+                      aria-label={`${expanded ? 'Collapse' : 'Expand'} ${item.label}`}
+                      onClick={() => setOpenDrawerSection(expanded ? null : item.label)}
+                    >
+                      <ChevronDown size={18} className={`transition-transform ${expanded ? 'rotate-180' : ''}`} />
+                    </button>
+                  </div>
+                  {expanded && item.groups && (
+                    <div className="pb-3 pl-3 space-y-4">
+                      {item.groups.map((group) => (
+                        <div key={group.title}>
+                          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-nomad-gold mb-2 px-3">{group.title}</p>
+                          {group.links.map((link) => (
+                            <Link
+                              key={link.href + link.label}
+                              to={link.href}
+                              className="block rounded-xl px-3 py-2 text-sm font-semibold text-nomad-black hover:bg-white hover:text-nomad-gold"
+                              onClick={closeMenus}
+                            >
+                              {link.label}
+                            </Link>
+                          ))}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+            <Link to="/book-showroom-demo" className="mt-4 inline-flex items-center justify-center w-full px-4 py-3 rounded-full bg-nomad-black text-white text-xs font-bold uppercase tracking-widest" onClick={closeMenus}>
+              Book a demo
+            </Link>
           </nav>
-          <div className="p-8 bg-nomad-gray border-t border-gray-200 space-y-4">
-             <a href="tel:+923104811011" className="flex items-center space-x-3 text-sm font-bold uppercase tracking-wider text-gray-600 hover:text-nomad-black">
-               <Phone size={18} /> <span>Call {displayPhone}</span>
-             </a>
-             <a href={`https://wa.me/${waPhone}`} target="_blank" rel="noreferrer" className="flex items-center space-x-3 text-sm font-bold uppercase tracking-wider text-gray-600 hover:text-nomad-black">
-               <MessageCircle size={18} /> <span>WhatsApp</span>
-             </a>
-             <Link 
-               to={currentUser ? (currentUser.role === 'admin' ? '/admin' : '/profile') : '/login'} 
-               className="block text-xs font-bold uppercase tracking-widest text-nomad-black" 
-               onClick={() => setMobileMenuOpen(false)}
-             >
-               {currentUser ? (currentUser.role === 'admin' ? 'Dashboard' : 'My Account') : 'Sign In'}
-             </Link>
+          <div className="p-6 bg-nomad-gray border-t border-gray-200 space-y-4">
+            <a href="tel:+923104811011" className="flex items-center space-x-3 text-sm font-bold uppercase tracking-wider text-gray-600 hover:text-nomad-black">
+              <Phone size={18} /> <span>Call {displayPhone}</span>
+            </a>
+            <a href={`https://wa.me/${waPhone}`} target="_blank" rel="noreferrer" className="flex items-center space-x-3 text-sm font-bold uppercase tracking-wider text-gray-600 hover:text-nomad-black">
+              <MessageCircle size={18} /> <span>WhatsApp</span>
+            </a>
+            <Link
+              to={currentUser ? (currentUser.role === 'admin' ? '/admin' : '/profile') : '/login'}
+              className="block text-xs font-bold uppercase tracking-widest text-nomad-black"
+              onClick={closeMenus}
+            >
+              {currentUser ? (currentUser.role === 'admin' ? 'Dashboard' : 'My Account') : 'Sign In'}
+            </Link>
           </div>
         </div>
-        
-        {/* Mobile Menu Backdrop */}
-        {mobileMenuOpen && (
-            <div className="fixed inset-0 bg-black/50 z-[140] backdrop-blur-sm" onClick={() => setMobileMenuOpen(false)}></div>
-        )}
+
+        {mobileMenuOpen && <div className="fixed inset-0 bg-black/50 z-[140] backdrop-blur-sm" onClick={() => setMobileMenuOpen(false)}></div>}
       </header>
     </>
   );

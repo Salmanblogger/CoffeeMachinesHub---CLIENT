@@ -4,13 +4,44 @@
 
 | Tile | File | Source | Licence |
 | --- | --- | --- | --- |
-| Machines | machines.jpg | Site image `public/images/hero-machines.jpg` (commercial espresso machine and grinder) | Owned by Coffee Machines Hub |
-| Grinders | grinders.jpg | Site image `public/images/commercial-grinder.jpg` | Owned by Coffee Machines Hub |
-| Blenders | blenders.jpg | The Blenders category image uploaded in Admin (Supabase storage `categories/1772961716128_IMG_1734.jpeg`), a Blendtec commercial blender | Uploaded by Coffee Machines Hub; manufacturer logo is on the product itself |
-| Accessories | accessories.jpg | Site image `public/images/cafe-equipment-bar.jpg` (espresso machine, grinder and barista equipment) | Owned by Coffee Machines Hub |
+| Machines | machines-product.webp | Catalogue photo `public/images/products/nuova-simonelli-appia-life-black-front.jpg` (Nuova Simonelli Appia Life) | Official product photo supplied by Coffee Machines Hub |
+| Grinders | grinders-product.webp | Catalogue photo `public/images/products/mazzer-83mm-on-demand.jpg` (Mazzer 83mm on-demand grinder), cropped to the grinder | Studio catalog photo supplied by Coffee Machines Hub |
+| Blenders | blenders-product.webp | Existing site photo `public/images/categories/blenders.jpg` (Blendtec commercial blender). No blender listing photo exists under `public/images/products/`; every blender product currently uses a placeholder. | Uploaded by Coffee Machines Hub; manufacturer logo is on the product itself |
+| Accessories | accessories-product.webp | Catalogue photo `public/images/products/stainless-steel-milk-pitcher.jpg` | Studio catalog photo supplied by Coffee Machines Hub |
 | Pre-Owned | pre-owned.jpg | Site product photo `public/images/products/sanremo-cafe-racer-3-group.jpg` | Owned by Coffee Machines Hub |
 
-No third-party stock photos were downloaded for these tiles. The previous Machines tile used the Unsplash photo `photo-1517686469429-8bdb88b9f907` (hands kneading dough), which has been removed from the site.
+The earlier Machines, Grinders and Accessories tiles used studio scene images (`hero-machines.jpg`, `commercial-grinder.jpg`, `cafe-equipment-bar.jpg`). Those files remain in place for other pages. No third-party stock photos were downloaded for these tiles. The previous Machines tile used the Unsplash photo `photo-1517686469429-8bdb88b9f907` (hands kneading dough), which has been removed from the site.
+
+## Homepage brand logos (`public/images/brands/`)
+
+Official brand marks, self-hosted. Transparent padding was trimmed for alignment. Artwork was not redrawn.
+
+| Brand | File | Source |
+| --- | --- | --- |
+| La Marzocco | la-marzocco.svg | Official header logo SVG from lamarzocco.com |
+| Nuova Simonelli | nuova-simonelli.svg | Official logo from nuovasimonelli.com |
+| Rancilio | rancilio.png | Official Rancilio logo PNG from ranciliogroup.com |
+| La Cimbali | la-cimbali.png | Wikimedia Commons `Lacimbali logo 2048x708.png`, credited to cimbali.com. The logo on cimbali.com itself is only 154×37. |
+| Faema | faema.svg | Official logo SVG from media.faema.com. The current official mark is a light wordmark, so it is shown on a dark tile. |
+| Casadio | casadio.png | Official black logo from casadio.com |
+| Victoria Arduino | victoria-arduino.svg | Official header logo SVG from victoriaarduino.com |
+| Synesso | synesso.svg | Official header logo SVG from synesso.com |
+| Carimali | carimali.svg | Official logo SVG from carimali.com |
+| La Spaziale | la-spaziale.png | Official logo PNG from laspaziale.com |
+| Sanremo | sanremo.png | Official black logo from sanremomachines.com |
+| Wega | wega.svg | Official logo SVG from wega.it |
+| Mahlkönig | mahlkonig.png | Official logo PNG from mahlkoenig.com |
+| Fiorenzato | fiorenzato.png | Official colour logo PNG from fiorenzato.com |
+| PUQpress | puqpress.png | Official logo PNG from puq.coffee |
+
+Wega and Synesso are shown because they are in the approved brand set. The current catalogue has no Wega or Synesso listings, so those logos link to shop search.
+
+## Homepage buying-guide cards (`public/images/guides/`)
+
+| Card | File | Source |
+| --- | --- | --- |
+| Commercial coffee machines for cafés & restaurants | buying-guide-machine.webp | Catalogue photo `public/images/products/la-marzocco-gb5-x-av-2-group.jpg` |
+| Automatic coffee grinders & barista equipment | buying-guide-grinder.webp | Catalogue photo `public/images/products/fiorenzato-f64e.jpg`, cropped to the grinder |
 
 ## Commercial machine product photos (`public/images/products/`)
 

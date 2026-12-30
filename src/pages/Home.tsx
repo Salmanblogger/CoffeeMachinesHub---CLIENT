@@ -11,8 +11,6 @@ import { useStore } from '../context/StoreContext';
 import { ArrowRight, Search, Quote } from 'lucide-react';
 import { Product } from '../types';
 import { useSeo, DEFAULT_TITLE, DEFAULT_DESCRIPTION, whatsAppUrl } from '../utils/seo';
-import { DEFAULT_BLOG_POSTS } from '../data/defaultBlogs';
-import { isPlaceholderBlogPost } from '../data/blogFilters';
 import { isQuoteProduct } from '../data/defaultProducts';
 import { productImageAlt } from '../data/productContent';
 import { BEST_SELLER_IDS, ESSENTIALS_IDS, productsByIds } from '../data/homeCatalog';
@@ -30,7 +28,7 @@ const Home: React.FC = () => {
     }
   }, [location.hash, location.key]);
   const navigate = useNavigate();
-  const { products, siteContent, testimonials, categories, dataLoading } = useStore();
+  const { products, siteContent, testimonials, categories, dataLoading, publishedBlogPosts } = useStore();
 
   useSeo({ title: DEFAULT_TITLE, description: DEFAULT_DESCRIPTION, path: '/' });
 
@@ -65,9 +63,13 @@ const Home: React.FC = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-
-;
-
+  const latestGuides = [...publishedBlogPosts]
+    .sort((a, b) => {
+      const aTime = Date.parse(a.isoDate || a.dateModified || a.date) || 0;
+      const bTime = Date.parse(b.isoDate || b.dateModified || b.date) || 0;
+      return bTime - aTime;
+    })
+    .slice(0, 4);
   const trendingTerms = siteContent.home.trendingTags || ['Espresso Machines', 'Commercial', 'Grinders', 'Accessories'];
   const marqueeText = siteContent.home.marqueeText || "Commercial Coffee Machines • Commercial Espresso Machines • Automatic Coffee Grinders • Barista Equipment • Technical Support Across Pakistan";
   const contactWhatsApp = whatsAppUrl(siteContent.contact?.phone, "Hi, I'm looking for a coffee machine. Can you help me choose?");
@@ -340,14 +342,40 @@ const Home: React.FC = () => {
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 mb-14">
                 <div>
-                  <h3 className="text-xl md:text-2xl font-serif font-bold text-nomad-black mb-3">Commercial coffee machines for cafés &amp; restaurants</h3>
+                  <Link to="/commercial-coffee-machine-prices-pakistan" className="relative block overflow-hidden rounded-[1.75rem] bg-nomad-cream aspect-[4/3] mb-5">
+                    <img
+                      src="/images/guides/buying-guide-machine.webp"
+                      alt="La Marzocco GB5 X AV 2-group commercial espresso machine"
+                      width={792}
+                      height={524}
+                      className="absolute inset-0 w-full h-full object-contain object-center px-6 pt-6 pb-20"
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-nomad-black/90 via-nomad-black/35 to-transparent"></div>
+                    <h3 className="absolute inset-x-0 bottom-0 p-5 md:p-6 text-xl md:text-2xl font-serif font-bold text-white leading-snug drop-shadow-lg">
+                      Commercial coffee machines for cafés &amp; restaurants
+                    </h3>
+                  </Link>
                   <p className="text-gray-600 leading-relaxed mb-4">
                     Single, double and three-group commercial espresso machines from La Marzocco, Nuova Simonelli, Victoria Arduino, Faema, Sanremo and Rancilio, with Mahlkönig and Fiorenzato grinders and PUQpress tamping.
                   </p>
                   <Link to="/commercial-coffee-machine-prices-pakistan" className="text-xs font-bold uppercase tracking-widest text-nomad-gold border-b border-nomad-gold/40 pb-1">2026 commercial coffee machine prices</Link>
                 </div>
                 <div>
-                  <h3 className="text-xl md:text-2xl font-serif font-bold text-nomad-black mb-3">Automatic coffee grinders &amp; barista equipment</h3>
+                  <Link to="/commercial-coffee-grinders-pakistan" className="relative block overflow-hidden rounded-[1.75rem] bg-nomad-cream aspect-[4/3] mb-5">
+                    <img
+                      src="/images/guides/buying-guide-grinder.webp"
+                      alt="Fiorenzato F64E on-demand commercial coffee grinder"
+                      width={600}
+                      height={693}
+                      className="absolute inset-0 w-full h-full object-contain object-center px-6 pt-6 pb-20"
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-nomad-black/90 via-nomad-black/35 to-transparent"></div>
+                    <h3 className="absolute inset-x-0 bottom-0 p-5 md:p-6 text-xl md:text-2xl font-serif font-bold text-white leading-snug drop-shadow-lg">
+                      Automatic coffee grinders &amp; barista equipment
+                    </h3>
+                  </Link>
                   <p className="text-gray-600 leading-relaxed mb-4">
                     Commercial automatic coffee grinders from Mahlkönig and Fiorenzato, PUQpress automatic tampers and barista tools, plus installation, descaling and repair support in Lahore and Islamabad.
                   </p>
@@ -355,12 +383,28 @@ const Home: React.FC = () => {
                 </div>
               </div>
               <div className="border-t border-nomad-black/10 pt-10">
-                <h3 className="text-sm font-bold uppercase tracking-[0.2em] text-nomad-black/60 mb-5">Latest coffee machine guides</h3>
-                <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-3">
-                  {DEFAULT_BLOG_POSTS.filter(p => !isPlaceholderBlogPost(p)).map(p => (
-                    <li key={p.id}><Link to={'/blogs/' + p.id} className="text-nomad-black hover:text-nomad-gold transition-colors font-serif text-lg">{p.title}</Link></li>
+                <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-6">
+                  <h3 className="text-sm font-bold uppercase tracking-[0.2em] text-nomad-black/60">Latest coffee machine guides</h3>
+                  <Link to="/blogs" className="text-xs font-bold uppercase tracking-widest text-nomad-gold border-b border-nomad-gold/40 pb-1 self-start sm:self-auto">View all guides</Link>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
+                  {latestGuides.map(post => (
+                    <Link key={post.id} to={'/blogs/' + post.id} className="group block">
+                      <div className="overflow-hidden rounded-2xl bg-nomad-cream aspect-[4/3] mb-3">
+                        <img
+                          src={post.image}
+                          alt={post.title}
+                          width={640}
+                          height={480}
+                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                          loading="lazy"
+                        />
+                      </div>
+                      <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-nomad-gold mb-2">{post.date}</p>
+                      <h4 className="font-serif text-lg text-nomad-black leading-snug group-hover:text-nomad-gold transition-colors line-clamp-3">{post.title}</h4>
+                    </Link>
                   ))}
-                </ul>
+                </div>
                 <p className="mt-8 text-gray-600">
                   Need a coffee machine repair, installation or barista training? See our <Link to="/services" className="text-nomad-gold underline">services</Link>, <Link to="/espresso-machine-repair-lahore" className="text-nomad-gold underline">Lahore repair</Link>, <Link to="/espresso-machine-repair-islamabad" className="text-nomad-gold underline">Islamabad repair</Link>, <Link to="/cafe-setup-bundles-pakistan" className="text-nomad-gold underline">café setup bundles</Link>, <Link to="/office-coffee-machines-pakistan" className="text-nomad-gold underline">office coffee machines</Link>, <Link to="/coffee-academy-pakistan" className="text-nomad-gold underline">Coffee Academy Pakistan</Link>, <Link to="/cafe-setup-matcher" className="text-nomad-gold underline">café setup matcher</Link>, <Link to="/cafe-roi-calculator" className="text-nomad-gold underline">ROI calculator</Link> or <Link to="/book-showroom-demo" className="text-nomad-gold underline">book a showroom demo</Link>, or message us on <a href={contactWhatsApp} target="_blank" rel="noreferrer" className="text-nomad-gold underline">WhatsApp +923104811011</a>.
                 </p>

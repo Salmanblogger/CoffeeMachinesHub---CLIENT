@@ -15,11 +15,12 @@ const CategoryCard: React.FC<CategoryCardProps> = ({ title, video }) => {
   const [imageLoaded, setImageLoaded] = useState(false);
   const tile = categoryTile(title);
   const [imgSrc, setImgSrc] = useState(tile.image);
+  const contain = tile.fit === 'contain';
 
   return (
     <Link 
       to={title ? categoryPath(title) : '/shop'} 
-      className="block relative overflow-hidden aspect-[4/5] md:aspect-[3/4] group rounded-[2.5rem] shadow-2xl bg-nomad-gray isolate group-hover:shadow-nomad-gold/10 transition-all duration-500"
+      className={`block relative overflow-hidden aspect-[4/5] md:aspect-[3/4] group rounded-[2.5rem] shadow-2xl isolate group-hover:shadow-nomad-gold/10 transition-all duration-500 ${contain ? 'bg-nomad-cream' : 'bg-nomad-gray'}`}
       onMouseEnter={() => videoRef.current?.play().catch(() => {})}
       onMouseLeave={() => {
         if (videoRef.current) {
@@ -28,16 +29,16 @@ const CategoryCard: React.FC<CategoryCardProps> = ({ title, video }) => {
         }
       }}
     >
-      <div className="absolute inset-0 z-0 transition-transform duration-[1.5s] ease-out group-hover:scale-110">
+      <div className={`absolute inset-0 z-0 ${contain ? '' : 'transition-transform duration-[1.5s] ease-out group-hover:scale-110'}`}>
          <img 
             src={imgSrc} 
             alt={tile.alt} 
             onLoad={() => setImageLoaded(true)}
             onError={() => setImgSrc('/images/placeholders/machines.svg')}
-            className={`w-full h-full object-cover transition-opacity duration-1000 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
+            className={`w-full h-full transition-opacity duration-1000 ${imageLoaded ? 'opacity-100' : 'opacity-0'} ${contain ? 'object-contain object-center px-5 pt-6 pb-28 md:px-7 md:pt-8 md:pb-32' : 'object-cover'}`}
             loading="lazy"
          />
-         <div className="absolute inset-0 bg-gradient-to-t from-nomad-black/95 via-nomad-black/30 to-transparent opacity-90 group-hover:opacity-60 transition-opacity duration-700"></div>
+         <div className={`absolute inset-0 bg-gradient-to-t from-nomad-black/95 via-nomad-black/35 to-transparent transition-opacity duration-700 ${contain ? 'opacity-95 group-hover:opacity-80' : 'opacity-90 group-hover:opacity-60'}`}></div>
       </div>
 
       {isPlayableVideo(video) && (

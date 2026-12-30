@@ -1,19 +1,12 @@
-
 import React from 'react';
-import { useStore } from '../context/StoreContext';
-import { BRAND_LOGOS } from '../constants';
+import { Link } from 'react-router-dom';
+import { SUPPLIED_BRANDS } from '../constants';
 
 const FeaturesBanner: React.FC = () => {
-  const { siteContent } = useStore();
-  
-  const commercialBrands = siteContent.home?.brands && siteContent.home.brands.length > 0 
-    ? siteContent.home.brands 
-    : BRAND_LOGOS;
-
   return (
     <div className="w-full bg-nomad-paper rounded-b-[3rem] md:rounded-b-[5rem] relative z-10 pt-24 pb-32 shadow-[0_20px_60px_rgba(0,0,0,0.15)]">
       
-      {/* Brands Section: commercial brands, shown as crawlable text */}
+      {/* Brands Section: official logos, self-hosted */}
       <div className="mb-20 container mx-auto px-6 max-w-6xl">
           <div className="text-center mb-12">
               <h2 className="text-[10px] font-bold uppercase tracking-[0.3em] text-nomad-black/40">Commercial Coffee Machine Brands We Supply</h2>
@@ -21,10 +14,25 @@ const FeaturesBanner: React.FC = () => {
 
           <div className="grid grid-cols-1 gap-12">
               <section aria-labelledby="commercial-brands" className="text-center">
-                  <h3 id="commercial-brands" className="text-xs font-bold uppercase tracking-[0.25em] text-nomad-gold mb-6">Commercial Brands</h3>
-                  <ul className="flex flex-wrap justify-center gap-x-8 gap-y-3 md:gap-x-12">
-                      {commercialBrands.map((brand, i) => (
-                          <li key={'c' + i} className="text-xl md:text-3xl font-serif font-bold text-nomad-black/30 uppercase tracking-wider">{brand}</li>
+                  <h3 id="commercial-brands" className="text-xs font-bold uppercase tracking-[0.25em] text-nomad-gold mb-8">Commercial Brands</h3>
+                  <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-4 gap-y-8 md:gap-x-8 md:gap-y-10 items-center justify-items-center">
+                      {SUPPLIED_BRANDS.map(brand => (
+                          <li key={brand.name} className="w-full flex items-center justify-center">
+                              <Link
+                                to={brand.href}
+                                className={`flex h-14 md:h-16 w-full max-w-[11rem] items-center justify-center rounded-2xl px-3 transition-opacity duration-300 hover:opacity-100 ${brand.darkTile ? 'bg-nomad-black' : 'opacity-90'}`}
+                                aria-label={`${brand.name} logo`}
+                              >
+                                  <img
+                                    src={brand.logo}
+                                    alt={`${brand.name} logo`}
+                                    width={180}
+                                    height={56}
+                                    className="max-h-10 md:max-h-12 w-auto max-w-full object-contain"
+                                    loading="lazy"
+                                  />
+                              </Link>
+                          </li>
                       ))}
                   </ul>
               </section>

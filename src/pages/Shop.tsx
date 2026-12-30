@@ -78,7 +78,8 @@ const Shop: React.FC = () => {
         const matchesTitle = product.title.toLowerCase().includes(query);
         const matchesDesc = product.description?.toLowerCase().includes(query);
         const matchesTags = product.tags?.some(tag => tag.toLowerCase().includes(query));
-        if (!matchesTitle && !matchesDesc && !matchesTags) return false;
+        const matchesBrand = product.brand?.toLowerCase().includes(query);
+        if (!matchesTitle && !matchesDesc && !matchesTags && !matchesBrand) return false;
     }
 
     // 2. Collection ID Path

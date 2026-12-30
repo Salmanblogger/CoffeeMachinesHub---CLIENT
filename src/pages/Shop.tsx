@@ -11,6 +11,8 @@ import { SHOP_CATEGORIES, categoryBySlug, categoryByName, categoryPath, category
 import { SHOP_CATEGORY_LINKS, isSidebarLinkActive } from '../data/sidebarNav';
 import { whatsAppUrl } from '../utils/seo';
 import CommercialBuyerGuides from '../components/guides/CommercialBuyerGuides';
+import Breadcrumbs from '../components/Breadcrumbs';
+import { isHiddenStorefrontSubcategory, isHomeOrDomesticProduct } from '../data/storefrontNav';
 
 type SortOption = 'featured' | 'newest' | 'price-low' | 'price-high';
 
@@ -30,7 +32,7 @@ const Shop: React.FC = () => {
   // /shop?category=X still works and redirects there.
   const legacyCategoryParam = searchParams.get('category');
   const subcategoryParam = searchParams.get('subcategory');
-  const retiredSubcategory = /^(drinkware|serveware|cups|mugs)$/i.test(subcategoryParam || '');
+  const retiredSubcategory = isHiddenStorefrontSubcategory(subcategoryParam || '');
   const searchParam = searchParams.get('search');
   const knownCategory = slug ? categoryBySlug(slug) : null;
   const adminCategory = slug && !knownCategory ? categories.find(c => categorySlug(c.title) === slug) : undefined;
@@ -51,7 +53,7 @@ const Shop: React.FC = () => {
     // Sub-type and search views point at the main category / shop URL to avoid duplicates.
     path: alias ? '/category/' + alias : categoryPagePath,
     noindex: !!searchParam || unknownCategory,
-    jsonLd: breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Shop', path: '/shop' }, ...(activeCategory ? [{ name: activeCategory.name, path: categoryPagePath }] : [])]),
+    jsonLd: breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Shop', path: '/shop' }, ...(activeCategory ? [{ name: knownCategory?.h1 || activeCategory.name, path: categoryPagePath }] : [])]),
   });
 
   // Close drawers on resize or route change
@@ -72,6 +74,7 @@ const Shop: React.FC = () => {
 
   // --- Filtering Logic ---
   let filteredProducts = products.filter(product => {
+    if (isHomeOrDomesticProduct(product)) return false;
     // 1. Search Filter
     if (searchParam) {
         const query = searchParam.toLowerCase();
@@ -147,8 +150,11 @@ const Shop: React.FC = () => {
   if (alias) {
     return <Navigate to={'/category/' + alias + (location.search || '')} replace />;
   }
-  // Old Drinkware / Serveware filters are retired; send crawlers and visitors to Accessories.
+  // Home, domestic and retired filters are not sold; send visitors to the matching commercial category.
   if (retiredSubcategory) {
+    const label = (subcategoryParam || '').toLowerCase();
+    if (label.includes('grind')) return <Navigate to="/category/grinders" replace />;
+    if (label.includes('blend')) return <Navigate to="/category/blenders" replace />;
     return <Navigate to="/category/accessories" replace />;
   }
   if (rawSlug && slug && rawSlug !== slug && activeCategory) {
@@ -182,6 +188,10 @@ const Shop: React.FC = () => {
         </div>
 
         <div className="container mx-auto px-6 md:px-12 text-center md:text-left relative z-10">
+           <Breadcrumbs
+             tone="dark"
+             items={[{ name: 'Home', path: '/' }, { name: 'Shop', path: '/shop' }, ...(activeCategory ? [{ name: knownCategory?.h1 || activeCategory.name, path: categoryPagePath }] : [])]}
+           />
            <h1 className="font-serif font-medium mb-4 md:mb-6">
              <span className="block font-sans text-nomad-gold text-xs font-bold tracking-[0.3em] uppercase mb-4 md:mb-6 animate-slide-up">{categoryParam ? categoryParam : 'Buy Coffee Machines in Pakistan'}</span>
              <span className="block text-4xl md:text-6xl lg:text-7xl animate-slide-up leading-none" style={{ animationDelay: '0.1s' }}>{getPageTitle()}</span>

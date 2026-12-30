@@ -18,6 +18,7 @@ import {
   PHONE, BRANCHES, OFFER_TEXT,
 } from '../data/productContent';
 import { categoryByName, categoryPath } from '../data/categories';
+import { isHomeOrDomesticProduct } from '../data/storefrontNav';
 
 type DetailTab = 'overview' | 'price';
 
@@ -102,6 +103,10 @@ const ProductDetail = () => {
         </div>
       </div>
     );
+  }
+
+  if (product && isHomeOrDomesticProduct(product)) {
+    return <Navigate to="/shop" replace />;
   }
 
   if (!product) {

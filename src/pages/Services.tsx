@@ -4,6 +4,9 @@ import { Link } from 'react-router-dom';
 import { useSeo, breadcrumbLd, faqLd } from '../utils/seo';
 import { SEO_ROUTES } from '../data/seoRoutes';
 import { PHONE_DISPLAY, HOURS } from '../data/phase1Pages';
+import Breadcrumbs from '../components/Breadcrumbs';
+import { MessageCircle, Phone } from 'lucide-react';
+import { whatsAppUrl } from '../utils/seo';
 import CommercialBuyerGuides from '../components/guides/CommercialBuyerGuides';
 import { AMC_SECTION, AMC_FAQS } from '../data/growthPages';
 
@@ -50,9 +53,18 @@ const Services: React.FC = () => {
     <div className="animate-fade-in bg-nomad-paper min-h-screen">
       <div className="bg-nomad-black text-white pt-32 pb-16 md:pt-40">
         <div className="container mx-auto px-6 md:px-12 max-w-5xl">
+          <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Services', path: '/services' }]} tone="dark" />
           <p className="font-sans text-nomad-gold text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase mb-4">Lahore and Islamabad service hub</p>
           <h1 className="font-serif font-bold text-4xl md:text-6xl leading-[0.95] mb-6">{SEO_ROUTES.services.h1}</h1>
           <p className="text-white/80 text-base md:text-xl max-w-3xl leading-relaxed">{SEO_ROUTES.services.intro}</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href={whatsAppUrl('+923104811011', 'Hello Coffee Machines Hub, I need commercial coffee machine service or installation.')} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-green-600 hover:bg-green-500 text-white px-6 py-3 rounded-full text-xs font-bold uppercase tracking-widest">
+              <MessageCircle size={16} /> WhatsApp service
+            </a>
+            <a href="tel:+923104811011" className="inline-flex items-center gap-2 border border-white/30 px-6 py-3 rounded-full text-xs font-bold uppercase tracking-widest hover:border-nomad-gold">
+              <Phone size={16} /> Call {PHONE_DISPLAY}
+            </a>
+          </div>
         </div>
       </div>
 
@@ -69,7 +81,7 @@ const Services: React.FC = () => {
         <section>
           <h2 className="text-3xl font-serif font-bold text-nomad-black mb-4">Repair, maintenance and installation</h2>
           <p className="text-gray-600 leading-relaxed mb-4">Coffee Machines Hub services commercial espresso machines for cafés, restaurants, hotels and offices. Work includes preventive maintenance, descaling, calibration, spare parts and installation. Free delivery and installation apply in Lahore and Islamabad. Delivery and installation charges apply for other cities across Pakistan.</p>
-          <p className="text-gray-600 leading-relaxed">Read the <Link to="/blogs/espresso-machine-descaling-pakistan" className="text-nomad-gold underline">descaling and servicing guide</Link>, then book a technician on WhatsApp {PHONE_DISPLAY}.</p>
+          <p className="text-gray-600 leading-relaxed">Read the <Link to="/blogs/espresso-machine-descaling-pakistan" className="text-nomad-gold underline">descaling and servicing guide</Link>, then book a technician on <a href="https://wa.me/923104811011" target="_blank" rel="noopener noreferrer" className="text-nomad-gold underline">WhatsApp {PHONE_DISPLAY}</a> or <a href="tel:+923104811011" className="text-nomad-gold underline">call {PHONE_DISPLAY}</a>.</p>
         </section>
 
         <section>

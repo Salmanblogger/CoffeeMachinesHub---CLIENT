@@ -1,10 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useStore } from '../context/StoreContext';
-import { ArrowRight } from 'lucide-react';
-import { useSeo, breadcrumbLd } from '../utils/seo';
+import { ArrowRight, MessageCircle } from 'lucide-react';
+import { useSeo, breadcrumbLd, whatsAppUrl } from '../utils/seo';
 import { SEO_ROUTES } from '../data/seoRoutes';
 import { readTimeMinutes } from '../utils/readTime';
+import Breadcrumbs from '../components/Breadcrumbs';
 
 const Blogs: React.FC = () => {
   const { publishedBlogPosts: blogPosts, dataLoading } = useStore();
@@ -21,6 +22,7 @@ const Blogs: React.FC = () => {
       
       {/* Header Section */}
       <div className="pt-32 md:pt-40 pb-12 md:pb-20 container mx-auto px-6 md:px-12 max-w-7xl">
+        <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Blogs', path: '/blogs' }]} />
         <div className="text-center mb-16 md:mb-32 fade-up">
           <h1 className="font-serif font-bold mb-6 md:mb-8 text-nomad-black">
             <span className="block font-sans text-nomad-gold text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase mb-4 md:mb-6">Coffee Machine Buying Guides &amp; Café Equipment Advice for Pakistan</span>
@@ -94,6 +96,17 @@ const Blogs: React.FC = () => {
             ))}
             </div>
         )}
+
+        <div className="mt-16 md:mt-24 bg-nomad-black text-white rounded-[2rem] p-8 md:p-12 text-center">
+          <h2 className="font-serif text-3xl md:text-4xl font-bold mb-4">Need a commercial machine quote?</h2>
+          <p className="text-white/75 max-w-2xl mx-auto mb-8">Tell us your city, daily cups and shortlisted models. Coffee Machines Hub replies on WhatsApp with availability and Price on Request.</p>
+          <div className="flex flex-wrap justify-center gap-3">
+            <a href={whatsAppUrl('+923104811011', 'Hello Coffee Machines Hub, I read a buying guide and would like a commercial equipment quote.')} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-green-600 hover:bg-green-500 text-white px-8 py-4 rounded-full text-xs font-bold uppercase tracking-widest">
+              <MessageCircle size={16} /> WhatsApp a quote
+            </a>
+            <Link to="/shop" className="inline-flex items-center border border-white/30 px-8 py-4 rounded-full text-xs font-bold uppercase tracking-widest hover:border-nomad-gold">Browse equipment</Link>
+          </div>
+        </div>
       </div>
     </div>
   );

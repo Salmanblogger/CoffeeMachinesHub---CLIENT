@@ -28,7 +28,7 @@ export const INITIAL_CATEGORIES = [
   },
   {
     title: 'Grinders',
-    items: ['Automatic Coffee Grinders', 'Commercial Grinders', 'Burr Sets', 'Tampers & Dosing'],
+    items: ['Automatic Coffee Grinders', 'Commercial Grinders', 'Tampers & Dosing'],
     image: `/images/categories/grinders-product.webp`,
     video: ''
   },
@@ -40,7 +40,7 @@ export const INITIAL_CATEGORIES = [
   },
   {
     title: 'Accessories',
-    items: ['Barista Tools', 'Cleaning Supplies', 'Parts & Spares', 'Serveware'],
+    items: ['Barista Tools', 'Cleaning Supplies', 'Parts & Spares'],
     image: `/images/categories/accessories-product.webp`,
     video: ''
   },

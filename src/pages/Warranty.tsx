@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { Check } from 'lucide-react';
 import { useSeo, breadcrumbLd, faqLd } from '../utils/seo';
 import { PHASE1_PAGES, WARRANTY_FAQS, APPROVED_TERMS, PHONE_DISPLAY, HOURS, LAHORE_SHOWROOM, ISLAMABAD_SHOWROOM } from '../data/phase1Pages';
+import Breadcrumbs from '../components/Breadcrumbs';
+import { MessageCircle, Phone } from 'lucide-react';
 
 const PAGE = PHASE1_PAGES.warranty;
 
@@ -14,6 +16,7 @@ const Warranty: React.FC = () => {
     <div className="animate-fade-in bg-nomad-paper min-h-screen">
       <div className="bg-nomad-black text-white pt-32 pb-16 md:pt-40">
         <div className="container mx-auto px-6 md:px-12 max-w-5xl">
+          <Breadcrumbs items={crumbs} tone="dark" />
           <p className="font-sans text-nomad-gold text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase mb-4">Approved commercial terms</p>
           <h1 className="font-serif font-bold text-4xl md:text-6xl leading-[0.95] mb-6">{PAGE.h1}</h1>
           <p className="text-white/80 text-base md:text-xl max-w-3xl leading-relaxed">{PAGE.intro}</p>
@@ -30,7 +33,15 @@ const Warranty: React.FC = () => {
         </section>
         <section>
           <h2 className="font-serif text-3xl font-bold text-nomad-black mb-4">Showrooms</h2>
-          <p className="text-gray-600 leading-relaxed">Lahore Showroom: {LAHORE_SHOWROOM}. Islamabad Showroom: {ISLAMABAD_SHOWROOM}. {HOURS}. Phone / WhatsApp {PHONE_DISPLAY}.</p>
+          <p className="text-gray-600 leading-relaxed">Lahore Showroom: {LAHORE_SHOWROOM}. Islamabad Showroom: {ISLAMABAD_SHOWROOM}. {HOURS}.</p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a href="https://wa.me/923104811011" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-green-600 hover:bg-green-500 text-white px-6 py-3 rounded-full text-xs font-bold uppercase tracking-widest">
+              <MessageCircle size={16} /> WhatsApp {PHONE_DISPLAY}
+            </a>
+            <a href="tel:+923104811011" className="inline-flex items-center gap-2 border border-nomad-black/20 px-6 py-3 rounded-full text-xs font-bold uppercase tracking-widest hover:border-nomad-gold">
+              <Phone size={16} /> Call {PHONE_DISPLAY}
+            </a>
+          </div>
         </section>
         <section>
           <h2 className="text-2xl md:text-4xl font-serif font-bold text-nomad-black mb-6">Questions</h2>

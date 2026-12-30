@@ -65,10 +65,10 @@ const Footer: React.FC = () => {
     { label: 'Contact', href: '/contact' },
     { label: 'About', href: '/about' },
     { label: 'Blogs', href: '/blogs' },
-    { label: 'Shipping Policy', href: '/contact' },
-    { label: 'Returns & Exchange', href: '/contact' },
-    { label: 'Privacy Policy', href: '/contact' },
-    { label: 'Terms of Service', href: '/contact' },
+    { label: 'Shipping Policy', href: '/shipping-policy' },
+    { label: 'Returns & Exchange', href: '/returns-exchange' },
+    { label: 'Privacy Policy', href: '/privacy-policy' },
+    { label: 'Terms of Service', href: '/terms-of-service' },
   ];
 
   return (
@@ -88,7 +88,10 @@ const Footer: React.FC = () => {
               <br />
               Open daily 11 AM – 11 PM
               <br />
-              Phone / WhatsApp: +92 310 4811011
+              Phone / WhatsApp:{' '}
+              <a href="tel:+923104811011" className="text-nomad-gold hover:text-white">+92 310 4811011</a>
+              {' · '}
+              <a href="https://wa.me/923104811011" target="_blank" rel="noopener noreferrer" className="text-nomad-gold hover:text-white">WhatsApp</a>
               <br />
               Email:{' '}
               <a href="mailto:coffeemachineshub@gmail.com" className="text-nomad-gold hover:text-white">

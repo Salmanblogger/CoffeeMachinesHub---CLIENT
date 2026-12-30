@@ -6,6 +6,7 @@ import { useStore } from '../context/StoreContext';
 import { useToast } from '../context/ToastContext';
 import { useSeo, breadcrumbLd, faqLd, whatsAppUrl } from '../utils/seo';
 import { SEO_ROUTES } from '../data/seoRoutes';
+import Breadcrumbs from '../components/Breadcrumbs';
 
 const Contact: React.FC = () => {
   const { siteContent, addMessage } = useStore();
@@ -57,6 +58,7 @@ const Contact: React.FC = () => {
       
       {/* 1. HERO HEADER */}
       <div className="pt-32 md:pt-40 pb-12 md:pb-20 container mx-auto px-6 md:px-12 max-w-7xl">
+        <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }]} />
         <div className="text-center mb-16 md:mb-32 fade-up">
             <p className="font-sans text-nomad-gold text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase mb-4 md:mb-6">Coffee Machine Showrooms in Lahore & Islamabad</p>
             <h1 className="font-serif font-bold mb-6 md:mb-8 text-nomad-black text-4xl md:text-6xl lg:text-7xl leading-[0.95]">Contact Our Coffee Machine Showrooms in Lahore &amp; Islamabad</h1>

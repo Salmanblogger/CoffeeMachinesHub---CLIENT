@@ -137,6 +137,24 @@
       ],
       "destination": "/category/accessories",
       "permanent": true
+    },
+    {
+      "source": "/category/grinders",
+      "has": [{ "type": "query", "key": "subcategory", "value": "Domestic Grinders" }],
+      "destination": "/category/grinders",
+      "permanent": true
+    },
+    {
+      "source": "/category/blenders",
+      "has": [{ "type": "query", "key": "subcategory", "value": "Personal Blenders" }],
+      "destination": "/category/blenders",
+      "permanent": true
+    },
+    {
+      "source": "/category/accessories",
+      "has": [{ "type": "query", "key": "subcategory", "value": "Drinkware" }],
+      "destination": "/category/accessories",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -1155,6 +1173,22 @@
     {
       "source": "/warranty",
       "destination": "/warranty.html"
+    },
+    {
+      "source": "/shipping-policy",
+      "destination": "/shipping-policy.html"
+    },
+    {
+      "source": "/returns-exchange",
+      "destination": "/returns-exchange.html"
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/privacy-policy.html"
+    },
+    {
+      "source": "/terms-of-service",
+      "destination": "/terms-of-service.html"
     },
     {
       "source": "/cafe-setup-packages",

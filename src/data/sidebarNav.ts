@@ -11,11 +11,11 @@ export interface SidebarSection {
 }
 
 const CATEGORY_LABELS: Record<string, string> = {
-  'commercial-coffee-machines': 'Commercial Espresso Machines',
-  grinders: 'Commercial Grinders',
-  blenders: 'Commercial Blenders',
-  accessories: 'Barista Tools & Accessories',
-  'pre-owned': 'Pre-Owned Machines',
+  'commercial-coffee-machines': 'Commercial Coffee Machines',
+  grinders: 'Grinders',
+  blenders: 'Blenders',
+  accessories: 'Accessories',
+  'pre-owned': 'Pre-Owned',
 };
 
 export const SHOP_CATEGORY_LINKS: SidebarLink[] = [
@@ -42,15 +42,15 @@ export const SIDEBAR_SECTIONS: SidebarSection[] = [
       { label: 'Turnkey Café Packages', href: '/cafe-setup-packages' },
       { label: 'Café Setup Bundles', href: '/cafe-setup-bundles-pakistan' },
       { label: 'Office Coffee Machines', href: '/office-coffee-machines-pakistan' },
-      { label: 'Book Showroom Demo', href: '/book-showroom-demo' },
+      { label: 'Book a Demo', href: '/book-showroom-demo' },
     ],
   },
   {
     title: 'Service & Showrooms',
     links: [
-      { label: 'Services Hub', href: '/services' },
+      { label: 'Services', href: '/services' },
       { label: 'Coffee Academy Pakistan', href: '/coffee-academy-pakistan' },
-      { label: 'Book a Technician', href: '/coffee-machine-service-booking' },
+      { label: 'Service booking', href: '/coffee-machine-service-booking' },
       { label: 'Lahore Repair', href: '/espresso-machine-repair-lahore' },
       { label: 'Islamabad Repair', href: '/espresso-machine-repair-islamabad' },
       { label: 'Karachi Commercial', href: '/commercial-coffee-machines-karachi' },
@@ -61,6 +61,9 @@ export const SIDEBAR_SECTIONS: SidebarSection[] = [
 
 export const SIDEBAR_PRIMARY_LINKS: SidebarLink[] = [
   { label: 'Home', href: '/' },
+  { label: 'Shop', href: '/shop' },
+  { label: 'Services', href: '/services' },
+  { label: 'Book a Demo', href: '/book-showroom-demo' },
   { label: 'About', href: '/about' },
   { label: 'Blogs', href: '/blogs' },
   { label: 'Contact', href: '/contact' },

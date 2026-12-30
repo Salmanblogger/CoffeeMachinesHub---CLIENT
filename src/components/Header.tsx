@@ -2,13 +2,14 @@
 import SearchSuggest from './SearchSuggest';
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Phone, Search, User, ShoppingBag, Menu, X, ArrowRight, ChevronDown } from 'lucide-react';
+import { Phone, Search, User, ShoppingBag, Menu, X, ArrowRight, ChevronDown, MessageCircle } from 'lucide-react';
 import { NAVIGATION_LINKS } from '../constants';
 import Logo from './Logo';
 import { useStore } from '../context/StoreContext';
 import { Product } from '../types';
 import { categoryPath } from '../data/categories';
 import { SIDEBAR_PRIMARY_LINKS, SIDEBAR_SECTIONS, isSidebarLinkActive } from '../data/sidebarNav';
+import { categoryDisplayLabel, storefrontSubcategories } from '../data/storefrontNav';
 
 const Header: React.FC = () => {
   const { cart, products, categories, siteContent, currentUser } = useStore();
@@ -52,7 +53,13 @@ const Header: React.FC = () => {
 
   const dynamicNavLinks = NAVIGATION_LINKS.map(link => {
     if (link.label === 'SHOP') {
-      return { ...link, subItems: categories };
+      return {
+        ...link,
+        subItems: categories.map((category) => ({
+          ...category,
+          items: storefrontSubcategories(category.items),
+        })),
+      };
     }
     return link;
   });
@@ -82,6 +89,18 @@ const Header: React.FC = () => {
   }, [location]);
 
   useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMobileMenuOpen(false);
+        setSearchOpen(false);
+        setActiveDropdown(null);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  useEffect(() => {
     if (searchOpen || mobileMenuOpen) {
       document.body.style.overflow = 'hidden';
     } else {
@@ -96,8 +115,6 @@ const Header: React.FC = () => {
           setTimeout(() => searchInputRef.current?.focus(), 100);
       }
   }, [searchOpen]);
-
-;
 
   const getHeaderClasses = () => {
     if (isScrolled) {
@@ -133,7 +150,7 @@ const Header: React.FC = () => {
               {/* Sidebar toggle: available on mobile and desktop */}
               <div className="mr-3">
                 <button 
-                    className="focus:outline-none p-1"
+                    className="focus:outline-none focus-visible:ring-2 focus-visible:ring-nomad-gold rounded-md min-h-11 min-w-11 inline-flex items-center justify-center"
                     onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                     aria-label="Toggle Menu"
                     aria-expanded={mobileMenuOpen}
@@ -181,7 +198,7 @@ const Header: React.FC = () => {
                 {/* MEGA MENU - FULL WIDTH */}
                 {/* Fixed positioning relative to viewport because parent Nav has no transforms */}
                 {link.subItems && link.subItems.length > 0 && activeDropdown === link.label && (
-                  <div className="fixed left-0 top-[64px] md:top-[74px] w-screen bg-nomad-paper shadow-xl z-40 border-t border-nomad-black/5 animate-in fade-in slide-in-from-top-2 text-nomad-black h-auto max-h-[85vh] overflow-y-auto">
+                  <div className="fixed left-0 top-[88px] md:top-[96px] w-screen bg-nomad-paper shadow-xl z-40 border-t border-nomad-black/5 animate-in fade-in slide-in-from-top-2 text-nomad-black h-auto max-h-[85vh] overflow-y-auto">
                     <div className="w-full px-8 md:px-12 py-12">
                       <div className="flex flex-col lg:flex-row gap-12 xl:gap-16">
                           {/* Categories Grid - Expanded */}
@@ -189,7 +206,7 @@ const Header: React.FC = () => {
                               {link.subItems.map((category) => (
                                 <div key={category.title} className="flex flex-col">
                                   <Link to={categoryPath(category.title)} className="font-serif font-bold text-2xl lg:text-3xl text-nomad-black mb-6 hover:text-nomad-gold transition-colors block">
-                                    {category.title}
+                                    {categoryDisplayLabel(category.title)}
                                   </Link>
                                   <ul className="space-y-3">
                                     {category.items.map((item) => (
@@ -250,18 +267,24 @@ const Header: React.FC = () => {
           </nav>
 
           {/* 3. Right Side: Icons - flex-1 to balance layout */}
-          <div className="flex-1 flex items-center justify-end space-x-4 md:space-x-6 z-[110]">
-            <button onClick={() => setSearchOpen(true)} className={`transition-colors p-1 ${getNavLinkClass()}`} aria-label="Search">
+          <div className="flex-1 flex items-center justify-end space-x-2 md:space-x-4 z-[110] pl-4">
+            <a href="tel:+923104811011" className={`hidden lg:inline-flex items-center justify-center min-h-11 min-w-11 transition-colors ${getNavLinkClass()}`} aria-label="Call +92 310 4811011">
+              <Phone strokeWidth={1.5} size={20} className={mobileMenuOpen ? 'text-nomad-black' : ''} />
+            </a>
+            <a href={`https://wa.me/${waPhone}`} target="_blank" rel="noopener noreferrer" className={`hidden md:inline-flex items-center justify-center min-h-11 min-w-11 transition-colors ${getNavLinkClass()}`} aria-label="WhatsApp +92 310 4811011">
+              <MessageCircle strokeWidth={1.5} size={20} className={mobileMenuOpen ? 'text-nomad-black' : ''} />
+            </a>
+            <button onClick={() => setSearchOpen(true)} className={`transition-colors min-h-11 min-w-11 inline-flex items-center justify-center ${getNavLinkClass()}`} aria-label="Search">
               <Search strokeWidth={1.5} size={22} className={mobileMenuOpen ? 'text-nomad-black' : ''} />
             </button>
             <Link 
               to={currentUser ? (currentUser.role === 'admin' ? '/admin' : '/profile') : '/login'} 
-              className={`transition-colors p-1 hidden sm:block ${getNavLinkClass()}`} 
+              className={`transition-colors min-h-11 min-w-11 hidden sm:inline-flex items-center justify-center ${getNavLinkClass()}`} 
               aria-label="Account"
             >
               <User strokeWidth={1.5} size={22} className={mobileMenuOpen ? 'text-nomad-black' : ''} />
             </Link>
-            <Link to="/cart" className={`transition-colors p-1 relative ${getNavLinkClass()}`} aria-label="Cart">
+            <Link to="/cart" className={`transition-colors min-h-11 min-w-11 inline-flex items-center justify-center relative ${getNavLinkClass()}`} aria-label="Cart">
               <ShoppingBag strokeWidth={1.5} size={22} className={mobileMenuOpen ? 'text-nomad-black' : ''} />
               <span className={`absolute -top-1 -right-1 w-3.5 h-3.5 bg-nomad-gold rounded-full flex items-center justify-center text-[8px] font-bold text-white transition-transform ${cartCount > 0 ? 'scale-100' : 'scale-0'}`}>{cartCount}</span>
             </Link>
@@ -358,8 +381,11 @@ const Header: React.FC = () => {
              ))}
           </nav>
           <div className="p-8 bg-nomad-gray border-t border-gray-200 space-y-4">
+             <a href="tel:+923104811011" className="flex items-center space-x-3 text-sm font-bold uppercase tracking-wider text-gray-600 hover:text-nomad-black">
+               <Phone size={18} /> <span>Call {displayPhone}</span>
+             </a>
              <a href={`https://wa.me/${waPhone}`} target="_blank" rel="noreferrer" className="flex items-center space-x-3 text-sm font-bold uppercase tracking-wider text-gray-600 hover:text-nomad-black">
-               <Phone size={18} /> <span>{displayPhone}</span>
+               <MessageCircle size={18} /> <span>WhatsApp</span>
              </a>
              <Link 
                to={currentUser ? (currentUser.role === 'admin' ? '/admin' : '/profile') : '/login'} 

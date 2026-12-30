@@ -9,6 +9,7 @@ import { useSeo, breadcrumbLd, faqLd, whatsAppUrl } from '../utils/seo';
 import { branchCityForLanding, branchStoreLd, SHOWROOM_BRANCHES } from '../data/branchJsonLd';
 import NotFound from './NotFound';
 import CommercialBuyerGuides from '../components/guides/CommercialBuyerGuides';
+import Breadcrumbs from '../components/Breadcrumbs';
 
 const LandingPage: React.FC = () => {
   const { pathname } = useLocation();
@@ -17,7 +18,7 @@ const LandingPage: React.FC = () => {
   const { products, siteContent } = useStore();
 
   const crumbs = page
-    ? [{ name: 'Home', path: '/' }, ...(page.path.startsWith('/brands/') ? [{ name: 'Brands', path: '/about' }] : []), { name: page.h1, path: page.path }]
+    ? [{ name: 'Home', path: '/' }, ...(page.path.startsWith('/brands/') ? [{ name: 'Shop', path: '/shop' }] : []), { name: page.h1, path: page.path }]
     : [];
 
   useSeo(page ? {
@@ -59,6 +60,7 @@ const LandingPage: React.FC = () => {
       <div className="bg-nomad-black text-white pt-32 pb-20 md:pt-40 md:pb-28 relative overflow-hidden">
         <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]" aria-hidden="true"></div>
         <div className="container mx-auto px-6 md:px-12 max-w-5xl relative z-10">
+          <Breadcrumbs items={crumbs} tone="dark" />
           <p className="font-sans text-nomad-gold text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase mb-4">{page.eyebrow}</p>
           <h1 className="font-serif font-bold text-4xl md:text-6xl leading-[0.95] mb-6">{page.h1}</h1>
           <p className="text-white/80 text-base md:text-xl max-w-3xl leading-relaxed">{page.intro}</p>

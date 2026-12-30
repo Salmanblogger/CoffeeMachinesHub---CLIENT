@@ -35,6 +35,7 @@ import {
   OFFICE_PAGE, OFFICE_POINTS, OFFICE_FAQS,
   AMC_SECTION,
 } from '../src/data/growthPages.js';
+import { POLICY_PAGE_LIST } from '../src/data/policyPages.js';
 
 const SITE = 'https://www.coffeemachineshub.com';
 // Date of the last site-wide content/markup release (sitemap lastmod for non-blog pages).
@@ -362,6 +363,21 @@ for (const [key, page] of Object.entries(PHASE1_PAGES)) {
     bodyHtml: phaseBodies[key](), jsonLd,
     crumbs: [{ name: 'Home', path: '/' }, { name: page.h1, path: page.path }],
     file: page.file, changefreq: 'weekly', priority: '0.8',
+  });
+}
+
+// ---------- policy pages ----------
+for (const page of POLICY_PAGE_LIST) {
+  build({
+    path: page.path,
+    title: page.title,
+    description: page.description,
+    h1: page.h1,
+    bodyHtml: '<p>' + escText(page.intro) + '</p>' + page.sections.map((s) => '<h2>' + escText(s.heading) + '</h2><p>' + escText(s.body) + '</p>').join('') + '<p><a href="https://wa.me/923104811011">WhatsApp +92 310 4811011</a> · <a href="tel:+923104811011">Call +92 310 4811011</a> · <a href="/contact">Contact</a></p>',
+    crumbs: [{ name: 'Home', path: '/' }, { name: page.h1, path: page.path }],
+    file: page.file,
+    changefreq: 'yearly',
+    priority: '0.4',
   });
 }
 

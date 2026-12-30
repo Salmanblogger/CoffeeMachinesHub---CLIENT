@@ -4,6 +4,7 @@ import { Search, ArrowRight } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import type { Product } from '../types';
 import { productInCategory, categoryPath } from '../data/categories';
+import { isHomeOrDomesticProduct } from '../data/storefrontNav';
 
 // Search input with a live suggestions dropdown. Used on the homepage hero,
 // in the header search overlay and at the top of every category / shop page.
@@ -69,7 +70,8 @@ const SearchSuggest: React.FC<Props> = ({ category, variant = 'page', placeholde
 
   const scoped = !!category && !allScope;
   const pool = useMemo(() => {
-    const list = scoped ? products.filter((p) => productInCategory(p, { name: category!.name, match: category!.match || [] })) : products;
+    const commercial = products.filter((p) => !isHomeOrDomesticProduct(p));
+    const list = scoped ? commercial.filter((p) => productInCategory(p, { name: category!.name, match: category!.match || [] })) : commercial;
     return [...list].sort((a, b) => rank(a) - rank(b));
   }, [products, scoped, category]);
 

@@ -5,6 +5,7 @@ import { useSeo, breadcrumbLd, whatsAppUrl } from '../utils/seo';
 import { SEO_ROUTES } from '../data/seoRoutes';
 import { BRANCH_MAPS } from '../data/branchMaps';
 import { ArrowRight, MapPin, MessageCircle } from 'lucide-react';
+import Breadcrumbs from '../components/Breadcrumbs';
 
 const BRANDS = ['La Marzocco', 'Nuova Simonelli', 'Victoria Arduino', 'Faema', 'Sanremo', 'Rancilio', 'Mahlkönig', 'Fiorenzato', 'PUQpress'];
 
@@ -38,6 +39,7 @@ const About: React.FC = () => {
     <div className="animate-fade-in bg-nomad-paper min-h-screen">
       <div className="pt-32 md:pt-40 pb-16 md:pb-24 container mx-auto px-6 md:px-12 max-w-7xl">
 
+        <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }]} />
         {/* HERO */}
         <div className="text-center mb-12 md:mb-20 fade-up">
           <h1 className="font-serif font-bold mb-6 md:mb-8 text-nomad-black">

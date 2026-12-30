@@ -91,7 +91,7 @@ export const categoryBySlug = (slug) => SHOP_CATEGORIES.find((c) => c.slug === S
 
 export const categoryByName = (name) => {
   const n = norm(name);
-  return SHOP_CATEGORIES.find((c) => norm(c.name) === n || c.slug === categorySlug(name)) || null;
+  return SHOP_CATEGORIES.find((c) => norm(c.name) === n || c.slug === categorySlug(name) || norm(c.h1) === n || (c.slug === 'commercial-coffee-machines' && (n === 'commercial coffee machines' || n === 'commercial espresso machines'))) || null;
 };
 
 /** Crawlable category URL for a category name (falls back to the shop filter for custom Admin categories). */

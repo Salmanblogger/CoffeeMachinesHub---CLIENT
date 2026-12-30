@@ -1021,6 +1021,30 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.coffeemachineshub.com/shipping-policy</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://www.coffeemachineshub.com/returns-exchange</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://www.coffeemachineshub.com/privacy-policy</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://www.coffeemachineshub.com/terms-of-service</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://www.coffeemachineshub.com/coffee-academy-pakistan</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>

@@ -117,10 +117,10 @@ const defaultSiteContent: SiteContent = {
       { label: "Contact", href: "/contact" }
     ],
     legalLinks: [
-      { label: "Shipping Policy", href: "/contact" },
-      { label: "Returns & Exchange", href: "/contact" },
-      { label: "Privacy Policy", href: "/contact" },
-      { label: "Terms of Service", href: "/contact" }
+      { label: "Shipping Policy", href: "/shipping-policy" },
+      { label: "Returns & Exchange", href: "/returns-exchange" },
+      { label: "Privacy Policy", href: "/privacy-policy" },
+      { label: "Terms of Service", href: "/terms-of-service" }
     ]
   },
   socials: { 

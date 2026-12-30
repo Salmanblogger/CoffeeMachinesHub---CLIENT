@@ -182,7 +182,7 @@ const Shop: React.FC = () => {
       {/* --- Editorial Header (Rectangular Bottom) --- */}
       <div className="bg-nomad-black text-white pt-32 pb-24 md:pt-40 md:pb-48 relative z-30">
         <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
-          <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+          <div className="absolute inset-0 opacity-40 pattern-cubes"></div>
           {/* Abstract Gradient Blob */}
           <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-nomad-gold/20 rounded-full blur-[120px] translate-x-1/3 -translate-y-1/3"></div>
         </div>

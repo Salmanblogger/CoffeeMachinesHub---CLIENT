@@ -48,12 +48,12 @@ const WhatsAppWidget: React.FC = () => {
              <div>
                  <h4 className="font-bold text-sm">Coffee Machines Hub</h4>
                  <p className="text-[10px] text-gray-300 flex items-center gap-1">
-                    <span className="w-1.5 h-1.5 bg-green-400 rounded-full animate-pulse"></span>
-                    Replies instantly
+                    <span className="w-1.5 h-1.5 bg-green-400 rounded-full"></span>
+                    Open daily 11:00 AM – 11:00 PM
                  </p>
              </div>
           </div>
-          <button onClick={() => setIsOpen(false)} className="text-gray-400 hover:text-white transition-colors">
+          <button onClick={() => setIsOpen(false)} className="text-gray-400 hover:text-white transition-colors" aria-label="Close WhatsApp chat">
               <X size={18} />
           </button>
         </div>
@@ -62,14 +62,15 @@ const WhatsAppWidget: React.FC = () => {
         <div className="p-4 bg-nomad-paper h-64 overflow-y-auto flex flex-col gap-3">
            {/* System Message */}
            <div className="self-start bg-white p-3 rounded-2xl rounded-tl-none shadow-sm max-w-[85%]">
-              <p className="text-sm text-gray-700">Hi there! 👋 <br/>How can we help you with your coffee journey today?</p>
-              <span className="text-[9px] text-gray-400 mt-1 block">10:00 AM</span>
+              <p className="text-sm text-gray-700">Hi, how can we help with a commercial coffee machine, grinder or service request?</p>
            </div>
         </div>
 
         {/* Footer / Input */}
         <form onSubmit={handleSend} className="p-3 bg-white border-t border-gray-100 flex items-center gap-2">
+            <label htmlFor="whatsapp-widget-message" className="sr-only">WhatsApp message</label>
             <input 
+              id="whatsapp-widget-message"
               type="text" 
               value={message}
               onChange={(e) => setMessage(e.target.value)}
@@ -78,6 +79,7 @@ const WhatsAppWidget: React.FC = () => {
             />
             <button 
                 type="submit" 
+                aria-label="Send WhatsApp message"
                 className={`p-2 rounded-full transition-all ${message.trim() ? 'bg-green-500 text-white shadow-md transform hover:scale-105' : 'bg-gray-100 text-gray-400'}`}
             >
                 <Send size={18} />
@@ -89,6 +91,8 @@ const WhatsAppWidget: React.FC = () => {
       <button 
         onClick={() => setIsOpen(!isOpen)}
         className={`w-14 h-14 rounded-full shadow-xl flex items-center justify-center transition-all duration-300 hover:scale-110 pointer-events-auto ${isOpen ? 'bg-nomad-black rotate-90' : 'bg-green-500 rotate-0'}`}
+        aria-label={isOpen ? 'Close WhatsApp chat' : 'Open WhatsApp chat'}
+        aria-expanded={isOpen}
       >
         {isOpen ? <X size={24} className="text-white" /> : <MessageCircle size={28} className="text-white" />}
       </button>

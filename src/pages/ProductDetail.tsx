@@ -195,7 +195,7 @@ const ProductDetail = () => {
           {/* Gallery */}
           <div className="w-full lg:w-[55%] flex flex-col gap-4 md:gap-6">
             <div className={(isStudioCatalog ? 'bg-[#2c2f34] aspect-[4/3]' : 'bg-[#F9F9F9] aspect-square md:aspect-[4/5]') + ' rounded-[2rem] overflow-hidden w-full relative shadow-sm'}>
-              <img src={currentImage} alt={productImageAlt(product, galleryIndex(currentImage))} className="w-full h-full object-contain" />
+              <img src={currentImage} alt={productImageAlt(product, galleryIndex(currentImage))} width={800} height={800} decoding="async" fetchPriority="high" className="w-full h-full object-contain" />
               {product.soldOut && (
                 <div className="absolute top-6 left-6 bg-white/90 backdrop-blur px-4 py-2 text-[10px] font-bold uppercase tracking-widest border border-gray-100">Sold Out</div>
               )}
@@ -329,7 +329,7 @@ const ProductDetail = () => {
         <div ref={tabsRef} id="product-tabs" className="mb-16 md:mb-20 scroll-mt-28">
           <div role="tablist" className="flex gap-2 border-b border-gray-200 mb-8 overflow-x-auto">
             {([['overview', 'Overview & Specs'], ['price', 'Price']] as [DetailTab, string][]).map(([key, label]) => (
-              <button key={key} role="tab" aria-selected={activeTab === key} onClick={() => setActiveTab(key)}
+              <button key={key} role="tab" id={'tab-' + key} aria-controls={'panel-' + key} aria-selected={activeTab === key} onClick={() => setActiveTab(key)}
                 className={'px-6 py-4 text-xs font-bold uppercase tracking-[0.2em] whitespace-nowrap border-b-2 -mb-px transition-colors ' + (activeTab === key ? 'border-nomad-gold text-nomad-black' : 'border-transparent text-gray-400 hover:text-nomad-black')}>
                 {label}
               </button>
@@ -337,7 +337,7 @@ const ProductDetail = () => {
           </div>
 
           {activeTab === 'overview' && (
-            <div role="tabpanel" className="space-y-6 max-w-4xl">
+            <div role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" className="space-y-6 max-w-4xl">
               <h2 className="text-2xl md:text-3xl font-serif font-bold">{product.overviewHeading || product.title + ': overview and full specifications'}</h2>
               {product.description && <p className="text-gray-600 leading-relaxed">{product.description}</p>}
               {product.buyerHeading && product.buyerCopy && (
@@ -375,7 +375,7 @@ const ProductDetail = () => {
           )}
 
           {activeTab === 'price' && (
-            <div role="tabpanel" className="grid lg:grid-cols-5 gap-8 lg:gap-12">
+            <div role="tabpanel" id="panel-price" aria-labelledby="tab-price" className="grid lg:grid-cols-5 gap-8 lg:gap-12">
               <div className="lg:col-span-3 space-y-8">
                 <section className="bg-white border border-gray-200 rounded-2xl p-6 md:p-8">
                   <span className="text-nomad-gold text-xs font-bold tracking-[0.2em] uppercase">Model &amp; Configuration</span>

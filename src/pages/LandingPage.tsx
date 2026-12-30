@@ -58,7 +58,7 @@ const LandingPage: React.FC = () => {
   return (
     <div className="animate-fade-in bg-nomad-paper min-h-screen">
       <div className="bg-nomad-black text-white pt-32 pb-20 md:pt-40 md:pb-28 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]" aria-hidden="true"></div>
+        <div className="absolute inset-0 opacity-40 pattern-cubes" aria-hidden="true"></div>
         <div className="container mx-auto px-6 md:px-12 max-w-5xl relative z-10">
           <Breadcrumbs items={crumbs} tone="dark" />
           <p className="font-sans text-nomad-gold text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase mb-4">{page.eyebrow}</p>

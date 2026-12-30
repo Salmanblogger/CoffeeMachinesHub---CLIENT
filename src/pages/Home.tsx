@@ -95,7 +95,7 @@ const Home: React.FC = () => {
             {/* Same background as the category page header (/category/commercial-coffee-machines):
                 dark brown with the subtle cube pattern and a soft gold glow. */}
             <div className="absolute inset-0 z-0 bg-nomad-black" aria-hidden="true">
-                <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+                <div className="absolute inset-0 opacity-40 pattern-cubes"></div>
                 <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-nomad-gold/20 rounded-full blur-[120px] pointer-events-none translate-x-1/3 -translate-y-1/3"></div>
             </div>
 

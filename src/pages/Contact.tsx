@@ -163,8 +163,9 @@ const Contact: React.FC = () => {
                     <form onSubmit={handleSubmit} className="space-y-6 md:space-y-8 relative z-10">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
                             <div className="space-y-2">
-                                <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 ml-1">Name</label>
+                                <label htmlFor="contact-name" className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 ml-1">Name</label>
                                 <input 
+                                    id="contact-name"
                                     type="text"
                                     value={formData.name}
                                     onChange={(e) => setFormData({...formData, name: e.target.value})}
@@ -174,8 +175,9 @@ const Contact: React.FC = () => {
                                 />
                             </div>
                             <div className="space-y-2">
-                                <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 ml-1">Email</label>
+                                <label htmlFor="contact-email" className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 ml-1">Email</label>
                                 <input 
+                                    id="contact-email"
                                     type="email"
                                     value={formData.email}
                                     onChange={(e) => setFormData({...formData, email: e.target.value})}
@@ -187,8 +189,9 @@ const Contact: React.FC = () => {
                         </div>
 
                         <div className="space-y-2">
-                            <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 ml-1">Message</label>
+                            <label htmlFor="contact-message" className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 ml-1">Message</label>
                             <textarea 
+                                id="contact-message"
                                 rows={4}
                                 value={formData.message}
                                 onChange={(e) => setFormData({...formData, message: e.target.value})}

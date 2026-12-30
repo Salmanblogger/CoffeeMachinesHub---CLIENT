@@ -247,7 +247,11 @@ const Header: React.FC = () => {
                                       <img 
                                         src="/images/hero-machines.jpg" 
                                         alt="Commercial espresso machine setup for a café or restaurant bar" 
-                                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
+                                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                                        loading="lazy"
+                                        decoding="async"
+                                        width={640}
+                                        height={480} 
                                       />
                                       <div className="absolute inset-0 bg-black/5 group-hover:bg-transparent transition-colors"></div>
                                   </div>

@@ -18,7 +18,7 @@ const chip = (on: boolean) =>
   'px-4 py-2.5 rounded-full text-xs md:text-sm font-semibold border transition-colors text-left ' +
   (on ? 'bg-nomad-gold border-nomad-gold text-white' : 'bg-white border-nomad-black/10 text-nomad-black hover:border-nomad-gold');
 
-const field = 'w-full bg-white border border-nomad-black/10 rounded-xl px-4 py-3 text-sm text-nomad-black focus:outline-none focus:border-nomad-gold';
+const field = 'w-full bg-white border border-nomad-black/10 rounded-xl px-4 py-3 text-sm text-nomad-black focus:outline-none focus-visible:ring-2 focus-visible:ring-nomad-gold focus:border-nomad-gold';
 const label = 'block text-[11px] font-bold uppercase tracking-[0.2em] text-nomad-black/60 mb-2';
 
 const Consultation: React.FC = () => {

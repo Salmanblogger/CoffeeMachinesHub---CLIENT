@@ -151,14 +151,18 @@ const Cart: React.FC = () => {
                         ) : (
                             <form onSubmit={handleCheckout} className="space-y-4 animate-fade-in">
                                 <h4 className="font-bold text-sm uppercase text-gray-400 mb-2">Your Details</h4>
+                                <label className="block text-xs font-bold uppercase tracking-widest text-gray-500" htmlFor="cart-name">Full name</label>
                                 <input 
+                                    id="cart-name"
                                     required 
                                     placeholder="Full Name" 
                                     className="w-full border p-3 rounded-xl text-sm"
                                     value={formData.name}
                                     onChange={e => setFormData({...formData, name: e.target.value})}
                                 />
+                                <label className="block text-xs font-bold uppercase tracking-widest text-gray-500" htmlFor="cart-email">Email</label>
                                 <input 
+                                    id="cart-email"
                                     required 
                                     type="email"
                                     placeholder="Email" 
@@ -166,7 +170,9 @@ const Cart: React.FC = () => {
                                     value={formData.email}
                                     onChange={e => setFormData({...formData, email: e.target.value})}
                                 />
+                                <label className="block text-xs font-bold uppercase tracking-widest text-gray-500" htmlFor="cart-phone">Phone number</label>
                                 <input 
+                                    id="cart-phone"
                                     required 
                                     type="tel"
                                     placeholder="Phone Number" 
@@ -174,7 +180,9 @@ const Cart: React.FC = () => {
                                     value={formData.phone}
                                     onChange={e => setFormData({...formData, phone: e.target.value})}
                                 />
+                                <label className="block text-xs font-bold uppercase tracking-widest text-gray-500" htmlFor="cart-address">Delivery address / city</label>
                                 <textarea 
+                                    id="cart-address"
                                     required 
                                     placeholder="Delivery Address / City" 
                                     className="w-full border p-3 rounded-xl text-sm"

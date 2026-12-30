@@ -135,6 +135,7 @@ const LayoutWithHeaderFooter = ({ children }: { children?: React.ReactNode }) =>
 
   return (
     <div className="flex flex-col min-h-screen relative">
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-[300] focus:bg-white focus:text-nomad-black focus:px-4 focus:py-2 focus:rounded-md">Skip to content</a>
       <Header />
       
       {/* Desktop keeps the footer reveal. Mobile uses a normal footer so the tall
@@ -143,7 +144,7 @@ const LayoutWithHeaderFooter = ({ children }: { children?: React.ReactNode }) =>
         className="relative z-10"
         style={revealFooter ? { marginBottom: `${footerHeight}px` } : undefined}
       >
-        <main id="main-content" className="flex-grow min-h-screen">
+        <main id="main-content" tabIndex={-1} className="flex-grow min-h-screen outline-none">
           {children}
         </main>
         <FeaturesBanner />

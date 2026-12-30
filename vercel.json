@@ -1021,6 +1021,10 @@
       "destination": "/product/la-spaziale-s5-2-group.html"
     },
     {
+      "source": "/product/la-spaziale-s2-2-group",
+      "destination": "/product/la-spaziale-s2-2-group.html"
+    },
+    {
       "source": "/product/iberital-ib7-2-group",
       "destination": "/product/iberital-ib7-2-group.html"
     },

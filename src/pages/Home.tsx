@@ -15,7 +15,9 @@ import { DEFAULT_BLOG_POSTS } from '../data/defaultBlogs';
 import { isPlaceholderBlogPost } from '../data/blogFilters';
 import { isQuoteProduct } from '../data/defaultProducts';
 import { productImageAlt } from '../data/productContent';
+import { BEST_SELLER_IDS, ESSENTIALS_IDS, productsByIds } from '../data/homeCatalog';
 import CommercialBuyerGuides from '../components/guides/CommercialBuyerGuides';
+import CafePlanningTools from '../components/CafePlanningTools';
 
 const Home: React.FC = () => {
   const [activeTestimonial, setActiveTestimonial] = useState(0);
@@ -70,11 +72,14 @@ const Home: React.FC = () => {
   const marqueeText = siteContent.home.marqueeText || "Commercial Coffee Machines • Commercial Espresso Machines • Automatic Coffee Grinders • Barista Equipment • Technical Support Across Pakistan";
   const contactWhatsApp = whatsAppUrl(siteContent.contact?.phone, "Hi, I'm looking for a coffee machine. Can you help me choose?");
   
-  // Categorization
-  const mainCategory = categories.find(c => c.title.toLowerCase().includes('machine')) || categories[0] || { title: 'Machines' };
-  const machineProducts = products.filter(p => p.category === mainCategory.title).slice(0, 6);
-  // Favorites logic: items marked as featured
-  const favoriteProducts = products.filter(p => p.isFeatured).slice(0, 4);
+  // Best Sellers: explicit machine list. The previous filter used the Admin
+  // category title, which is "Commercial Coffee Machines" on the live site,
+  // while catalog machines use category "Machines".
+  const machineProducts = productsByIds(products, BEST_SELLER_IDS);
+  // Essentials: photographed Coffee Tools & Accessories only.
+  const favoriteProducts = productsByIds(products, ESSENTIALS_IDS).filter(
+    (p) => (p.category || '').trim().toLowerCase() === 'accessories'
+  );
   
   const hero = siteContent?.hero;
   const homeText = siteContent?.home;
@@ -258,12 +263,14 @@ const Home: React.FC = () => {
                 </div>
                 
                  <div className="mt-16 md:mt-20 text-center">
-                    <Link to="/shop" className="inline-block px-8 py-3 md:px-10 md:py-4 border border-nomad-gold/30 text-nomad-gold rounded-full text-[10px] md:text-xs font-bold uppercase tracking-[0.2em] hover:bg-nomad-gold hover:text-white transition-all">
+                    <Link to="/category/accessories" className="inline-block px-8 py-3 md:px-10 md:py-4 border border-nomad-gold/30 text-nomad-gold rounded-full text-[10px] md:text-xs font-bold uppercase tracking-[0.2em] hover:bg-nomad-gold hover:text-white transition-all">
                         View Full Collection
                     </Link>
                 </div>
             </div>
           </section>
+
+          <CafePlanningTools />
 
           <Consultation />
 

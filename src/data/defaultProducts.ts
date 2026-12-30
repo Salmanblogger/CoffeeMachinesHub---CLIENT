@@ -30,6 +30,11 @@ const enrichSaved = (saved: Product, base: Product): Product => {
   };
   (['brand', 'tags', 'pairings', 'idealFor', 'faq', 'seoDescription', 'seoTitle', 'pageHeading', 'seoJsonLdDescription', 'overviewHeading', 'featuresHeading', 'faqHeading', 'quoteHeading', 'buyerHeading', 'buyerCopy', 'specs', 'features', 'subtitle', 'description', 'images', 'imageAlts', 'hoverImage', 'finishes', 'included', 'quoteMessage', 'contactEmail'] as (keyof Product)[]).forEach(fill);
   if (base.priceOnRequest && !(typeof out.price === 'number' && out.price > 0)) out.priceOnRequest = true;
+  // A saved "photo coming soon" placeholder must not hide a real built-in product photo.
+  if (isPlaceholderImage(out.image) && !isPlaceholderImage(base.image)) out.image = base.image;
+  if ((!out.images || out.images.length === 0 || out.images.every(isPlaceholderImage)) && base.images && base.images.length) {
+    out.images = base.images;
+  }
   out.isDemo = !!base.isDemo && isPlaceholderImage(out.image);
   return out;
 };

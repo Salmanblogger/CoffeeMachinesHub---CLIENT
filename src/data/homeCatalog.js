@@ -14,7 +14,7 @@ export const BEST_SELLER_IDS = [
   'la-marzocco-strada-s-av-2-group',
   // Requested additions. Appia Life is already first in the list above.
   'nuova-simonelli-appia-ii-2-group',
-  // La Spaziale S2 stays in the catalog, but it is left out of Best Sellers until a real photo is added.
+  'la-spaziale-s2-2-group',
   'la-spaziale-s5-2-group',
   'la-cimbali-m39-dosatron-2-group',
   'cime-co-05-2-group',

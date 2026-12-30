@@ -6,6 +6,7 @@ import { isPlaceholderBlogPost } from '../data/blogFilters';
 import { DEFAULT_PRODUCTS, mergeWithDefaultProducts, PRE_OWNED_CATEGORY } from '../data/defaultProducts';
 import { fromDbRow, toModernPayload, toLegacyPayload, isMissingColumnError } from '../data/productDb';
 import { BRAND_LOGOS, INITIAL_CATEGORIES, FAQS } from '../constants';
+import { resolveSocials } from '../data/socialProfiles';
 import { supabase } from '../supabase';
 import { useToast } from './ToastContext';
 
@@ -123,11 +124,11 @@ const defaultSiteContent: SiteContent = {
       { label: "Terms of Service", href: "/terms-of-service" }
     ]
   },
-  socials: { 
-    instagram: "", 
-    facebook: "", 
-    youtube: "", 
-    twitter: "" 
+  socials: {
+    instagram: "https://www.instagram.com/coffeemachineshub/",
+    facebook: "https://www.facebook.com/profile.php?id=61572351976078",
+    youtube: "",
+    twitter: ""
   },
   team: []
 };
@@ -189,6 +190,8 @@ const mergeContentSection = (key: string, current: any, data: any) => {
   if (fallbackHero && typeof merged.heroImage === 'string' && OLD_HERO_IMAGES.some(id => merged.heroImage.includes(id))) {
     merged.heroImage = fallbackHero;
   }
+  // Empty Admin social fields keep the official Instagram and Facebook defaults.
+  if (key === 'socials') return resolveSocials(merged);
   return merged;
 };
 

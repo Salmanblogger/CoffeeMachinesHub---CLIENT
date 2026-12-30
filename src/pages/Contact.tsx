@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { LAHORE_MAP_URL, ISLAMABAD_MAP_URL } from '../data/branchMaps';
-import { MapPin, Mail, Phone, Clock, Send, ChevronDown, Map } from 'lucide-react';
+import { MapPin, Mail, Phone, Clock, Send, ChevronDown, Map, Instagram, Facebook } from 'lucide-react';
+import { resolveSocials, socialSameAs } from '../data/socialProfiles';
 import { useStore } from '../context/StoreContext';
 import { useToast } from '../context/ToastContext';
 import { useSeo, breadcrumbLd, faqLd, whatsAppUrl } from '../utils/seo';
@@ -10,6 +11,7 @@ import Breadcrumbs from '../components/Breadcrumbs';
 
 const Contact: React.FC = () => {
   const { siteContent, addMessage } = useStore();
+  const socials = resolveSocials(siteContent.socials);
   const { showToast } = useToast();
   const [formData, setFormData] = useState({
     name: '',
@@ -35,6 +37,7 @@ const Contact: React.FC = () => {
         telephone: '+923104811011',
         email: 'coffeemachineshub@gmail.com',
         openingHours: 'Mo-Su 11:00-23:00',
+        sameAs: socialSameAs(siteContent.socials),
         address: [
           { '@type': 'PostalAddress', name: 'Lahore Showroom', streetAddress: '189/F, P Block, Model Town Extension', addressLocality: 'Lahore', addressRegion: 'Punjab', addressCountry: 'PK' },
           { '@type': 'PostalAddress', name: 'Islamabad Showroom', streetAddress: 'Street 2, Al Jannat Garden, Lehtrar Road', addressLocality: 'Islamabad', addressRegion: 'Islamabad Capital Territory', addressCountry: 'PK' },
@@ -148,6 +151,23 @@ const Contact: React.FC = () => {
                         <div>
                             <h4 className="font-bold text-sm uppercase tracking-wider mb-1 md:mb-2 text-nomad-black">Opening Hours</h4>
                             <p className="text-gray-600 text-base md:text-lg">Open daily 11:00 AM – 11:00 PM</p>
+                        </div>
+                    </div>
+
+                    <div className="flex items-start group">
+                        <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-nomad-gold/10 flex items-center justify-center mr-4 md:mr-6 text-nomad-gold shrink-0">
+                            <Instagram size={20} className="md:w-6 md:h-6" />
+                        </div>
+                        <div>
+                            <h4 className="font-bold text-sm uppercase tracking-wider mb-1 md:mb-2 text-nomad-black">Follow us</h4>
+                            <div className="flex flex-wrap gap-4">
+                                <a href={socials.instagram} target="_blank" rel="noopener" aria-label="Instagram" className="inline-flex items-center gap-2 text-gray-600 hover:text-nomad-gold transition-colors text-base md:text-lg">
+                                    <Instagram size={18} /> Instagram
+                                </a>
+                                <a href={socials.facebook} target="_blank" rel="noopener" aria-label="Facebook" className="inline-flex items-center gap-2 text-gray-600 hover:text-nomad-gold transition-colors text-base md:text-lg">
+                                    <Facebook size={18} /> Facebook
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>

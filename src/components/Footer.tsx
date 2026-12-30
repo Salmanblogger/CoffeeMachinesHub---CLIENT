@@ -5,6 +5,7 @@ import { BRANCH_MAPS } from '../data/branchMaps';
 import { CAFE_PLANNING_TOOLS } from '../data/cafeTools';
 import { Instagram, Facebook, Youtube, AtSign } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
+import { isSocialProfileUrl, resolveSocials } from '../data/socialProfiles';
 
 type FooterLink = { label: string; href: string };
 
@@ -25,13 +26,13 @@ const Footer: React.FC = () => {
   const plainShowrooms = pathname === '/product/nuova-simonelli-appia-life';
 
   const description = siteContent.footer?.description || 'Espresso machines, commercial coffee machines, grinders and barista equipment, with technical support in Lahore and across Pakistan.';
-  const isRealProfile = (url?: string) => !!url && /^https?:\/\/[^/]+\/[^/\s]+/i.test(url);
+  const resolvedSocials = resolveSocials(siteContent.socials);
   const socials = [
-    { href: siteContent.socials?.instagram, label: 'Instagram', Icon: Instagram },
-    { href: siteContent.socials?.facebook, label: 'Facebook', Icon: Facebook },
-    { href: siteContent.socials?.youtube, label: 'YouTube', Icon: Youtube },
-    { href: siteContent.socials?.twitter, label: 'X (Twitter)', Icon: AtSign },
-  ].filter((s) => isRealProfile(s.href));
+    { href: resolvedSocials.instagram, label: 'Instagram', Icon: Instagram },
+    { href: resolvedSocials.facebook, label: 'Facebook', Icon: Facebook },
+    { href: resolvedSocials.youtube, label: 'YouTube', Icon: Youtube },
+    { href: resolvedSocials.twitter, label: 'X (Twitter)', Icon: AtSign },
+  ].filter((s) => isSocialProfileUrl(s.href));
 
   const shopLinks: FooterLink[] = [
     { label: 'Commercial Coffee Machines', href: '/category/commercial-coffee-machines' },

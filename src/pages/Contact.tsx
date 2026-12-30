@@ -27,6 +27,19 @@ const Contact: React.FC = () => {
     path: '/contact',
     jsonLd: [
       breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }]),
+      {
+        '@context': 'https://schema.org',
+        '@type': ['Store', 'LocalBusiness'],
+        name: 'Coffee Machines Hub',
+        url: 'https://www.coffeemachineshub.com/contact',
+        telephone: '+923104811011',
+        email: 'coffeemachineshub@gmail.com',
+        openingHours: 'Mo-Su 11:00-23:00',
+        address: [
+          { '@type': 'PostalAddress', name: 'Lahore Showroom', streetAddress: '189/F, P Block, Model Town Extension', addressLocality: 'Lahore', addressRegion: 'Punjab', addressCountry: 'PK' },
+          { '@type': 'PostalAddress', name: 'Islamabad Showroom', streetAddress: 'Street 2, Al Jannat Garden, Lehtrar Road', addressLocality: 'Islamabad', addressRegion: 'Islamabad Capital Territory', addressCountry: 'PK' },
+        ],
+      },
       ...(faqs.length > 0 ? [faqLd(faqs)] : []),
     ],
   });

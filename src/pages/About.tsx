@@ -18,7 +18,7 @@ const WHAT_WE_DO = [
 
 const WHY = [
   { title: 'Five years of experience', text: 'Five years as a leading supplier of Italian commercial coffee machines in Lahore.' },
-  { title: '300+ cafés and restaurants', text: 'We have successfully delivered equipment to 300+ cafés and restaurants.' },
+  { title: 'Two showrooms', text: 'Visit the Lahore Showroom in Model Town Extension or the Islamabad Showroom on Lehtrar Road.' },
   { title: 'Italian commercial brands', text: 'Commercial machines and grinders from brands such as La Marzocco, Sanremo, Nuova Simonelli, Victoria Arduino, Faema, Rancilio, Mahlkönig and Fiorenzato.' },
   { title: 'Support after the sale', text: 'Free Delivery & Installation in Lahore and Islamabad, with technical support and servicing across Pakistan.' },
 ];
@@ -48,7 +48,7 @@ const About: React.FC = () => {
           </h1>
           <div className="w-16 md:w-24 h-1 bg-nomad-gold mx-auto mb-6 md:mb-8 opacity-50"></div>
           <p className="text-base md:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed px-4">
-            For five years, Coffee Machines Hub has been a leading supplier of Italian commercial coffee machines in Lahore. We have successfully delivered equipment to 300+ cafés and restaurants.
+            For five years, Coffee Machines Hub has been a leading supplier of Italian commercial coffee machines in Lahore. We serve cafés, restaurants, hotels and offices from showrooms in Lahore and Islamabad.
           </p>
         </div>
 
@@ -56,12 +56,12 @@ const About: React.FC = () => {
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-16 md:mb-24">
           {[
             { v: '5 Years', l: 'Leading supplier of Italian commercial coffee machines in Lahore' },
-            { v: '300+', l: 'Cafés & restaurants supplied with equipment' },
+            { v: '4.7★', l: 'Google rating from 30 ratings' },
             { v: '2 Showrooms', l: 'Lahore & Islamabad' },
             { v: 'Free', l: 'Delivery & installation in Lahore and Islamabad' },
           ].map((s) => (
             <div key={s.v} className="bg-nomad-black text-nomad-paper rounded-2xl md:rounded-3xl p-5 md:p-8 text-center border border-nomad-gold/20">
-              <p className="font-serif text-3xl md:text-5xl text-nomad-gold font-bold mb-2 leading-none">{s.v}</p>
+              <p className="font-serif text-2xl md:text-4xl text-nomad-gold font-bold mb-2 leading-tight">{s.v}</p>
               <p className="text-xs md:text-sm text-nomad-paper/80">{s.l}</p>
             </div>
           ))}
@@ -78,7 +78,7 @@ const About: React.FC = () => {
           <h2 className="text-3xl md:text-5xl font-serif font-bold mb-6 text-nomad-black leading-tight">Five years supplying Italian commercial coffee machines</h2>
           <div className="text-gray-600 leading-relaxed space-y-4 text-base md:text-lg">
             <p>Coffee Machines Hub is a Lahore-based supplier of commercial coffee equipment. For five years, we have been a leading supplier of Italian commercial coffee machines in Lahore.</p>
-            <p>We have successfully delivered equipment to 300+ cafés and restaurants. Today we serve customers from two showrooms, in Model Town Extension, Lahore and on Lehtrar Road, Islamabad, with technical support and servicing across Pakistan.</p>
+            <p>Today we serve customers from two showrooms, in Model Town Extension, Lahore and on Lehtrar Road, Islamabad, with technical support and servicing across Pakistan.</p>
           </div>
         </section>
 

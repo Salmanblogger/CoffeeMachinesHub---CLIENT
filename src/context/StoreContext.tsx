@@ -135,7 +135,7 @@ const defaultSiteContent: SiteContent = {
 // Coffee Machines Hub does not sell coffee beans. Saved CMS text (Admin > Content)
 // may still contain old bean/roast copy; fall back to the default for any such
 // field so it never reaches customers or search engines.
-const UNWANTED_COPY = /\b(beans?|roast(ed|ing|s)?|arabica|robusta)\b/i;
+const UNWANTED_COPY = /\b(beans?|roast(ed|ing|s|ery)?|arabica|robusta|bean-to-cup)\b/i;
 
 const scrubUnwantedCopy = (value: any, fallback: any): any => {
   if (typeof value === 'string') return UNWANTED_COPY.test(value) ? fallback : value;

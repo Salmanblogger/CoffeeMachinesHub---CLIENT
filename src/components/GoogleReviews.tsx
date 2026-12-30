@@ -35,16 +35,6 @@ const GoogleG: React.FC<{ className?: string }> = ({ className }) => (
   </svg>
 );
 
-const Stars: React.FC = () => (
-  <div className="flex items-center gap-0.5 text-[#E0A100]" role="img" aria-label="Rated 5 out of 5">
-    {Array.from({ length: 5 }).map((_, i) => (
-      <svg key={i} viewBox="0 0 20 20" className="h-4 w-4 fill-current" aria-hidden="true">
-        <path d="M10 1.6l2.47 5.01 5.53.8-4 3.9.94 5.51L10 14.22l-4.94 2.6.94-5.51-4-3.9 5.53-.8L10 1.6Z" />
-      </svg>
-    ))}
-  </div>
-);
-
 const GoogleReviews: React.FC = () => (
   <section
     id="google-reviews"
@@ -58,7 +48,7 @@ const GoogleReviews: React.FC = () => (
         </h2>
         <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-nomad-gold/25 bg-nomad-paper px-4 py-2 text-[11px] md:text-xs font-bold uppercase tracking-[0.16em] text-nomad-black">
           <GoogleG className="h-4 w-4" />
-          <span>4.7 ★ on Google · 30+ Reviews</span>
+          <span>4.7 ★ on Google · 30 ratings</span>
         </p>
       </div>
 
@@ -78,9 +68,6 @@ const GoogleReviews: React.FC = () => (
                 </p>
               </div>
             </figcaption>
-            <div className="mt-4">
-              <Stars />
-            </div>
             <blockquote className="mt-4 pt-4 border-t border-nomad-black/10 text-sm md:text-[0.95rem] text-gray-600 leading-relaxed">
               “{review.quote}”
             </blockquote>

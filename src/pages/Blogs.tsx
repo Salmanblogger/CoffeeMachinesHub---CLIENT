@@ -25,8 +25,8 @@ const Blogs: React.FC = () => {
         <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Blogs', path: '/blogs' }]} />
         <div className="text-center mb-16 md:mb-32 fade-up">
           <h1 className="font-serif font-bold mb-6 md:mb-8 text-nomad-black">
-            <span className="block font-sans text-nomad-gold text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase mb-4 md:mb-6">Coffee Machine Buying Guides &amp; Café Equipment Advice for Pakistan</span>
-            <span className="block text-4xl md:text-7xl lg:text-9xl leading-[0.9]">The Journal</span>
+            <span className="block font-sans text-nomad-gold text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase mb-4 md:mb-6">The Journal</span>
+            <span className="block text-4xl md:text-6xl lg:text-7xl leading-[0.95]">Coffee Machine Buying Guides &amp; Café Equipment Advice for Pakistan</span>
           </h1>
           <div className="w-16 md:w-24 h-1 bg-nomad-gold mx-auto mb-6 md:mb-8 opacity-50"></div>
           <p className="text-base md:text-2xl font-serif italic text-gray-500 max-w-2xl mx-auto leading-relaxed px-4">

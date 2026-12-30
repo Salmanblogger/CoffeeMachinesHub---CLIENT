@@ -22,11 +22,11 @@ const STATS: Stat[] = [
     Icon: Award,
   },
   {
-    target: 300,
+    target: 2,
     decimals: 0,
-    suffix: '+',
-    title: 'Cafés & Restaurants Equipped',
-    description: 'Trusted by specialty cafés, restaurants, and hospitality setups nationwide.',
+    suffix: '',
+    title: 'Showrooms',
+    description: 'Lahore Model Town Extension and Islamabad Lehtrar Road, open daily 11:00 AM – 11:00 PM.',
     Icon: Store,
   },
   {
@@ -34,7 +34,7 @@ const STATS: Stat[] = [
     decimals: 1,
     suffix: '★',
     title: 'Google Rated',
-    description: 'Rated 4.7 out of 5 across 30+ verified Google reviews from Pakistani café owners.',
+    description: 'Rated 4.7 out of 5 from 30 Google ratings.',
     Icon: Star,
   },
   {

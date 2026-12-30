@@ -9,10 +9,7 @@ import GoogleReviews from '../components/GoogleReviews';
 import Consultation from '../components/Consultation';
 import { useStore } from '../context/StoreContext';
 import { ArrowRight, Search, Quote } from 'lucide-react';
-import { Product } from '../types';
 import { useSeo, DEFAULT_TITLE, DEFAULT_DESCRIPTION, whatsAppUrl } from '../utils/seo';
-import { isQuoteProduct } from '../data/defaultProducts';
-import { productImageAlt } from '../data/productContent';
 import { BEST_SELLER_IDS, ESSENTIALS_IDS, productsByIds } from '../data/homeCatalog';
 import CommercialBuyerGuides from '../components/guides/CommercialBuyerGuides';
 import CafePlanningTools from '../components/CafePlanningTools';
@@ -233,20 +230,7 @@ const Home: React.FC = () => {
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-10 md:gap-x-8 md:gap-y-16">
                     {favoriteProducts.map((product, idx) => (
                          <div key={product.id} className="fade-up-init" style={{ transitionDelay: `${idx * 0.1}s` }}>
-                            <div className="group cursor-pointer">
-                                <Link to={`/product/${product.id}`} className="block relative aspect-square rounded-2xl overflow-hidden bg-white/5 mb-4 md:mb-6">
-                                    <img src={product.image} alt={productImageAlt(product)} className="w-full h-full object-cover opacity-90 group-hover:scale-110 group-hover:opacity-100 transition-all duration-700" loading="lazy" />
-                                    {product.soldOut && <div className="absolute top-4 left-4 bg-nomad-gold text-white text-[10px] font-bold px-2 py-1 uppercase rounded-sm">Sold Out</div>}
-                                </Link>
-                                <h3 className="text-sm md:text-lg font-bold font-serif mb-1 group-hover:text-nomad-gold transition-colors line-clamp-2">{product.title}</h3>
-                                <p className="text-nomad-gold text-[10px] md:text-sm uppercase tracking-wider mb-2">{product.category}</p>
-                                <div className="flex flex-wrap items-center gap-3">
-                                  {isQuoteProduct(product) && (
-                                    <Link to={`/product/${product.id}?tab=price`} className="inline-flex items-center bg-nomad-gold text-white text-[10px] font-bold uppercase tracking-widest px-4 py-2 rounded-full hover:bg-white hover:text-nomad-black transition-colors">Get Price</Link>
-                                  )}
-                                  <Link to={`/product/${product.id}`} className="text-[10px] font-bold uppercase tracking-widest border-b border-nomad-gold/30 pb-1 hover:text-nomad-gold transition-colors">View Details</Link>
-                                </div>
-                            </div>
+                            <ProductCard product={product} variant="poster" />
                          </div>
                     ))}
                     {favoriteProducts.length === 0 && dataLoading && [0, 1, 2, 3].map(i => (

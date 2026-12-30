@@ -163,7 +163,7 @@ const ProductDetail = () => {
   const phoneHref = 'tel:' + PHONE;
 
   return (
-    <div className="pt-28 md:pt-32 pb-20 animate-fade-in bg-nomad-paper min-h-screen">
+    <div className="pt-28 md:pt-32 pb-28 md:pb-20 animate-fade-in bg-nomad-paper min-h-screen">
       {showToast && (
         <div className="fixed top-24 left-1/2 -translate-x-1/2 z-[70] animate-toast-in w-[90%] md:w-auto">
           <div className="bg-nomad-black text-white px-6 py-4 rounded-full shadow-2xl flex items-center gap-4">
@@ -310,13 +310,13 @@ const ProductDetail = () => {
                 </div>
               )}
 
-              {product.id === 'nuova-simonelli-appia-life' && (
+              {isQuote && (
                 <a href={quoteUrl} target="_blank" rel="noopener noreferrer" className="w-full bg-green-600 hover:bg-green-500 text-white py-4 rounded-full text-xs font-bold tracking-[0.15em] uppercase flex items-center justify-center gap-3">
-                  <MessageCircle size={18} /> WhatsApp quote for Black or White
+                  <MessageCircle size={18} /> WhatsApp for a quote
                 </a>
               )}
               <WhatsAppIntents product={product} />
-              {product.id === 'nuova-simonelli-appia-life' && (
+              {isQuote && (
                 <a href={showroomUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-nomad-black border-b border-nomad-gold pb-1">
                   View in Lahore or Islamabad showroom
                 </a>
@@ -366,11 +366,9 @@ const ProductDetail = () => {
                   <button onClick={handleGetPrice} className="bg-nomad-black text-white px-8 py-4 rounded-full text-xs font-bold tracking-[0.2em] uppercase hover:bg-nomad-gold transition-colors inline-flex items-center gap-3">
                     <Tag size={18} /> Get Price
                   </button>
-                  {product.id === 'nuova-simonelli-appia-life' && (
-                    <a href={quoteUrl} target="_blank" rel="noopener noreferrer" className="bg-green-600 hover:bg-green-500 text-white px-8 py-4 rounded-full text-xs font-bold tracking-[0.15em] uppercase inline-flex items-center gap-3">
-                      <MessageCircle size={18} /> Get Price on WhatsApp
-                    </a>
-                  )}
+                  <a href={quoteUrl} target="_blank" rel="noopener noreferrer" className="bg-green-600 hover:bg-green-500 text-white px-8 py-4 rounded-full text-xs font-bold tracking-[0.15em] uppercase inline-flex items-center gap-3">
+                    <MessageCircle size={18} /> Get Price on WhatsApp
+                  </a>
                 </div>
               )}
             </div>
@@ -390,7 +388,8 @@ const ProductDetail = () => {
                     {groupCount === 3 && <>Configuration quoted: <strong>3-Group flagship</strong> (2-Group availability upon request). </>}
                     Commercial coffee equipment pricing in Pakistan depends on configuration, finish and the current import exchange rate, so we share a current written quote instead of a fixed list price.
                   </p>
-                  {!isQuote && <p className="text-lg font-bold text-nomad-black">Indicative price: Rs. {product.price.toLocaleString()} <span className="text-xs font-normal text-gray-500">(confirm current price on WhatsApp)</span></p>}
+                  {!isQuote && product.price > 0 && <p className="text-lg font-bold text-nomad-black">Indicative price: Rs. {product.price.toLocaleString()} <span className="text-xs font-normal text-gray-500">(confirm current price on WhatsApp)</span></p>}
+                  {!isQuote && !(product.price > 0) && <p className="text-lg font-bold text-nomad-black">Price on Request</p>}
                 </section>
               </div>
               <div className="lg:col-span-2">
@@ -422,7 +421,7 @@ const ProductDetail = () => {
           )}
         </div>
 
-        {product.id === 'nuova-simonelli-appia-life' && <ProductQuotePanel product={product} finish={selectedFinish?.name} />}
+        {isQuote && <ProductQuotePanel product={product} finish={selectedFinish?.name} />}
 
         {/* Key features */}
         {features.length > 0 && (
@@ -518,6 +517,16 @@ const ProductDetail = () => {
           </section>
         )}
       </div>
+
+      {isQuote && !product.soldOut && (
+        <div className="md:hidden fixed bottom-0 inset-x-0 z-[80] bg-nomad-paper/95 backdrop-blur border-t border-nomad-black/10 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+          <div className="flex gap-2">
+            <button onClick={handleGetPrice} className="flex-1 bg-nomad-black text-white py-3.5 rounded-full text-[11px] font-bold uppercase tracking-widest">Get Price</button>
+            <a href={quoteUrl} target="_blank" rel="noopener noreferrer" className="flex-1 bg-green-600 text-white py-3.5 rounded-full text-[11px] font-bold uppercase tracking-widest text-center">WhatsApp</a>
+            <a href={'tel:' + PHONE} className="px-4 py-3.5 rounded-full border border-nomad-black/20 text-[11px] font-bold uppercase tracking-widest">Call</a>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

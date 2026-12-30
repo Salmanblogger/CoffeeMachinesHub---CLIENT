@@ -9,7 +9,7 @@ const FeaturesBanner: React.FC = () => {
       {/* Brands Section: official logos, self-hosted */}
       <div className="mb-20 container mx-auto px-6 max-w-6xl">
           <div className="text-center mb-12">
-              <h2 className="text-[10px] font-bold uppercase tracking-[0.3em] text-nomad-black/40">Commercial Coffee Machine Brands We Supply</h2>
+              <h2 className="text-[10px] font-bold uppercase tracking-[0.3em] text-nomad-black/70">Commercial Coffee Machine Brands We Supply</h2>
           </div>
 
           <div className="grid grid-cols-1 gap-12">

@@ -109,7 +109,16 @@ const PageWrapper = ({ children }: { children?: React.ReactNode }) => {
 
 const LayoutWithHeaderFooter = ({ children }: { children?: React.ReactNode }) => {
   const [footerHeight, setFooterHeight] = useState(0);
+  const [revealFooter, setRevealFooter] = useState(false);
   const footerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const media = window.matchMedia('(min-width: 768px)');
+    const sync = () => setRevealFooter(media.matches);
+    sync();
+    media.addEventListener('change', sync);
+    return () => media.removeEventListener('change', sync);
+  }, []);
 
   useEffect(() => {
     if (!footerRef.current) return;
@@ -128,18 +137,13 @@ const LayoutWithHeaderFooter = ({ children }: { children?: React.ReactNode }) =>
     <div className="flex flex-col min-h-screen relative">
       <Header />
       
-      {/* 
-        Stacking Context Strategy for Footer Reveal:
-        1. Content Wrapper (z-10): Contains Header, Main, FeaturesBanner.
-           It is transparent to allow FeaturesBanner's rounded corners to show the footer behind.
-           It has margin-bottom equal to footer height to allow scrolling "past" content.
-        2. Footer (z-0): Fixed at bottom. Visible when Content Wrapper scrolls up.
-      */}
+      {/* Desktop keeps the footer reveal. Mobile uses a normal footer so the tall
+          link columns do not leave a long empty brown scroll. */}
       <div 
         className="relative z-10"
-        style={{ marginBottom: `${footerHeight}px` }}
+        style={revealFooter ? { marginBottom: `${footerHeight}px` } : undefined}
       >
-        <main className="flex-grow min-h-screen">
+        <main id="main-content" className="flex-grow min-h-screen">
           {children}
         </main>
         <FeaturesBanner />
@@ -147,7 +151,7 @@ const LayoutWithHeaderFooter = ({ children }: { children?: React.ReactNode }) =>
 
       <div 
         ref={footerRef}
-        className="fixed bottom-0 left-0 w-full z-0"
+        className={revealFooter ? 'fixed bottom-0 left-0 w-full z-0' : 'relative z-10'}
       >
         <Footer />
       </div>

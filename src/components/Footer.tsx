@@ -116,7 +116,7 @@ const Footer: React.FC = () => {
         </div>
 
         <div className="border-t border-nomad-gold/20 pt-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-          <p className="text-nomad-paper/50 text-xs font-mono">© {new Date().getFullYear()} Coffee Machines Hub. All rights reserved.</p>
+          <p className="text-nomad-paper/50 text-xs">© {new Date().getFullYear()} Coffee Machines Hub. All rights reserved.</p>
           {socials.length > 0 && (
             <div className="flex space-x-8">
               {socials.map(({ href, label, Icon }) => (

@@ -180,7 +180,7 @@ const Shop: React.FC = () => {
     <div className="animate-fade-in min-h-screen bg-nomad-paper">
       
       {/* --- Editorial Header (Rectangular Bottom) --- */}
-      <div className="bg-nomad-black text-white pt-32 pb-32 md:pt-40 md:pb-48 relative z-30">
+      <div className="bg-nomad-black text-white pt-32 pb-24 md:pt-40 md:pb-48 relative z-30">
         <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
           <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
           {/* Abstract Gradient Blob */}
@@ -260,11 +260,11 @@ const Shop: React.FC = () => {
       </div>
 
       {/* --- Main Content Area (Rounded Cut Top) --- */}
-      <div className="bg-nomad-paper rounded-t-[3rem] md:rounded-t-[5rem] -mt-16 md:-mt-24 relative z-20 pt-8 pb-20 shadow-[0_-20px_60px_rgba(0,0,0,0.1)]">
+      <div className="bg-nomad-paper rounded-t-[3rem] md:rounded-t-[5rem] -mt-10 md:-mt-24 relative z-20 pt-10 md:pt-8 pb-20 shadow-[0_-20px_60px_rgba(0,0,0,0.1)]">
           {/* Sticky filter stays with the product grid so it cannot cover the buyer guides below. */}
           <div>
           {/* --- Sticky Filter Bar --- */}
-          <div className="sticky top-[70px] md:top-[74px] z-40 transition-all duration-300 mb-8">
+          <div className="sticky top-[76px] md:top-[88px] z-40 transition-all duration-300 mb-8">
             <div className="container mx-auto px-6 md:px-12">
                {/* Inner container with backdrop for stickiness */}
                <div className="bg-nomad-paper/95 backdrop-blur-md border border-nomad-black/5 rounded-2xl shadow-sm py-3 md:py-4 px-4 flex flex-row justify-between items-center gap-4">
@@ -310,9 +310,7 @@ const Shop: React.FC = () => {
                             <div className="absolute right-0 top-full mt-4 w-40 md:w-48 bg-white rounded-xl shadow-xl border border-gray-100 py-2 z-50 animate-in fade-in slide-in-from-top-2 overflow-hidden">
                                 {[
                                   { label: 'Featured', value: 'featured' },
-                                  { label: 'Newest', value: 'newest' },
-                                  { label: 'Price: Low to High', value: 'price-low' },
-                                  { label: 'Price: High to Low', value: 'price-high' }
+                                  { label: 'Newest', value: 'newest' }
                                 ].map((option) => (
                                   <button
                                     key={option.value}

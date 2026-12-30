@@ -35,10 +35,10 @@ const CategoryCard: React.FC<CategoryCardProps> = ({ title, video }) => {
             alt={tile.alt} 
             onLoad={() => setImageLoaded(true)}
             onError={() => setImgSrc('/images/placeholders/machines.svg')}
-            className={`w-full h-full transition-opacity duration-1000 ${imageLoaded ? 'opacity-100' : 'opacity-0'} ${contain ? 'object-contain object-center px-5 pt-6 pb-28 md:px-7 md:pt-8 md:pb-32' : 'object-cover'}`}
+            className={`w-full h-full transition-opacity duration-1000 ${imageLoaded ? 'opacity-100' : 'opacity-0'} ${contain ? 'object-contain object-center px-5 pt-5 pb-24 md:px-7 md:pt-8 md:pb-28' : 'object-cover'}`}
             loading="lazy"
          />
-         <div className={`absolute inset-0 bg-gradient-to-t from-nomad-black/95 via-nomad-black/35 to-transparent transition-opacity duration-700 ${contain ? 'opacity-95 group-hover:opacity-80' : 'opacity-90 group-hover:opacity-60'}`}></div>
+         <div className={`absolute inset-0 bg-gradient-to-t from-nomad-black via-nomad-black/55 to-transparent transition-opacity duration-700 ${contain ? 'opacity-100 group-hover:opacity-90' : 'opacity-95 group-hover:opacity-70'}`}></div>
       </div>
 
       {isPlayableVideo(video) && (
@@ -53,12 +53,12 @@ const CategoryCard: React.FC<CategoryCardProps> = ({ title, video }) => {
         </div>
       )}
 
-      <div className="absolute inset-0 p-8 md:p-10 flex flex-col justify-end items-center text-center z-20 pointer-events-none">
-        <h3 className="font-serif font-bold text-3xl md:text-4xl lg:text-3xl xl:text-4xl text-white mb-5 tracking-tight drop-shadow-2xl transition-transform duration-500 group-hover:-translate-y-2">
+      <div className="absolute inset-0 p-5 md:p-8 flex flex-col justify-end items-center text-center z-20 pointer-events-none">
+        <h3 className="font-serif font-bold text-2xl md:text-3xl text-white mb-3 tracking-tight drop-shadow-2xl transition-transform duration-500 group-hover:-translate-y-1">
             {title}
         </h3>
         <div className="overflow-hidden">
-            <span className="inline-block text-[10px] font-bold uppercase tracking-[0.4em] text-nomad-gold opacity-0 translate-y-10 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-700 delay-100">
+            <span className="inline-block text-[10px] font-bold uppercase tracking-[0.3em] text-nomad-gold opacity-100 md:opacity-0 md:translate-y-6 md:group-hover:opacity-100 md:group-hover:translate-y-0 transition-all duration-500">
                 Explore Collection
             </span>
         </div>

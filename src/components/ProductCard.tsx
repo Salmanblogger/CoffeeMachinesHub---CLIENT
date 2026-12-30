@@ -125,7 +125,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, variant = 'simple' }
             <span className="text-[10px] font-bold uppercase tracking-widest text-nomad-gold bg-nomad-gold/10 px-3 py-1.5 rounded-full">Price on Request</span>
             <Link
               to={`/product/${product.id}?tab=price`}
-              className="inline-flex items-center gap-2 bg-nomad-black text-white text-[11px] font-bold uppercase tracking-widest px-5 py-2.5 rounded-full hover:bg-nomad-gold transition-colors"
+              className="inline-flex items-center gap-2 bg-nomad-black text-white text-[11px] font-bold uppercase tracking-widest px-5 py-3 min-h-11 rounded-full hover:bg-nomad-gold transition-colors"
             >
               <Tag size={14} />
               Get Price

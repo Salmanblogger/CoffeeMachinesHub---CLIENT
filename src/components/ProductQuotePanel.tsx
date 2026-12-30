@@ -52,7 +52,7 @@ const ProductQuotePanel: React.FC<Props> = ({ product, finish }) => {
         <span className="text-nomad-gold text-xs font-bold tracking-[0.2em] uppercase">Price on Request</span>
         <h2 id="quote-panel-heading" className="text-2xl md:text-3xl font-serif font-bold mt-2 mb-3">{product.quoteHeading || 'Get a quote for the ' + product.title}</h2>
         <p className="text-gray-600 leading-relaxed mb-6">
-          Tell us the finish and your city. Coffee Machines Hub replies on WhatsApp with the current Appia Life price in Pakistan and availability in Black or White.
+          Tell us {product.finishes && product.finishes.length > 0 ? 'the finish and ' : ''}your city. Coffee Machines Hub replies on WhatsApp with the current price for the {product.title} and availability.
         </p>
         <form onSubmit={sendInquiry} className="space-y-4">
           <div className="grid sm:grid-cols-2 gap-4">

@@ -31,7 +31,7 @@ const WhatsAppWidget: React.FC = () => {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-[90] flex flex-col items-end pointer-events-none">
+    <div className="fixed bottom-[max(5.5rem,calc(env(safe-area-inset-bottom)+4.5rem))] md:bottom-6 right-4 md:right-6 z-[90] flex flex-col items-end pointer-events-none">
       
       {/* Chat Window */}
       <div 

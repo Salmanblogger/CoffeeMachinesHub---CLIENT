@@ -14,8 +14,8 @@ export const SHOP_CATEGORIES = [
     name: 'Machines',
     slug: 'commercial-coffee-machines', // primary URL (was /category/machines, now a 301)
     guides: [{ label: '2026 Pakistan price guide', path: '/commercial-coffee-machine-prices-pakistan' }, { label: 'La Marzocco', path: '/brands/la-marzocco' }, { label: 'Nuova Simonelli', path: '/brands/nuova-simonelli' }, { label: 'Rancilio', path: '/brands/rancilio' }, { label: 'Lahore showroom', path: '/commercial-coffee-machines-lahore' }, { label: 'Islamabad showroom', path: '/commercial-coffee-machines-islamabad' }, { label: '1-group vs 2-group vs 3-group machines', path: '/blogs/1-group-vs-2-group-vs-3-group-espresso-machine' }, { label: 'Commercial café bar layout & workflow', path: '/blogs/commercial-cafe-bar-layout-workflow-pakistan' }, { label: 'Espresso machine power & backup', path: '/blogs/commercial-espresso-machine-power-backup-pakistan' }, { label: 'Heat exchanger vs multi-boiler', path: '/blogs/heat-exchanger-vs-multi-boiler-commercial-espresso-machine-pakistan' }], // buying guides linked under the category intro
-    title: 'Commercial Espresso Machines for Cafés | Pakistan',
-    description: 'Shop Italian commercial espresso machines for cafés in Pakistan: La Marzocco, Nuova Simonelli, Faema, Rancilio. Free delivery & installation, Lahore, Islamabad.',
+    title: 'Commercial Espresso Machines Pakistan | Café Shop',
+    description: 'Shop Italian commercial espresso machines for cafés: La Marzocco, Nuova Simonelli, Faema, Rancilio. Free delivery in Lahore and Islamabad. WhatsApp a quote.',
     h1: 'Commercial Espresso Machines in Pakistan',
     intro: 'Commercial coffee machines and espresso machines for cafés, restaurants, hotels and offices, from brands such as La Marzocco, Victoria Arduino, Nuova Simonelli, Faema, La San Marco, Slayer, Conti, CAYE, Tempesta, FETCO and Bunn. Every machine is quoted on request, with Free Delivery & Installation in Lahore and Islamabad.',
     match: ['machines', 'espresso machine', 'commercial espresso machines', 'commercial coffee machine', 'coffee machine', 'multi group machines'],

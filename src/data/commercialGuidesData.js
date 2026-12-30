@@ -222,7 +222,7 @@ export const GUIDES_BY_PAGE = {
   'pre-owned': ['preowned-inspection'],
   services: ['maintenance-schedule', 'site-readiness'],
   'grinders-pakistan': ['grinder-guide'],
-  'prices-2026': ['machine-sizing', 'grinder-guide'],
+  'prices-2027': ['machine-sizing', 'grinder-guide'],
   'repair-lahore': ['maintenance-schedule'],
   'repair-islamabad': ['maintenance-schedule'],
 };

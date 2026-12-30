@@ -128,13 +128,13 @@ export const ACADEMY_FAQS = [
 export const BUNDLES_PAGE = {
   path: '/cafe-setup-bundles-pakistan',
   file: 'cafe-setup-bundles-pakistan.html',
-  title: 'Café Setup Bundles Pakistan | Matcha & Cold Bar',
+  title: 'Café Setup Bundles Pakistan | Machine & Grinder',
   description:
-    'Turnkey café, matcha and cold-bar setup bundles in Pakistan. 1-group, 2-group and pre-owned commercial packages. Price on Request. WhatsApp for a quote.',
-  h1: 'Turnkey Café and Matcha / Cold Bar Setup Bundles in Pakistan',
+    'Café setup bundles in Pakistan: 1-group, 2-group matcha cold-bar and pre-owned packages. Price on Request. WhatsApp +92 310 4811011 for a quote.',
+  h1: 'Café Setup Bundles for Machines, Grinders and Cold Bars',
   eyebrow: 'Turnkey commercial packages',
   intro:
-    'Coffee Machines Hub packages commercial espresso machines, grinders, blenders and barista tools for bakeries, specialty cafés and first-time operators in Lahore, Islamabad and across Pakistan. Every bundle is Price on Request.',
+    'Coffee Machines Hub packages commercial espresso machines, grinders, blenders and barista tools for bakeries, specialty cafés and first-time operators in Lahore, Islamabad and across Pakistan. Every bundle is Price on Request. Manual grinders start from Rs 80,000 and automatic grinders from Rs 180,000. Free Delivery & Installation apply in Lahore and Islamabad.',
 };
 
 export const CAFE_BUNDLES = [
@@ -199,13 +199,13 @@ export const BUNDLE_FAQS = [
 export const OFFICE_PAGE = {
   path: '/office-coffee-machines-pakistan',
   file: 'office-coffee-machines-pakistan.html',
-  title: 'Office Coffee Machines Pakistan | Corporate Setup',
+  title: 'Office Coffee Machines Pakistan | Super-Automatic',
   description:
-    'Office and corporate coffee machine setups in Pakistan. Super-automatic and compact espresso machines for offices, clinics and lounges. WhatsApp a quote.',
-  h1: 'Office and Corporate Coffee Machine Setups in Pakistan',
+    'Office coffee machines in Pakistan for corporate pantries, clinics and lounges. Super-automatic setups, free install in Lahore and Islamabad.',
+  h1: 'Office Coffee Machines for Corporate Setups in Pakistan',
   eyebrow: 'Offices, clinics and lounges',
   intro:
-    'Coffee Machines Hub supplies commercial super-automatic and compact espresso machine setups for corporate offices, coworking spaces, clinics and executive lounges in Lahore, Islamabad and nationwide.',
+    'Coffee Machines Hub supplies commercial super-automatic and compact espresso machine setups for corporate offices, coworking spaces, clinics and executive lounges in Lahore, Islamabad and nationwide. Machines are Price on Request. Free Delivery & Installation apply in Lahore and Islamabad. WhatsApp +92 310 4811011 for a written quote.',
 };
 
 export const OFFICE_POINTS = [

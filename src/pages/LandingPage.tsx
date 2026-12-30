@@ -84,10 +84,22 @@ const LandingPage: React.FC = () => {
             {page.mapUrl && (
               <a href={page.mapUrl} target="_blank" rel="noopener noreferrer" className="inline-block mt-4 text-xs font-bold uppercase tracking-widest text-nomad-gold border-b border-nomad-gold pb-1">Open Google Maps</a>
             )}
+            {page.mapUrl && (
+              <iframe
+                title={page.h1 + ' map'}
+                src={page.mapUrl.includes('Islamabad') ? 'https://maps.google.com/maps?q=Coffee%20Machines%20Hub%20Islamabad&z=16&output=embed' : 'https://maps.google.com/maps?q=Coffee%20Machines%20Hub%20Lahore&z=16&output=embed'}
+                className="mt-6 w-full h-64 rounded-2xl border-0"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            )}
+            {(page.id === 'lahore' || page.id === 'islamabad' || page.id === 'repair-lahore' || page.id === 'repair-islamabad') && (
+              <p className="text-gray-600 mt-4">Open daily 11:00 AM – 11:00 PM · WhatsApp +92 310 4811011</p>
+            )}
           </section>
         )}
 
-        {(page.id === 'grinders-pakistan' || page.id === 'prices-2026' || page.id === 'repair-lahore' || page.id === 'repair-islamabad') && (
+        {(page.id === 'grinders-pakistan' || page.id === 'prices-2027' || page.id === 'repair-lahore' || page.id === 'repair-islamabad') && (
           <CommercialBuyerGuides page={page.id} tone="paper" embedded />
         )}
 

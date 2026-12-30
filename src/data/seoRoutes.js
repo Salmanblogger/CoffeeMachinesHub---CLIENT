@@ -4,15 +4,15 @@
 export const SEO_ROUTES = {
   "home": {
     "path": "/",
-    "title": "Italian Commercial Espresso Machines | Coffee Machines Hub",
-    "description": "Italian commercial espresso machines in Pakistan. Visit Lahore & Islamabad showrooms. Free delivery & installation. WhatsApp for a quote.",
+    "title": "Coffee Machines in Lahore & Islamabad | Coffee Machines Hub",
+    "description": "Coffee machines in Lahore and Islamabad. Italian commercial espresso machines, free delivery and installation, WhatsApp +92 310 4811011 for a quote.",
     "h1": "Coffee Machines Hub: Italian Commercial Coffee Machines in Lahore",
     "intro": "For five years, Coffee Machines Hub has been a leading supplier of Italian commercial coffee machines in Lahore, and we have successfully delivered equipment to 300+ cafés and restaurants. We supply commercial espresso machines, automatic coffee grinders and barista equipment, with Free Delivery & Installation in Lahore and Islamabad and technical support across Pakistan."
   },
   "shop": {
     "path": "/shop",
-    "title": "Commercial Coffee Machines Pakistan",
-    "description": "Shop commercial espresso machines, grinders and barista equipment in Pakistan. Lahore & Islamabad showrooms. Free delivery & installation. WhatsApp for a quote.",
+    "title": "Shop Commercial Coffee Machines in Pakistan",
+    "description": "Shop commercial espresso machines, grinders and barista equipment. Lahore and Islamabad showrooms, free delivery and installation. WhatsApp for a quote.",
     "h1": "Commercial Coffee Machines & Automatic Grinders in Pakistan",
     "intro": "Shop commercial coffee machines, commercial espresso machines, automatic coffee grinders and barista equipment. Ask for current coffee machine prices on WhatsApp +923104811011."
   },

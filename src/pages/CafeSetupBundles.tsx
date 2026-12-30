@@ -68,7 +68,7 @@ const CafeSetupBundles: React.FC = () => {
         <p className="text-gray-600">
           Compare catalog packages on <Link to="/cafe-setup-packages" className="text-nomad-gold underline">café setup packages</Link>, browse the{' '}
           <Link to="/shop" className="text-nomad-gold underline">shop</Link>, or read the{' '}
-          <Link to="/commercial-coffee-machine-prices-pakistan" className="text-nomad-gold underline">2026 price guide</Link>.
+          <Link to="/commercial-coffee-machine-prices-pakistan" className="text-nomad-gold underline">2027 price guide</Link>.
         </p>
       </div>
     </div>

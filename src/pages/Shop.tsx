@@ -214,7 +214,7 @@ const Shop: React.FC = () => {
            {!slug && !searchParam ? (
              <p className="mt-3 text-gray-400 text-xs md:text-sm animate-slide-up" style={{ animationDelay: '0.25s' }}>
                Buying guides:{' '}
-               <Link to="/commercial-coffee-machine-prices-pakistan" className="text-nomad-gold hover:underline">2026 price guide</Link>
+               <Link to="/commercial-coffee-machine-prices-pakistan" className="text-nomad-gold hover:underline">2027 price guide</Link>
                {' · '}
                <Link to="/brands/la-marzocco" className="text-nomad-gold hover:underline">La Marzocco</Link>
                {' · '}

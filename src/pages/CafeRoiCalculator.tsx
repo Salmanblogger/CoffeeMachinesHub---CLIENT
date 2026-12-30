@@ -96,7 +96,7 @@ const CafeRoiCalculator: React.FC = () => {
         <section>
           <h2 className="text-2xl md:text-4xl font-serif font-bold text-nomad-black mb-4">How to read coffee shop setup cost in Pakistan</h2>
           <p className="text-gray-600 leading-relaxed mb-4">Start with daily cups and the average selling price, then subtract ingredient and milk cost. The remaining gross profit is what can repay the commercial espresso machine, grinder and bar tools. Rent, staff and utilities are not included, so add those separately before you commit to a site.</p>
-          <p className="text-gray-600 leading-relaxed">Coffee Machines Hub quotes catalog machines as Price on Request. After you test a few PKR scenarios, book a demo at the Lahore Showroom or Islamabad Showroom, or send the calculator totals on WhatsApp {PHONE_DISPLAY} for a tailored quote. See also the <Link to="/commercial-coffee-machine-prices-pakistan" className="text-nomad-gold underline">2026 price guide</Link> and <Link to="/cafe-setup-packages" className="text-nomad-gold underline">café setup packages</Link>.</p>
+          <p className="text-gray-600 leading-relaxed">Coffee Machines Hub quotes catalog machines as Price on Request. After you test a few PKR scenarios, book a demo at the Lahore Showroom or Islamabad Showroom, or send the calculator totals on WhatsApp {PHONE_DISPLAY} for a tailored quote. See also the <Link to="/commercial-coffee-machine-prices-pakistan" className="text-nomad-gold underline">2027 price guide</Link> and <Link to="/cafe-setup-packages" className="text-nomad-gold underline">café setup packages</Link>.</p>
         </section>
 
         <section>

@@ -266,7 +266,7 @@ const Home: React.FC = () => {
               ))}
             </div>
             <p className="mt-8 text-gray-600">
-              Need installation, repair or barista training? See <Link to="/services" className="text-nomad-gold underline">services</Link>, <Link to="/coffee-academy-pakistan" className="text-nomad-gold underline">Coffee Academy Pakistan</Link>, the <Link to="/commercial-coffee-machines-lahore" className="text-nomad-gold underline">Lahore showroom</Link>, the <Link to="/commercial-coffee-machines-islamabad" className="text-nomad-gold underline">Islamabad showroom</Link>, or message <a href={contactWhatsApp} target="_blank" rel="noreferrer" className="text-nomad-gold underline">WhatsApp +92 310 4811011</a>.
+              Need installation, repair or barista training? See <Link to="/services" className="text-nomad-gold underline">services</Link>, <Link to="/coffee-academy-pakistan" className="text-nomad-gold underline">Coffee Academy Pakistan</Link>, <Link to="/espresso-machine-repair-islamabad" className="text-nomad-gold underline">Islamabad repair</Link>, <Link to="/cafe-setup-bundles-pakistan" className="text-nomad-gold underline">café setup bundles</Link>, <Link to="/office-coffee-machines-pakistan" className="text-nomad-gold underline">office coffee machines</Link>, the <Link to="/commercial-coffee-machines-lahore" className="text-nomad-gold underline">Lahore showroom</Link>, the <Link to="/commercial-coffee-machines-islamabad" className="text-nomad-gold underline">Islamabad showroom</Link>, or message <a href={contactWhatsApp} target="_blank" rel="noreferrer" className="text-nomad-gold underline">WhatsApp +92 310 4811011</a>.
             </p>
           </div>
         </div>

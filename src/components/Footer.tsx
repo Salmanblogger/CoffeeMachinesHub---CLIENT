@@ -47,7 +47,7 @@ const Footer: React.FC = () => {
   ];
   const toolLinks: FooterLink[] = [
     ...CAFE_PLANNING_TOOLS.map((tool) => ({ label: tool.title, href: tool.href })),
-    { label: '2026 price guide', href: '/commercial-coffee-machine-prices-pakistan' },
+    { label: '2027 price guide', href: '/commercial-coffee-machine-prices-pakistan' },
   ];
   const serviceLinks: FooterLink[] = [
     { label: 'Services', href: '/services' },

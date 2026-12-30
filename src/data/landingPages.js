@@ -121,7 +121,7 @@ export const LANDING_PAGES = [
       {
         h2: 'Why cafés choose La Marzocco',
         paragraphs: [
-          'La Marzocco is known for saturated group heads and dual or multi-boiler stability, which helps specialty cafés hold brew temperature through a long service. Coffee Machines Hub has supplied Italian commercial coffee machines in Pakistan for 5+ years, with showrooms in Lahore and Islamabad.',
+          'La Marzocco is known for saturated group heads and dual or multi-boiler stability, which helps specialty cafés hold brew temperature through a long service. Coffee Machines Hub has supplied Italian commercial coffee machines in Pakistan for 5+ years and has equipped 300+ cafés and restaurants.',
         ],
       },
       {
@@ -269,7 +269,7 @@ export const LANDING_PAGES = [
         h2: 'Visit the Lahore showroom',
         paragraphs: [
           'Lahore showroom: 189/F, P Block, Model Town Extension, Lahore. Open daily 11:00 AM – 11:00 PM. WhatsApp or call +92 310 4811011.',
-          'Coffee Machines Hub has spent 5+ years supplying Italian commercial coffee machines in Pakistan, with showrooms in Lahore and Islamabad.',
+          'Coffee Machines Hub has spent 5+ years supplying Italian commercial coffee machines in Pakistan and has equipped 300+ cafés and restaurants.',
         ],
       },
       {
@@ -536,7 +536,7 @@ export const LANDING_PAGES = [
         h2: 'How Karachi buyers order',
         paragraphs: [
           'Visit or book a demo at the Lahore Showroom or Islamabad Showroom, or start with a WhatsApp quote. We confirm current stock, Price on Request figures, and delivery plus installation charges for Karachi before you order.',
-          'Coffee Machines Hub has supplied Italian commercial coffee machines in Pakistan for 5+ years, with showrooms in Lahore and Islamabad.',
+          'Coffee Machines Hub has supplied Italian commercial coffee machines in Pakistan for 5+ years and has equipped 300+ cafés and restaurants.',
         ],
       },
       {

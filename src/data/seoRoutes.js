@@ -7,7 +7,7 @@ export const SEO_ROUTES = {
     "title": "Italian Commercial Espresso Machines | Coffee Machines Hub",
     "description": "Italian commercial espresso machines in Pakistan. Visit Lahore & Islamabad showrooms. Free delivery & installation. WhatsApp for a quote.",
     "h1": "Coffee Machines Hub: Italian Commercial Coffee Machines in Lahore",
-    "intro": "For five years, Coffee Machines Hub has been a leading supplier of Italian commercial coffee machines in Lahore. We supply commercial espresso machines, automatic coffee grinders and barista equipment, with Free Delivery & Installation in Lahore and Islamabad and technical support across Pakistan."
+    "intro": "For five years, Coffee Machines Hub has been a leading supplier of Italian commercial coffee machines in Lahore, and we have successfully delivered equipment to 300+ cafés and restaurants. We supply commercial espresso machines, automatic coffee grinders and barista equipment, with Free Delivery & Installation in Lahore and Islamabad and technical support across Pakistan."
   },
   "shop": {
     "path": "/shop",
@@ -25,10 +25,10 @@ export const SEO_ROUTES = {
   },
   "about": {
     "path": "/about",
-    "title": "About Coffee Machines Hub | Lahore & Islamabad",
-    "description": "Coffee Machines Hub: five years as a leading supplier of Italian commercial coffee machines in Lahore, with showrooms in Lahore and Islamabad.",
+    "title": "About Coffee Machines Hub | 300+ Cafés & Restaurants Supplied",
+    "description": "Coffee Machines Hub: five years as a leading supplier of Italian commercial coffee machines in Lahore, with equipment delivered to 300+ cafés and restaurants.",
     "h1": "Coffee Machine Supplier in Lahore, Pakistan",
-    "intro": "For five years, Coffee Machines Hub has been a leading supplier of Italian commercial coffee machines in Lahore. We supply commercial espresso machines, automatic coffee grinders, commercial blenders and barista equipment, plus pre-owned machines that are inspected, serviced and calibrated."
+    "intro": "For five years, Coffee Machines Hub has been a leading supplier of Italian commercial coffee machines in Lahore, and we have successfully delivered equipment to 300+ cafés and restaurants. We supply commercial espresso machines, automatic coffee grinders, commercial blenders and barista equipment, plus pre-owned machines that are inspected, serviced and calibrated."
   },
   "blogs": {
     "path": "/blogs",

@@ -22,11 +22,11 @@ const STATS: Stat[] = [
     Icon: Award,
   },
   {
-    target: 2,
+    target: 300,
     decimals: 0,
-    suffix: '',
-    title: 'Showrooms',
-    description: 'Lahore Model Town Extension and Islamabad Lehtrar Road, open daily 11:00 AM – 11:00 PM.',
+    suffix: '+',
+    title: 'Cafés & Restaurants Equipped',
+    description: 'Trusted by specialty cafés, restaurants, and hospitality setups nationwide.',
     Icon: Store,
   },
   {

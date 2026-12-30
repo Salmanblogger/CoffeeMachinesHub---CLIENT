@@ -12,6 +12,7 @@ export const LANDING_PAGES = [
   {
     id: 'prices-2026',
     path: '/commercial-coffee-machine-prices-pakistan',
+    dateModified: '2026-12-30',
     file: 'commercial-coffee-machine-prices-pakistan.html',
     title: 'Commercial Espresso Machine Prices in Pakistan 2026',
     description: 'Commercial espresso machine prices in Pakistan: 1-group from Rs 375,000, 2-group from about Rs 560,000. Lahore & Islamabad. WhatsApp for a quote.',
@@ -54,6 +55,26 @@ export const LANDING_PAGES = [
             ['Automatic commercial grinder', 'From PKR 180,000', 'On-demand café grinders; final price depends on burr size and dosing'],
           ],
         },
+      },
+      {
+        "h2": "Pre-owned commercial coffee machine prices in Pakistan",
+        "paragraphs": [
+          "Used and pre-owned commercial espresso machines are quoted individually as Price on Request. The quote depends on the model, group count, boiler design and condition of the specific machine. When comparing quotes, ask what is included and check whether your existing counter, electrical supply and water connections suit the machine."
+        ],
+        "links": [
+          {
+            "label": "Used and pre-owned commercial espresso machines",
+            "path": "/category/pre-owned"
+          },
+          {
+            "label": "New vs pre-owned: full cost comparison",
+            "path": "/blogs/new-vs-preowned-commercial-coffee-machine-total-cost-pakistan"
+          },
+          {
+            "label": "Heat exchanger vs multi-boiler",
+            "path": "/blogs/heat-exchanger-vs-multi-boiler-commercial-espresso-machine-pakistan"
+          }
+        ]
       },
       {
         h2: 'What else to budget',
@@ -326,6 +347,7 @@ export const LANDING_PAGES = [
       { label: 'Commercial coffee machines', path: '/category/commercial-coffee-machines' },
       { label: 'Lahore commercial machines', path: '/commercial-coffee-machines-lahore' },
       { label: 'Islamabad buying guide', path: '/blogs/commercial-coffee-machine-islamabad-buying-guide' },
+      { label: 'Islamabad showroom visit guide', path: '/blogs/commercial-coffee-machines-islamabad-showroom-guide' },
       { label: 'Café setup bundles', path: '/cafe-setup-bundles-pakistan' },
       { label: 'Office coffee machines', path: '/office-coffee-machines-pakistan' },
       { label: '2026 Pakistan price guide', path: '/commercial-coffee-machine-prices-pakistan' },

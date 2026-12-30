@@ -70,7 +70,7 @@ const Header: React.FC = () => {
     const handleScroll = () => {
       // Calculate threshold based on Hero height (100vh) minus Header height (~80px)
       // This ensures the header turns solid exactly when it hits the paper/white content
-      const threshold = isHome ? (window.innerHeight - 80) : 10;
+      const threshold = isHome ? Math.max(window.innerHeight * 0.55, 280) : 10;
       setIsScrolled(window.scrollY > threshold);
     };
     

@@ -139,7 +139,7 @@ const StatCard: React.FC<{ stat: Stat; delayMs: number }> = ({ stat, delayMs }) 
 const WhyChooseUs: React.FC = () => (
   <section
     id="why-choose-us"
-    className="bg-nomad-paper rounded-t-[3rem] md:rounded-t-[5rem] pt-20 pb-16 md:pt-28 md:pb-24 shadow-[0_-20px_40px_rgba(0,0,0,0.08)] relative z-30 -mt-16"
+    className="bg-nomad-paper py-16 md:py-20"
     aria-labelledby="why-choose-us-heading"
   >
     <span id="why-coffee-machines-hub" className="sr-only" />

@@ -61,7 +61,7 @@ const Consultation: React.FC = () => {
   };
 
   return (
-    <section id="book-consultation" className="bg-white rounded-t-[3rem] md:rounded-t-[5rem] pt-20 pb-32 md:pt-28 md:pb-40 relative z-30 -mt-16 scroll-mt-20" aria-labelledby="book-consultation-heading">
+    <section id="book-consultation" className="bg-white py-16 md:py-20 scroll-mt-20" aria-labelledby="book-consultation-heading">
       <div className="container mx-auto px-4 md:px-12">
         <div className="text-center max-w-3xl mx-auto mb-10 md:mb-14">
           <span className="text-nomad-gold text-xs font-bold tracking-[0.3em] uppercase mb-4 block">Talk to our team</span>

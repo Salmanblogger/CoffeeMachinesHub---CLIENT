@@ -4,13 +4,13 @@
 
 | Tile | File | Source | Licence |
 | --- | --- | --- | --- |
-| Machines | machines-product.webp | Catalogue photo `public/images/products/nuova-simonelli-appia-life-black-front.jpg` (Nuova Simonelli Appia Life) | Official product photo supplied by Coffee Machines Hub |
-| Grinders | grinders-product.webp | Catalogue photo `public/images/products/mazzer-83mm-on-demand.jpg` (Mazzer 83mm on-demand grinder), cropped to the grinder | Studio catalog photo supplied by Coffee Machines Hub |
-| Blenders | blenders-product.webp | Existing site photo `public/images/categories/blenders.jpg` (Blendtec commercial blender). No blender listing photo exists under `public/images/products/`; every blender product currently uses a placeholder. | Uploaded by Coffee Machines Hub; manufacturer logo is on the product itself |
-| Accessories | accessories-product.webp | Catalogue photo `public/images/products/stainless-steel-milk-pitcher.jpg` | Studio catalog photo supplied by Coffee Machines Hub |
-| Pre-Owned | pre-owned.jpg | Site product photo `public/images/products/sanremo-cafe-racer-3-group.jpg` | Owned by Coffee Machines Hub |
+| Machines | machines-banner.jpg / machines-hero.jpg | Full-bleed crop of `public/images/cafe-equipment-bar.jpg` | Studio scene already on the site |
+| Grinders | grinders-banner.jpg / grinders-hero.jpg | Full-bleed crop of `public/images/commercial-grinder.jpg` | Studio scene already on the site |
+| Blenders | blenders-banner.jpg / blenders-hero.jpg | Blendtec cut-out from `blenders-product.webp`, composed onto a dark studio counter | Uploaded by Coffee Machines Hub; manufacturer logo is on the product itself |
+| Accessories | accessories-banner.jpg / accessories-hero.jpg | Milk-pitcher cut-out from `accessories-product.webp`, composed onto a dark studio counter | Studio catalog photo supplied by Coffee Machines Hub |
+| Pre-Owned | pre-owned-banner.jpg / pre-owned-hero.jpg | Sanremo Café Racer cut-out from `public/images/products/sanremo-cafe-racer-3-group.jpg`, composed onto a dark studio counter | Owned by Coffee Machines Hub |
 
-The earlier Machines, Grinders and Accessories tiles used studio scene images (`hero-machines.jpg`, `commercial-grinder.jpg`, `cafe-equipment-bar.jpg`). Those files remain in place for other pages. No third-party stock photos were downloaded for these tiles. The previous Machines tile used the Unsplash photo `photo-1517686469429-8bdb88b9f907` (hands kneading dough), which has been removed from the site.
+Tiles and category-page heroes use `object-fit: cover` so the photograph fills the frame. No coffee-bean or roasting images are used.
 
 ## Homepage brand logos (`public/images/brands/`)
 

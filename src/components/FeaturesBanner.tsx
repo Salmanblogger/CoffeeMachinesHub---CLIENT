@@ -4,10 +4,10 @@ import { SUPPLIED_BRANDS } from '../constants';
 
 const FeaturesBanner: React.FC = () => {
   return (
-    <div className="w-full bg-nomad-paper rounded-b-[3rem] md:rounded-b-[5rem] relative z-10 pt-24 pb-32 shadow-[0_20px_60px_rgba(0,0,0,0.15)]">
+    <div className="w-full bg-nomad-paper relative z-10 pt-16 pb-16">
       
       {/* Brands Section: official logos, self-hosted */}
-      <div className="mb-20 container mx-auto px-6 max-w-6xl">
+      <div className="mb-12 container mx-auto px-6 max-w-6xl">
           <div className="text-center mb-12">
               <h2 className="text-[10px] font-bold uppercase tracking-[0.3em] text-nomad-black/70">Commercial Coffee Machine Brands We Supply</h2>
           </div>

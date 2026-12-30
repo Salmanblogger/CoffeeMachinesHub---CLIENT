@@ -38,7 +38,7 @@ const GoogleG: React.FC<{ className?: string }> = ({ className }) => (
 const GoogleReviews: React.FC = () => (
   <section
     id="google-reviews"
-    className="bg-white rounded-t-[3rem] md:rounded-t-[5rem] pt-20 pb-20 md:pt-28 md:pb-28 shadow-[0_-20px_40px_rgba(0,0,0,0.05)] relative z-30 -mt-10"
+    className="bg-white py-16 md:py-20"
     aria-labelledby="google-reviews-heading"
   >
     <div className="container mx-auto px-6 md:px-12">

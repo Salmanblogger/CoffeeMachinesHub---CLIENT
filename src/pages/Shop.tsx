@@ -13,6 +13,7 @@ import { whatsAppUrl } from '../utils/seo';
 import CommercialBuyerGuides from '../components/guides/CommercialBuyerGuides';
 import Breadcrumbs from '../components/Breadcrumbs';
 import { isHiddenStorefrontSubcategory, isHomeOrDomesticProduct } from '../data/storefrontNav';
+import { categoryTile } from '../data/categoryTiles';
 
 type SortOption = 'featured' | 'newest' | 'price-low' | 'price-high';
 
@@ -180,12 +181,23 @@ const Shop: React.FC = () => {
     <div className="animate-fade-in min-h-screen bg-nomad-paper">
       
       {/* --- Editorial Header (Rectangular Bottom) --- */}
-      <div className="bg-nomad-black text-white pt-32 pb-24 md:pt-40 md:pb-48 relative z-30">
-        <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
-          <div className="absolute inset-0 opacity-40 pattern-cubes"></div>
-          {/* Abstract Gradient Blob */}
-          <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-nomad-gold/20 rounded-full blur-[120px] translate-x-1/3 -translate-y-1/3"></div>
-        </div>
+      <div className="bg-nomad-black text-white pt-32 pb-16 md:pt-40 md:pb-24 relative z-30 overflow-hidden">
+        {knownCategory ? (
+          <>
+            <img
+              src={categoryTile(knownCategory.name).hero}
+              alt={categoryTile(knownCategory.name).alt}
+              className="absolute inset-0 w-full h-full object-cover"
+              style={{ objectPosition: categoryTile(knownCategory.name).position }}
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-nomad-black via-nomad-black/70 to-nomad-black/40" aria-hidden="true"></div>
+          </>
+        ) : (
+          <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+            <img src="/images/cafe-equipment-bar.jpg" alt="" className="absolute inset-0 w-full h-full object-cover object-[42%_55%]" />
+            <div className="absolute inset-0 bg-gradient-to-t from-nomad-black via-nomad-black/70 to-nomad-black/40"></div>
+          </div>
+        )}
 
         <div className="container mx-auto px-6 md:px-12 text-center md:text-left relative z-10">
            <Breadcrumbs
@@ -260,7 +272,7 @@ const Shop: React.FC = () => {
       </div>
 
       {/* --- Main Content Area (Rounded Cut Top) --- */}
-      <div className="bg-nomad-paper rounded-t-[3rem] md:rounded-t-[5rem] -mt-10 md:-mt-24 relative z-20 pt-10 md:pt-8 pb-20 shadow-[0_-20px_60px_rgba(0,0,0,0.1)]">
+      <div className="bg-nomad-paper relative z-20 pt-10 pb-20">
           {/* Sticky filter stays with the product grid so it cannot cover the buyer guides below. */}
           <div>
           {/* --- Sticky Filter Bar --- */}

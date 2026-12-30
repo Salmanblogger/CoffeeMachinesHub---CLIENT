@@ -11,7 +11,7 @@ const ICONS = {
 };
 
 const CafePlanningTools: React.FC = () => (
-  <section className="bg-nomad-paper rounded-t-[3rem] md:rounded-t-[5rem] pt-20 pb-24 md:pt-28 md:pb-32 relative z-20 -mt-16">
+  <section className="bg-nomad-paper py-16 md:py-20">
     <div className="container mx-auto px-6 md:px-12">
       <div className="max-w-3xl mb-12 md:mb-16 fade-up-init">
         <span className="text-nomad-gold text-xs font-bold tracking-[0.3em] uppercase mb-4 block">Café Planning Tools</span>

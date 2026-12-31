@@ -135,25 +135,49 @@
           "value": "Drinkware"
         }
       ],
-      "destination": "/category/accessories",
+      "destination": "/category/accessories?subcategory=",
+      "permanent": true
+    },
+    {
+      "source": "/shop",
+      "has": [{ "type": "query", "key": "subcategory", "value": "Serveware" }],
+      "destination": "/category/accessories?subcategory=",
+      "permanent": true
+    },
+    {
+      "source": "/shop",
+      "has": [{ "type": "query", "key": "subcategory", "value": "Domestic Grinders" }],
+      "destination": "/category/grinders?subcategory=",
+      "permanent": true
+    },
+    {
+      "source": "/shop",
+      "has": [{ "type": "query", "key": "subcategory", "value": "Personal Blenders" }],
+      "destination": "/category/blenders?subcategory=",
       "permanent": true
     },
     {
       "source": "/category/grinders",
       "has": [{ "type": "query", "key": "subcategory", "value": "Domestic Grinders" }],
-      "destination": "/category/grinders",
+      "destination": "/category/grinders?subcategory=",
       "permanent": true
     },
     {
       "source": "/category/blenders",
       "has": [{ "type": "query", "key": "subcategory", "value": "Personal Blenders" }],
-      "destination": "/category/blenders",
+      "destination": "/category/blenders?subcategory=",
       "permanent": true
     },
     {
       "source": "/category/accessories",
       "has": [{ "type": "query", "key": "subcategory", "value": "Drinkware" }],
-      "destination": "/category/accessories",
+      "destination": "/category/accessories?subcategory=",
+      "permanent": true
+    },
+    {
+      "source": "/category/accessories",
+      "has": [{ "type": "query", "key": "subcategory", "value": "Serveware" }],
+      "destination": "/category/accessories?subcategory=",
       "permanent": true
     }
   ],

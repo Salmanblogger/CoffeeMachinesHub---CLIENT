@@ -5,6 +5,11 @@ export interface CategoryTile {
   hero: string;
   alt: string;
   position: string;
+  tileAlt?: string;
+  tilePosition?: string;
+  webp?: string;
+  mobileWebp?: string;
+  mobileImage?: string;
 }
 
 export const categoryTile = (title?: string): CategoryTile => {
@@ -19,10 +24,15 @@ export const categoryTile = (title?: string): CategoryTile => {
   }
   if (t.includes('grind')) {
     return {
-      image: '/images/categories/grinders-banner.jpg',
+      image: '/images/categories/grinders-fiorenzato-f64.jpg',
+      webp: '/images/categories/grinders-fiorenzato-f64.webp',
+      mobileImage: '/images/categories/grinders-fiorenzato-f64-mobile.jpg',
+      mobileWebp: '/images/categories/grinders-fiorenzato-f64-mobile.webp',
       hero: '/images/categories/grinders-hero.jpg',
       alt: 'Commercial coffee grinder on a dark café counter at Coffee Machines Hub',
+      tileAlt: 'Fiorenzato F64 commercial coffee grinder',
       position: '38% 50%',
+      tilePosition: '50% 50%',
     };
   }
   if (t.includes('blend')) {

@@ -29,15 +29,32 @@ const CategoryCard: React.FC<CategoryCardProps> = ({ title, video }) => {
       }}
     >
       <div className="absolute inset-0 z-0 transition-transform duration-[1.5s] ease-out group-hover:scale-105">
-        <img
-          src={imgSrc}
-          alt={tile.alt}
-          onLoad={() => setImageLoaded(true)}
-          onError={() => setImgSrc('/images/placeholders/machines.svg')}
-          className={`w-full h-full object-cover transition-opacity duration-700 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
-          style={{ objectPosition: tile.position }}
-          loading="lazy"
-        />
+        {tile.webp && imgSrc === tile.image ? (
+          <picture className="contents">
+            <source media="(max-width: 767px)" srcSet={tile.mobileWebp} type="image/webp" />
+            <source srcSet={tile.webp} type="image/webp" />
+            <source media="(max-width: 767px)" srcSet={tile.mobileImage} type="image/jpeg" />
+            <img
+              src={imgSrc}
+              alt={tile.tileAlt || tile.alt}
+              onLoad={() => setImageLoaded(true)}
+              onError={() => setImgSrc('/images/placeholders/machines.svg')}
+              className={`w-full h-full object-cover transition-opacity duration-700 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
+              style={{ objectPosition: tile.tilePosition || tile.position }}
+              loading="lazy"
+            />
+          </picture>
+        ) : (
+          <img
+            src={imgSrc}
+            alt={tile.tileAlt || tile.alt}
+            onLoad={() => setImageLoaded(true)}
+            onError={() => setImgSrc('/images/placeholders/machines.svg')}
+            className={`w-full h-full object-cover transition-opacity duration-700 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
+            style={{ objectPosition: tile.tilePosition || tile.position }}
+            loading="lazy"
+          />
+        )}
         <div className="absolute inset-0 bg-gradient-to-t from-nomad-black via-nomad-black/55 to-transparent"></div>
       </div>
 

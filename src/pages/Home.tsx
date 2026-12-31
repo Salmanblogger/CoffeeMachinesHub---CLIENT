@@ -49,16 +49,13 @@ const Home: React.FC = () => {
         className="relative w-full min-h-[78vh] md:min-h-[84vh] flex items-end overflow-hidden bg-nomad-black"
       >
         <img
-          src="/images/cafe-equipment-bar.jpg"
-          alt="Commercial espresso machine and grinders on a café bar"
-          className="absolute inset-0 w-full h-full object-cover object-[42%_55%]"
+          src="/images/hero-machines.jpg"
+          alt="Commercial espresso machine and grinder at Coffee Machines Hub, Lahore"
+          className="absolute inset-0 w-full h-full object-cover object-center"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-nomad-black via-nomad-black/70 to-nomad-black/35"></div>
 
         <div className="relative z-10 container mx-auto px-6 md:px-12 pt-32 pb-16 md:pt-40 md:pb-20 text-white">
-          <p className="text-nomad-gold text-[11px] md:text-xs font-bold uppercase tracking-[0.28em] mb-4">
-            Lahore &amp; Islamabad showrooms
-          </p>
           <h1 className="font-serif font-bold leading-[1.05] tracking-tight max-w-4xl">
             <span className="block text-4xl sm:text-5xl md:text-6xl lg:text-7xl">{hero.title}</span>
             <span className="block mt-3 text-xl sm:text-2xl md:text-3xl font-medium text-white/90">Commercial Coffee Machines in Lahore &amp; Islamabad</span>

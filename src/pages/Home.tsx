@@ -61,9 +61,10 @@ const Home: React.FC = () => {
           </p>
           <h1 className="font-serif font-bold leading-[1.05] tracking-tight max-w-4xl">
             <span className="block text-4xl sm:text-5xl md:text-6xl lg:text-7xl">{hero.title}</span>
+            <span className="block mt-3 text-xl sm:text-2xl md:text-3xl font-medium text-white/90">Commercial Coffee Machines in Lahore &amp; Islamabad</span>
           </h1>
           <p className="mt-4 text-base md:text-xl text-white/90 max-w-2xl leading-relaxed">
-            Italian commercial coffee machines in Lahore and Islamabad. Free Delivery &amp; Installation in both cities.
+            Italian espresso machines, commercial grinders and barista equipment. Free Delivery &amp; Installation in Lahore and Islamabad.
           </p>
           <p className="mt-3 text-sm md:text-base text-white/70 max-w-2xl">
             {hero.subtitle}

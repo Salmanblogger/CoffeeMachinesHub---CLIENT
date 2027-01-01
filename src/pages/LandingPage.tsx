@@ -88,7 +88,7 @@ const LandingPage: React.FC = () => {
               {page.mapUrl && (
                 <a href={page.mapUrl} target="_blank" rel="noopener noreferrer" className="col-span-2 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-nomad-black px-5 py-2 text-sm font-semibold text-white hover:bg-nomad-gold hover:text-nomad-black transition-colors"><MapPin size={16} aria-hidden="true" /> Get directions</a>
               )}
-              <a href="tel:+923104811011" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-nomad-black/15 px-5 py-2 text-sm font-semibold text-nomad-black hover:border-nomad-gold transition-colors"><Phone size={16} aria-hidden="true" /> Call showroom</a>
+              <a href="tel:+923104811011" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-nomad-black/15 px-5 py-2 text-sm font-semibold text-nomad-black hover:border-nomad-gold transition-colors"><Phone size={16} aria-hidden="true" /> Call now</a>
               <a href={wa} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-nomad-black/15 px-5 py-2 text-sm font-semibold text-nomad-black hover:border-nomad-gold transition-colors"><MessageCircle size={16} aria-hidden="true" /> WhatsApp</a>
             </div>
             {page.mapUrl && (

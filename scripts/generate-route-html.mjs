@@ -39,7 +39,7 @@ import { POLICY_PAGE_LIST } from '../src/data/policyPages.js';
 
 const SITE = 'https://www.coffeemachineshub.com';
 // Date of the last site-wide content/markup release (sitemap lastmod for non-blog pages).
-const SITE_UPDATED = '2026-12-31';
+const SITE_UPDATED = '2027-01-01';
 const dist = resolve(process.cwd(), 'dist');
 const indexPath = resolve(dist, 'index.html');
 if (!existsSync(indexPath)) {
@@ -475,7 +475,7 @@ for (const p of DEFAULT_BLOG_POSTS) {
     path, title: p.seoTitle || p.title, description: p.description || p.excerpt, h1: p.title, type: 'article', image,
     jsonLd: blogJsonLd(p, path, image),
     crumbs: [{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blogs' }, { name: p.title, path }],
-    bodyHtml: '<p>Published ' + escText(p.date) + ' · By Coffee Machines Hub</p><p><em>' + escText(p.excerpt) + '</em></p>' + articleHtml(p.content, p.faq),
+    bodyHtml: '<p>Published ' + escText(p.date) + ' · By Coffee Machines Hub</p><p><em>' + escText(p.excerpt) + '</em></p>' + articleHtml(p.content, p.faq) + '<p>Visit a showroom: <a href="/commercial-coffee-machines-lahore">Coffee machines in Lahore</a> · <a href="/commercial-coffee-machines-islamabad">Coffee machines in Islamabad</a></p>',
     file: 'blogs/' + p.id + '.html', lastmod: contentLastmod(p, p.isoDate || SITE_UPDATED), changefreq: 'monthly', priority: '0.7',
   });
 }

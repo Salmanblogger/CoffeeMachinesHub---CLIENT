@@ -78,15 +78,18 @@ const Home: React.FC = () => {
             <a href={contactWhatsApp} target="_blank" rel="noreferrer" className="inline-flex items-center px-6 py-3 border border-white/30 text-white rounded-full text-[11px] font-bold uppercase tracking-widest hover:border-nomad-gold hover:text-nomad-gold transition-colors">
               WhatsApp quote
             </a>
-            <Link to="/commercial-coffee-machines-lahore" className="inline-flex items-center px-6 py-3 border border-white/30 text-white rounded-full text-[11px] font-bold uppercase tracking-widest hover:border-nomad-gold hover:text-nomad-gold transition-colors">
-              Lahore showroom
-            </Link>
+          </div>
+          <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-white/85">
+            <span className="text-white/70">Visit a showroom:</span>
+            <Link to="/commercial-coffee-machines-lahore" className="py-1 underline underline-offset-4 decoration-white/40 hover:text-nomad-gold">Lahore</Link>
+            <span aria-hidden="true" className="text-white/40">·</span>
+            <Link to="/commercial-coffee-machines-islamabad" className="py-1 underline underline-offset-4 decoration-white/40 hover:text-nomad-gold">Islamabad</Link>
           </div>
         </div>
       </section>
 
       <section id="shop-by-category" className="py-16 md:py-20 container mx-auto px-6 md:px-12">
-        <div className="flex flex-col md:flex-row justify-between items-end mb-10 gap-6">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 gap-6">
           <div className="max-w-2xl">
             <span className="text-nomad-gold text-xs font-bold tracking-[0.28em] uppercase mb-3 block">
               {homeText.collectionTitle}
@@ -95,7 +98,7 @@ const Home: React.FC = () => {
               Shop Coffee Machines by Category
             </h2>
           </div>
-          <Link to="/shop" className="hidden md:flex items-center text-xs font-bold uppercase tracking-widest hover:text-nomad-gold transition-colors pb-1 border-b border-nomad-gold/30">
+          <Link to="/shop" className="inline-flex shrink-0 items-center text-xs font-bold uppercase tracking-widest hover:text-nomad-gold transition-colors pb-1 border-b border-nomad-gold/30">
             Browse full catalog <ArrowRight size={16} className="ml-2" />
           </Link>
         </div>
@@ -183,7 +186,7 @@ const Home: React.FC = () => {
             <div className="relative z-10 p-6 md:p-8 flex flex-col justify-end min-h-[240px] text-white">
               <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-nomad-gold mb-2">Lahore</p>
               <h3 className="font-serif text-2xl md:text-3xl font-bold">Coffee Machines in Lahore</h3>
-              <p className="mt-2 text-sm text-white/80">189/F, P Block, Model Town Extension · Daily 11:00–23:00</p>
+              <p className="mt-2 text-sm text-white/80">189/F, P Block, Model Town Extension · Daily 11:00 AM – 11:00 PM</p>
             </div>
           </Link>
           <Link to="/commercial-coffee-machines-islamabad" className="group relative overflow-hidden rounded-2xl min-h-[240px] bg-nomad-black">
@@ -192,7 +195,7 @@ const Home: React.FC = () => {
             <div className="relative z-10 p-6 md:p-8 flex flex-col justify-end min-h-[240px] text-white">
               <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-nomad-gold mb-2">Islamabad</p>
               <h3 className="font-serif text-2xl md:text-3xl font-bold">Coffee Machines in Islamabad</h3>
-              <p className="mt-2 text-sm text-white/80">Street 2, Al Jannat Garden, Lehtrar Road · Daily 11:00–23:00</p>
+              <p className="mt-2 text-sm text-white/80">Street 2, Al Jannat Garden, Lehtrar Road · Daily 11:00 AM – 11:00 PM</p>
             </div>
           </Link>
         </div>
@@ -225,6 +228,7 @@ const Home: React.FC = () => {
               <div className="absolute inset-0 bg-gradient-to-t from-nomad-black/90 via-nomad-black/35 to-transparent"></div>
               <h3 className="absolute inset-x-0 bottom-0 p-5 md:p-6 text-xl md:text-2xl font-serif font-bold text-white leading-snug">
                 Commercial coffee machines for cafés and restaurants
+                <span className="block mt-2 font-sans text-sm font-medium text-white/85">Read the 2027 Pakistan price guide →</span>
               </h3>
             </Link>
             <Link to="/commercial-coffee-grinders-pakistan" className="relative block overflow-hidden rounded-2xl bg-nomad-black aspect-[16/10]">

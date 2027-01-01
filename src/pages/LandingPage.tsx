@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
-import { MapPin, MessageCircle } from 'lucide-react';
+import { MapPin, MessageCircle, Phone } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import ProductCard from '../components/ProductCard';
 import { landingByBrandSlug, landingByPath } from '../data/landingPages';
@@ -57,12 +57,12 @@ const LandingPage: React.FC = () => {
 
   return (
     <div className="animate-fade-in bg-nomad-paper min-h-screen">
-      <div className="bg-nomad-black text-white pt-32 pb-20 md:pt-40 md:pb-28 relative overflow-hidden">
+      <div className="bg-nomad-black text-white pt-32 pb-12 md:pt-40 md:pb-20 relative overflow-hidden">
         <div className="absolute inset-0 opacity-40 pattern-cubes" aria-hidden="true"></div>
         <div className="container mx-auto px-6 md:px-12 max-w-5xl relative z-10">
           <Breadcrumbs items={crumbs} tone="dark" />
           <p className="font-sans text-nomad-gold text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase mb-4">{page.eyebrow}</p>
-          <h1 className="font-serif font-bold text-4xl md:text-6xl leading-[0.95] mb-6">{page.h1}</h1>
+          <h1 className="font-serif font-bold text-4xl md:text-6xl leading-[1.08] mb-6">{page.h1}</h1>
           <p className="text-white/80 text-base md:text-xl max-w-3xl leading-relaxed">{page.intro}</p>
           {page.summary && (
             <p className="text-white/80 text-base md:text-lg max-w-3xl leading-relaxed mt-4">{page.summary}</p>
@@ -76,14 +76,21 @@ const LandingPage: React.FC = () => {
         </div>
       </div>
 
-      <div className="container mx-auto px-6 md:px-12 max-w-5xl py-16 md:py-24 space-y-14">
+      <div className="container mx-auto px-6 md:px-12 max-w-5xl py-10 md:py-20 space-y-10 md:space-y-14">
         {page.address && (
-          <section className="bg-white rounded-2xl border border-gray-100 p-6 md:p-8">
-            <h2 className="text-2xl md:text-3xl font-serif font-bold text-nomad-black mb-3">Showroom</h2>
+          <section className="bg-white rounded-2xl border border-gray-100 p-5 md:p-8">
+            <h2 className="text-2xl md:text-3xl font-serif font-bold text-nomad-black mb-3">{branchCityForLanding(page.id) === 'lahore' ? 'Lahore Showroom' : branchCityForLanding(page.id) === 'islamabad' ? 'Islamabad Showroom' : 'Showroom'}</h2>
             <p className="text-gray-600 flex gap-2"><MapPin size={18} className="text-nomad-gold shrink-0 mt-1" />{page.address}</p>
-            {page.mapUrl && (
-              <a href={page.mapUrl} target="_blank" rel="noopener noreferrer" className="inline-block mt-4 text-xs font-bold uppercase tracking-widest text-nomad-gold border-b border-nomad-gold pb-1">Open Google Maps</a>
+            {(page.id === 'lahore' || page.id === 'islamabad' || page.id === 'repair-lahore' || page.id === 'repair-islamabad') && (
+              <p className="text-gray-600 mt-3">Open daily 11:00 AM – 11:00 PM · WhatsApp +92 310 4811011</p>
             )}
+            <div className="mt-5 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-3">
+              {page.mapUrl && (
+                <a href={page.mapUrl} target="_blank" rel="noopener noreferrer" className="col-span-2 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-nomad-black px-5 py-2 text-sm font-semibold text-white hover:bg-nomad-gold hover:text-nomad-black transition-colors"><MapPin size={16} aria-hidden="true" /> Get directions</a>
+              )}
+              <a href="tel:+923104811011" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-nomad-black/15 px-5 py-2 text-sm font-semibold text-nomad-black hover:border-nomad-gold transition-colors"><Phone size={16} aria-hidden="true" /> Call showroom</a>
+              <a href={wa} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-nomad-black/15 px-5 py-2 text-sm font-semibold text-nomad-black hover:border-nomad-gold transition-colors"><MessageCircle size={16} aria-hidden="true" /> WhatsApp</a>
+            </div>
             {page.mapUrl && (
               <iframe
                 title={page.h1 + ' map'}
@@ -92,9 +99,6 @@ const LandingPage: React.FC = () => {
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />
-            )}
-            {(page.id === 'lahore' || page.id === 'islamabad' || page.id === 'repair-lahore' || page.id === 'repair-islamabad') && (
-              <p className="text-gray-600 mt-4">Open daily 11:00 AM – 11:00 PM · WhatsApp +92 310 4811011</p>
             )}
           </section>
         )}

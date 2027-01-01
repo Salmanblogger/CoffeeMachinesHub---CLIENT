@@ -1,4 +1,5 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
+import type { BlogPost as BlogPostData } from '../types';
 import { useParams, Link } from 'react-router-dom';
 import { useStore } from '../context/StoreContext';
 import { ArrowLeft, Loader2, Link as LinkIcon, ArrowRight, Lightbulb, AlertTriangle, Info, ListOrdered, Clock } from 'lucide-react';
@@ -100,11 +101,41 @@ const renderBlock = (b: Block, idx: number): React.ReactNode => {
   }
 };
 
+const RELATED_STOP = new Set(['commercial','coffee','machine','machines','espresso','pakistan','pakistani','guide','cafe','cafes','café','cafés','with','your','which','from','that','this','buying','owner','owners','what','when','does','need','choose','complete','best','hub','2026','2027','into','about']);
+const relatedTerms = (p: BlogPostData, titleOnly = false) => new Set(
+  (titleOnly ? (p.title || '') : [p.title || '', p.keywords || ''].join(' '))
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/pre-owned|preowned|used/g, 'preowned')
+    .split(/[^a-z0-9]+/)
+    .map(w => w.length > 4 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w)
+    .filter(w => w.length > 3 && !RELATED_STOP.has(w))
+);
+
 const BlogPost: React.FC = () => {
   const { id } = useParams() as { id: string };
   const { publishedBlogPosts, dataLoading } = useStore();
   const post = publishedBlogPosts.find(p => p.id === id);
-  const related = publishedBlogPosts.filter(p => p.id !== id).slice(0, 4);
+  const [mobileTocOpen, setMobileTocOpen] = useState(false);
+  const related = useMemo(() => {
+    const candidates = publishedBlogPosts.filter(p => p.id !== id);
+    if (!post) return candidates.slice(0, 4);
+    const own = relatedTerms(post);
+    const ownTitle = relatedTerms(post, true);
+    return candidates
+      .filter(p => post.id.includes('home') || !p.id.includes('for-home'))
+      .map((p, index) => {
+        let score = 0;
+        for (const term of relatedTerms(p)) if (own.has(term)) score += 1;
+        for (const term of relatedTerms(p, true)) if (ownTitle.has(term)) score += 3;
+        if ((post.content || '').includes('/blogs/' + p.id + ')')) score += 2;
+        return { p, index, score };
+      })
+      .sort((x, y) => y.score - x.score || x.index - y.index)
+      .slice(0, 4)
+      .map(x => x.p);
+  }, [publishedBlogPosts, id, post]);
 
   const blocks = useMemo(() => parseBlocks(post?.content || ''), [post?.content]);
   const toc = useMemo(() => tableOfContents(blocks), [blocks]);
@@ -166,18 +197,18 @@ const BlogPost: React.FC = () => {
     <div className="animate-fade-in bg-nomad-paper pb-20">
 
       {/* Hero */}
-      <div className="relative w-full min-h-[70vh] flex flex-col justify-center items-center text-center px-6 pt-28 pb-32">
+      <div className="relative w-full min-h-[320px] md:min-h-[420px] flex flex-col justify-center items-center text-center px-6 pt-28 pb-28 md:pb-32">
          <div className="absolute inset-0 overflow-hidden">
             <img src={post.image} alt={post.title} className="w-full h-full object-cover" fetchPriority="high" decoding="async" />
             <div className="absolute inset-0 bg-black/50"></div>
             <div className="absolute inset-0 bg-gradient-to-t from-nomad-paper via-transparent to-black/30"></div>
          </div>
-         <div className="relative z-10 max-w-4xl mx-auto pt-20 fade-up">
-            <Link to="/blogs" className="inline-flex items-center text-white/80 hover:text-white mb-8 text-[10px] font-bold uppercase tracking-[0.2em] transition-colors border-b border-white/20 pb-1 hover:border-white">
+         <div className="relative z-10 max-w-4xl mx-auto pt-4 fade-up">
+            <Link to="/blogs" className="inline-flex items-center text-white/80 hover:text-white mb-5 text-[10px] font-bold uppercase tracking-[0.2em] transition-colors border-b border-white/20 pb-1 hover:border-white">
                 <ArrowLeft size={16} className="mr-2" /> Back to Journal
             </Link>
-            <h1 className="text-3xl md:text-5xl lg:text-6xl font-serif font-bold text-white mb-8 leading-tight drop-shadow-xl">{post.title}</h1>
-            <div className="flex flex-col md:flex-row items-center justify-center gap-4 text-xs font-bold uppercase tracking-[0.2em] text-white/90">
+            <h1 className="text-3xl md:text-5xl lg:text-6xl font-serif font-bold text-white mb-5 leading-tight drop-shadow-xl">{post.title}</h1>
+            <div className="flex flex-row flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs font-bold uppercase tracking-[0.12em] md:tracking-[0.2em] text-white/90">
                  <span>{post.date}</span>
                  <span className="hidden md:block w-1 h-1 bg-white rounded-full"></span>
                  <span>By {post.author}</span>
@@ -189,16 +220,17 @@ const BlogPost: React.FC = () => {
 
       {/* Content */}
       <div className="container mx-auto px-4 md:px-8 max-w-3xl -mt-20 relative z-20 fade-up" style={{ transitionDelay: '0.2s' }}>
-        <article className="bg-white p-6 sm:p-8 md:p-14 rounded-[2rem] md:rounded-[2.5rem] shadow-xl border border-gray-100">
+        <article className="bg-white px-5 py-7 sm:p-8 md:p-14 rounded-3xl md:rounded-[2.5rem] shadow-xl border border-gray-100">
           <div className="max-w-none text-gray-700 font-sans text-base md:text-lg">
-            {post.excerpt && <p className="text-lg md:text-xl text-black font-serif italic mb-10 leading-relaxed">{post.excerpt}</p>}
+            {post.excerpt && <p className="text-lg md:text-xl text-black font-serif italic mb-7 md:mb-10 leading-relaxed">{post.excerpt}</p>}
 
             {toc.length >= 4 && (
-              <nav aria-label="Table of contents" className="mb-12 rounded-2xl border border-nomad-gold/30 bg-nomad-paper p-5 md:p-7">
-                <p className="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-nomad-black">
+              <nav aria-label="Table of contents" className="mb-8 md:mb-12 rounded-2xl border border-nomad-gold/30 bg-nomad-paper p-5 md:p-7">
+                <button type="button" className="md:hidden w-full flex items-center justify-between gap-3 text-left text-xs font-bold uppercase tracking-[0.12em] text-nomad-black" aria-expanded={mobileTocOpen} aria-controls="guide-toc" onClick={() => setMobileTocOpen(open => !open)}><span className="flex items-center gap-2"><ListOrdered size={16} className="text-nomad-gold shrink-0" /> In this guide · {toc.length} sections</span><span aria-hidden="true" className="text-lg leading-none">{mobileTocOpen ? '−' : '+'}</span></button>
+                <p className="hidden md:flex mb-4 items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-nomad-black">
                   <ListOrdered size={16} className="text-nomad-gold" /> In this guide · {minutes} min read
                 </p>
-                <ol className="grid gap-2 text-sm md:text-base">
+                <ol id="guide-toc" className={(mobileTocOpen ? 'grid mt-4 md:mt-0' : 'hidden md:grid') + ' gap-2 text-sm md:text-base'}>
                   {toc.map((t, i) => (
                     <li key={t.id} className="flex gap-3">
                       <span className="w-6 shrink-0 text-right font-bold text-nomad-gold">{i + 1}.</span>
@@ -238,7 +270,7 @@ const BlogPost: React.FC = () => {
           )}
 
           {/* Call to action */}
-          <div className="mt-12 rounded-3xl bg-nomad-paper p-8 md:p-10">
+          <div className="mt-12 rounded-3xl bg-nomad-paper p-6 md:p-10">
             <h2 className="text-2xl font-serif font-bold text-nomad-black mb-3">Need help choosing a coffee machine?</h2>
             <p className="text-gray-600 mb-6">Free Delivery &amp; Installation in Lahore and Islamabad. Ask for current coffee machine prices, availability or a technician.</p>
             <div className="flex flex-wrap gap-3">
@@ -246,6 +278,10 @@ const BlogPost: React.FC = () => {
               <Link to="/services" className="px-6 py-3 rounded-full border border-nomad-black/20 text-nomad-black text-[10px] font-bold uppercase tracking-[0.2em] hover:border-nomad-gold hover:text-nomad-gold transition-colors">Installation &amp; repair</Link>
               <a href={whatsAppUrl('+923104811011', 'Hi Coffee Machines Hub, I read your guide "' + post.title + '" and need advice.')} target="_blank" rel="noreferrer" className="px-6 py-3 rounded-full border border-nomad-black/20 text-nomad-black text-[10px] font-bold uppercase tracking-[0.2em] hover:border-nomad-gold hover:text-nomad-gold transition-colors">WhatsApp +923104811011</a>
             </div>
+            <p className="mt-6 pt-5 border-t border-nomad-black/10 text-sm text-gray-600">
+              Visit a showroom: <Link to="/commercial-coffee-machines-lahore" className="font-semibold text-nomad-black underline underline-offset-4 hover:text-nomad-gold">Coffee machines in Lahore</Link><span aria-hidden="true"> · </span><Link to="/commercial-coffee-machines-islamabad" className="font-semibold text-nomad-black underline underline-offset-4 hover:text-nomad-gold">Coffee machines in Islamabad</Link>
+            </p>
+
           </div>
 
           {related.length > 0 && (

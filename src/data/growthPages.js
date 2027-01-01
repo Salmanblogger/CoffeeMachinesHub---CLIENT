@@ -270,9 +270,9 @@ export const CITY_MARKET = {
     paragraphs: [
       'Lahore mapped 286 cafés in 2026, up 10.0% versus 2023. 88.8% of those cafés are independent, the average café age is about 2 years 8 months, and more than 100 cafés serve specialty coffee. The median latte price is around Rs 710.',
       'Interest in barista skills and coffee education is growing quickly in Lahore. Coffee Academy Pakistan runs practical hands-on training at the Lahore Showroom.',
-      MARKET_NATIONAL,
     ],
     links: [
+      { label: "Lahore 2026 café market report", path: "/blogs/lahore-coffee-scene-2026-market-research-cafe-growth" },
       { label: 'Coffee Academy Pakistan', path: '/coffee-academy-pakistan' },
       { label: 'Café setup bundles', path: '/cafe-setup-bundles-pakistan' },
     ],
@@ -282,9 +282,9 @@ export const CITY_MARKET = {
     paragraphs: [
       'Islamabad mapped 160 cafés in 2026, up 16.8% — Pakistan’s fastest café growth rate. 90.6% of those cafés are independent, and the average café age is about 2 years 5 months. Hybrid café formats and iced or matcha cold-bar demand are strong.',
       'Visit the Islamabad Showroom at Street 2, Al Jannat Garden, Lehtrar Road, Islamabad, or ask about a turnkey café and cold-bar bundle.',
-      MARKET_NATIONAL,
     ],
     links: [
+      { label: "Islamabad & Karachi 2026 café market report", path: "/blogs/islamabad-karachi-coffee-culture-2026-cafe-trends" },
       { label: 'Café setup bundles', path: '/cafe-setup-bundles-pakistan' },
       { label: 'Islamabad showroom contact', path: '/contact' },
     ],
@@ -294,9 +294,9 @@ export const CITY_MARKET = {
     paragraphs: [
       'Karachi mapped 391 cafés in 2026, up 13.2%. 95.7% of those cafés are independent. Karachi is Pakistan’s largest specialty café market, with about twice Lahore’s specialty café count.',
       'Coffee Machines Hub supports Karachi buyers with nationwide commercial equipment delivery and consultation from the Lahore and Islamabad showrooms.',
-      MARKET_NATIONAL,
     ],
     links: [
+      { label: "Islamabad & Karachi 2026 café market report", path: "/blogs/islamabad-karachi-coffee-culture-2026-cafe-trends" },
       { label: 'Café setup bundles', path: '/cafe-setup-bundles-pakistan' },
       { label: 'Office coffee machines', path: '/office-coffee-machines-pakistan' },
     ],

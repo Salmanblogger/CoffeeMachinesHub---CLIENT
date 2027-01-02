@@ -14,6 +14,7 @@ import CommercialBuyerGuides from '../components/guides/CommercialBuyerGuides';
 import Breadcrumbs from '../components/Breadcrumbs';
 import { isHiddenStorefrontSubcategory, isHomeOrDomesticProduct } from '../data/storefrontNav';
 import { categoryTile } from '../data/categoryTiles';
+import { isDemoProduct, productPath } from '../data/productContent';
 
 type SortOption = 'featured' | 'newest' | 'price-low' | 'price-high';
 
@@ -27,6 +28,7 @@ const Shop: React.FC = () => {
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [isSortOpen, setIsSortOpen] = useState(false);
   const [sortBy, setSortBy] = useState<SortOption>('featured');
+  const [visible, setVisible] = useState({ key: '', count: 12 });
   const { products, categories, siteContent, dataLoading } = useStore();
 
   // Derived state from URL. /category/<slug> is the crawlable category page;
@@ -46,6 +48,8 @@ const Shop: React.FC = () => {
   const categoryPagePath = slug ? '/category/' + slug : '/shop';
   const unknownCategory = !!slug && !activeCategory && !dataLoading;
 
+  const catalogProducts = knownCategory ? products.filter((p) => !isHomeOrDomesticProduct(p) && productInCategory(p, knownCategory) && !isDemoProduct(p)) : [];
+  const crumbs = breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Shop', path: '/shop' }, ...(activeCategory ? [{ name: knownCategory?.h1 || activeCategory.name, path: categoryPagePath }] : [])]);
   useSeo({
     title: knownCategory ? knownCategory.title : activeCategory ? activeCategory.name + ' in Pakistan | Coffee Machines Hub' : SEO_ROUTES.shop.title,
     description: knownCategory ? knownCategory.description : activeCategory
@@ -54,7 +58,23 @@ const Shop: React.FC = () => {
     // Sub-type and search views point at the main category / shop URL to avoid duplicates.
     path: alias ? '/category/' + alias : categoryPagePath,
     noindex: !!searchParam || unknownCategory,
-    jsonLd: breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Shop', path: '/shop' }, ...(activeCategory ? [{ name: knownCategory?.h1 || activeCategory.name, path: categoryPagePath }] : [])]),
+    jsonLd: knownCategory && catalogProducts.length ? [
+      crumbs,
+      {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        '@id': 'https://www.coffeemachineshub.com/category/' + knownCategory.slug + '#collection',
+        name: knownCategory.h1,
+        description: knownCategory.description,
+        url: 'https://www.coffeemachineshub.com/category/' + knownCategory.slug,
+        mainEntity: {
+          '@type': 'ItemList',
+          name: knownCategory.h1,
+          numberOfItems: catalogProducts.length,
+          itemListElement: catalogProducts.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: 'https://www.coffeemachineshub.com' + productPath(p), name: p.title })),
+        },
+      },
+    ] : crumbs,
   });
 
   // Close drawers on resize or route change
@@ -105,6 +125,9 @@ const Shop: React.FC = () => {
 
     return true;
   });
+
+  const viewKey = location.pathname + location.search;
+  const visibleCount = visible.key === viewKey ? visible.count : 12;
 
   // --- Sorting Logic ---
   filteredProducts = [...filteredProducts].sort((a, b) => {
@@ -181,7 +204,7 @@ const Shop: React.FC = () => {
     <div className="animate-fade-in min-h-screen bg-nomad-paper">
       
       {/* --- Editorial Header (Rectangular Bottom) --- */}
-      <div className="bg-nomad-black text-white pt-32 pb-16 md:pt-40 md:pb-24 relative z-30 overflow-hidden">
+      <div className="bg-nomad-black text-white pt-24 pb-8 md:pt-36 md:pb-12 relative z-30 overflow-hidden">
         {knownCategory ? (
           <>
             <img
@@ -190,12 +213,12 @@ const Shop: React.FC = () => {
               className="absolute inset-0 w-full h-full object-cover"
               style={{ objectPosition: categoryTile(knownCategory.name).position }}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-nomad-black via-nomad-black/70 to-nomad-black/40" aria-hidden="true"></div>
+            <div className="absolute inset-0 bg-gradient-to-t from-nomad-black via-nomad-black/85 to-nomad-black/65" aria-hidden="true"></div>
           </>
         ) : (
           <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
             <img src="/images/cafe-equipment-bar.jpg" alt="" className="absolute inset-0 w-full h-full object-cover object-[42%_55%]" />
-            <div className="absolute inset-0 bg-gradient-to-t from-nomad-black via-nomad-black/70 to-nomad-black/40"></div>
+            <div className="absolute inset-0 bg-gradient-to-t from-nomad-black via-nomad-black/85 to-nomad-black/65"></div>
           </div>
         )}
 
@@ -204,37 +227,17 @@ const Shop: React.FC = () => {
              tone="dark"
              items={[{ name: 'Home', path: '/' }, { name: 'Shop', path: '/shop' }, ...(activeCategory ? [{ name: knownCategory?.h1 || activeCategory.name, path: categoryPagePath }] : [])]}
            />
-           <h1 className="font-serif font-medium mb-4 md:mb-6">
-             <span className="block font-sans text-nomad-gold text-xs font-bold tracking-[0.3em] uppercase mb-4 md:mb-6 animate-slide-up">{categoryParam ? categoryParam : 'Buy Coffee Machines in Pakistan'}</span>
-             <span className="block text-4xl md:text-6xl lg:text-7xl animate-slide-up leading-none" style={{ animationDelay: '0.1s' }}>{getPageTitle()}</span>
+           <h1 className="font-serif font-medium mb-3 md:mb-4">
+             <span className="block text-3xl md:text-5xl lg:text-6xl animate-slide-up leading-[1.08]" style={{ animationDelay: '0.1s' }}>{getPageTitle()}</span>
            </h1>
-           <p className="text-gray-400 text-sm md:text-lg max-w-xl animate-slide-up font-light mx-auto md:mx-0 leading-relaxed" style={{ animationDelay: '0.2s' }}>
+           <p className="text-white/90 text-sm md:text-lg max-w-3xl animate-slide-up font-normal mx-auto md:mx-0 leading-relaxed" style={{ animationDelay: '0.2s' }}>
              {getPageSubtitle()}
            </p>
-           {!slug && !searchParam ? (
-             <p className="mt-3 text-gray-400 text-xs md:text-sm animate-slide-up" style={{ animationDelay: '0.25s' }}>
-               Buying guides:{' '}
-               <Link to="/commercial-coffee-machine-prices-pakistan" className="text-nomad-gold hover:underline">2027 price guide</Link>
-               {' · '}
-               <Link to="/brands/la-marzocco" className="text-nomad-gold hover:underline">La Marzocco</Link>
-               {' · '}
-               <Link to="/brands/nuova-simonelli" className="text-nomad-gold hover:underline">Nuova Simonelli</Link>
-               {' · '}
-               <Link to="/brands/rancilio" className="text-nomad-gold hover:underline">Rancilio</Link>
-               {' · '}
-               <Link to="/commercial-coffee-machines-lahore" className="text-nomad-gold hover:underline">Lahore</Link>
-               {' · '}
-               <Link to="/commercial-coffee-machines-islamabad" className="text-nomad-gold hover:underline">Islamabad</Link>
-               {' · '}
-               <Link to="/cafe-setup-bundles-pakistan" className="text-nomad-gold hover:underline">Café setup bundles</Link>
-             </p>
-           ) : null}
-           {knownCategory?.guides?.length && !searchParam ? (
-             <p className="mt-3 text-gray-400 text-xs md:text-sm animate-slide-up" style={{ animationDelay: '0.25s' }}>
-               Buying guides:{' '}
-               {knownCategory.guides.map((g: { label: string; path: string }, i: number) => (
-                 <React.Fragment key={g.path}>{i > 0 && ' · '}<Link to={g.path} className="text-nomad-gold hover:underline">{g.label}</Link></React.Fragment>
-               ))}
+           {!searchParam && (knownCategory?.guides?.length || !slug) ? (
+             <p className="mt-3 text-sm">
+               <a href="#buying-guides" onClick={(e) => { e.preventDefault(); document.getElementById('buying-guides')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }} className="inline-flex py-1 text-white underline underline-offset-4 decoration-nomad-gold hover:text-nomad-gold">
+                 Read buying guides and compare equipment
+               </a>
              </p>
            ) : null}
            {activeCategory && !dataLoading && (
@@ -246,11 +249,11 @@ const Shop: React.FC = () => {
              </p>
            )}
            {/* Search with live suggestions (scoped to this category) */}
-           <div className="mt-8 max-w-2xl mx-auto md:mx-0 relative z-30">
+           <div className="mt-5 max-w-2xl mx-auto md:mx-0 relative z-30">
              <SearchSuggest variant="page" category={activeCategory ? { name: activeCategory.name, match: activeCategory.match } : null} />
            </div>
            {/* Shop by category (crawlable links) */}
-           <nav aria-label="Shop by category" className="mt-8 flex flex-wrap gap-2 justify-center md:justify-start">
+           <nav aria-label="Shop by category" className="mt-5 flex flex-wrap gap-2 justify-center md:justify-start">
              <Link to="/shop" className={'px-4 py-2 rounded-full text-xs font-bold uppercase tracking-widest border transition-colors ' + (!activeCategory ? 'bg-nomad-gold border-nomad-gold text-white' : 'border-white/20 text-white/80 hover:border-nomad-gold')}>All</Link>
              {SHOP_CATEGORIES.map(c => (
                <Link key={c.slug} to={'/category/' + c.slug} className={'px-4 py-2 rounded-full text-xs font-bold uppercase tracking-widest border transition-colors ' + (knownCategory?.slug === c.slug ? 'bg-nomad-gold border-nomad-gold text-white' : 'border-white/20 text-white/80 hover:border-nomad-gold')}>{c.name}</Link>
@@ -272,7 +275,7 @@ const Shop: React.FC = () => {
       </div>
 
       {/* --- Main Content Area (Rounded Cut Top) --- */}
-      <div className="bg-nomad-paper relative z-20 pt-10 pb-20">
+      <div id="equipment" className="bg-nomad-paper relative z-20 pt-6 pb-12 md:pt-10 md:pb-20">
           {/* Sticky filter stays with the product grid so it cannot cover the buyer guides below. */}
           <div>
           {/* --- Sticky Filter Bar --- */}
@@ -300,7 +303,7 @@ const Shop: React.FC = () => {
 
                    {/* Right: Count & Sort */}
                    <div className="flex items-center gap-4 md:gap-6">
-                       <span className="text-xs font-medium text-gray-500 hidden sm:block uppercase tracking-wider">
+                       <span className="text-xs font-medium text-gray-500 block uppercase tracking-wider">
                            {filteredProducts.length} Results
                        </span>
                        <div className="h-4 w-px bg-gray-300 hidden sm:block"></div>
@@ -356,7 +359,7 @@ const Shop: React.FC = () => {
                    </div>
                  ) : filteredProducts.length > 0 ? (
                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-12 md:gap-x-8 md:gap-y-16">
-                      {filteredProducts.map(product => (
+                      {filteredProducts.slice(0, visibleCount).map(product => (
                         <ProductCard key={product.id} product={product} variant="poster" />
                       ))}
                    </div>
@@ -386,6 +389,69 @@ const Shop: React.FC = () => {
             </div>
           </div>
           </div>
+
+          {!dataLoading && filteredProducts.length > visibleCount && (
+            <div className="container mx-auto px-6 md:px-12 mt-10 text-center">
+              <p className="text-sm text-gray-600 mb-4" aria-live="polite">Showing {visibleCount} of {filteredProducts.length} products</p>
+              <div className="flex flex-wrap justify-center gap-3">
+                <button type="button" onClick={() => setVisible({ key: viewKey, count: visibleCount + 12 })} className="px-6 py-3 rounded-full bg-nomad-black text-white text-xs font-bold uppercase tracking-widest hover:bg-nomad-gold transition-colors">Show more equipment</button>
+                <button type="button" onClick={() => setVisible({ key: viewKey, count: filteredProducts.length })} className="px-6 py-3 rounded-full border border-nomad-black/20 text-nomad-black text-xs font-bold uppercase tracking-widest hover:border-nomad-gold transition-colors">Show all</button>
+              </div>
+              {filteredProducts.slice(visibleCount).some((p) => !isDemoProduct(p)) && (
+                <details className="mt-6 mx-auto max-w-6xl text-left rounded-2xl border border-nomad-black/10 bg-white px-5 py-4">
+                  <summary className="cursor-pointer text-sm font-semibold text-nomad-black">Browse remaining equipment by name</summary>
+                  <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-3 text-sm">
+                    {filteredProducts.slice(visibleCount).filter((p) => !isDemoProduct(p)).map((p) => (
+                      <li key={p.id}><Link to={productPath(p)} className="text-gray-700 hover:text-nomad-black hover:underline">{p.title}</Link></li>
+                    ))}
+                  </ul>
+                </details>
+              )}
+            </div>
+          )}
+
+          {!searchParam && (knownCategory || !slug) && (
+          <section id="buying-guides" className="container mx-auto px-6 md:px-12 max-w-6xl mt-12 scroll-mt-28">
+           {!slug && !searchParam ? (
+             <p className="mt-3 text-gray-600 text-sm leading-loose" style={{ animationDelay: '0.25s' }}>
+               Buying guides:{' '}
+               <Link to="/commercial-coffee-machine-prices-pakistan" className="text-nomad-black underline decoration-nomad-gold underline-offset-4 hover:text-nomad-gold">2027 price guide</Link>
+               {' · '}
+               <Link to="/brands/la-marzocco" className="text-nomad-black underline decoration-nomad-gold underline-offset-4 hover:text-nomad-gold">La Marzocco</Link>
+               {' · '}
+               <Link to="/brands/nuova-simonelli" className="text-nomad-black underline decoration-nomad-gold underline-offset-4 hover:text-nomad-gold">Nuova Simonelli</Link>
+               {' · '}
+               <Link to="/brands/rancilio" className="text-nomad-black underline decoration-nomad-gold underline-offset-4 hover:text-nomad-gold">Rancilio</Link>
+               {' · '}
+               <Link to="/commercial-coffee-machines-lahore" className="text-nomad-black underline decoration-nomad-gold underline-offset-4 hover:text-nomad-gold">Lahore</Link>
+               {' · '}
+               <Link to="/commercial-coffee-machines-islamabad" className="text-nomad-black underline decoration-nomad-gold underline-offset-4 hover:text-nomad-gold">Islamabad</Link>
+               {' · '}
+               <Link to="/cafe-setup-bundles-pakistan" className="text-nomad-black underline decoration-nomad-gold underline-offset-4 hover:text-nomad-gold">Café setup bundles</Link>
+             </p>
+           ) : null}
+           {knownCategory?.guides?.length && !searchParam ? (
+             <p className="mt-3 text-gray-600 text-sm leading-loose" style={{ animationDelay: '0.25s' }}>
+               Buying guides:{' '}
+               {knownCategory.guides.map((g: { label: string; path: string }, i: number) => (
+                 <React.Fragment key={g.path}>{i > 0 && ' · '}<Link to={g.path} className="text-nomad-black underline decoration-nomad-gold underline-offset-4 hover:text-nomad-gold">{g.label}</Link></React.Fragment>
+               ))}
+             </p>
+           ) : null}
+
+            {knownCategory && (
+              <div className="mt-6 border-t border-nomad-black/10 pt-6">
+                <h2 className="font-serif text-2xl md:text-3xl font-bold text-nomad-black mb-3">See commercial equipment in Lahore or Islamabad</h2>
+                <p className="text-gray-600 leading-relaxed max-w-3xl">Get help choosing commercial coffee equipment from Coffee Machines Hub. Free Delivery &amp; Installation in Lahore and Islamabad.</p>
+                <div className="mt-4 flex flex-wrap gap-x-5 gap-y-3 text-sm">
+                  <Link to="/commercial-coffee-machines-lahore" className="text-nomad-black underline decoration-nomad-gold underline-offset-4">Lahore showroom</Link>
+                  <Link to="/commercial-coffee-machines-islamabad" className="text-nomad-black underline decoration-nomad-gold underline-offset-4">Islamabad showroom</Link>
+                  <Link to="/services" className="text-nomad-black underline decoration-nomad-gold underline-offset-4">Installation and servicing</Link>
+                </div>
+              </div>
+            )}
+          </section>
+          )}
 
           {!searchParam && (
             <CommercialBuyerGuides

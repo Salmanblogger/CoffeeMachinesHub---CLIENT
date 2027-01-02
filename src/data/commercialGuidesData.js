@@ -58,7 +58,7 @@ export const MACHINE_SIZING_GUIDE = {
   links: [
     { label: 'Shop commercial machines', path: '/category/commercial-coffee-machines' },
     { label: '1-group vs 2-group vs 3-group', path: '/blogs/1-group-vs-2-group-vs-3-group-espresso-machine' },
-    { label: '2026 price guide', path: '/commercial-coffee-machine-prices-pakistan' },
+    { label: '2027 price guide', path: '/commercial-coffee-machine-prices-pakistan' },
   ],
 };
 
@@ -99,6 +99,7 @@ export const GRINDER_BUYER_GUIDE = {
     { label: 'Shop commercial grinders', path: '/category/grinders' },
     { label: 'Grinder prices in Pakistan', path: '/commercial-coffee-grinders-pakistan' },
     { label: 'Café setup matcher', path: '/cafe-setup-matcher' },
+    { label: 'Pair a grinder with your espresso machine', path: '/blogs/commercial-grinder-espresso-machine-pairing-pakistan' },
   ],
 };
 
@@ -214,11 +215,122 @@ export const PREOWNED_GUIDE = {
   ],
 };
 
+export const ACCESSORIES_GUIDE = {
+  "id": "accessories-guide",
+  "eyebrow": "Accessories buyer guide",
+  "title": "Choosing Barista Accessories for a Commercial Café",
+  "intro": "Set up your espresso station with the tools your baristas use during every shift. Coffee Machines Hub supplies commercial barista accessories for cafés, restaurants and hotels in Pakistan. Share your machine model on WhatsApp so we can check compatibility before sending a quote.",
+  "table": {
+    "head": [
+      "Accessory",
+      "What to check",
+      "Where it is used"
+    ],
+    "rows": [
+      [
+        "Tampers and tamping mats",
+        "Match the tamper to the basket diameter of your espresso machine",
+        "Preparing each espresso dose"
+      ],
+      [
+        "Milk pitchers and scales",
+        "Choose sizes that suit your cups and measure for consistent recipes",
+        "Single, double and larger milk drinks"
+      ],
+      [
+        "Knock boxes",
+        "Allow counter space or room underneath the bar",
+        "Clearing used coffee during service"
+      ],
+      [
+        "Parts and cleaning supplies",
+        "Confirm the machine brand and model before ordering",
+        "Daily cleaning and routine maintenance"
+      ]
+    ]
+  },
+  "support": "Ask Coffee Machines Hub for one written quote covering your accessory list and quantities. Free Delivery & Installation in Lahore and Islamabad.",
+  "links": [
+    {
+      "label": "Commercial espresso machines",
+      "path": "/category/commercial-coffee-machines"
+    },
+    {
+      "label": "Barista tools checklist",
+      "path": "/blogs/barista-tools-commercial-espresso-accessories-checklist-pakistan"
+    },
+    {
+      "label": "Coffee machines in Lahore",
+      "path": "/commercial-coffee-machines-lahore"
+    },
+    {
+      "label": "Coffee machines in Islamabad",
+      "path": "/commercial-coffee-machines-islamabad"
+    },
+    {
+      "label": "Installation and servicing",
+      "path": "/services"
+    }
+  ]
+};
+
+export const BLENDERS_GUIDE = {
+  "id": "blenders-guide",
+  "eyebrow": "Blender buyer guide",
+  "title": "Choosing a Commercial Blender for Your Café Menu",
+  "intro": "The right commercial blender depends on the drinks you serve and how often you prepare them. Share your menu with Coffee Machines Hub and we will recommend a model and prepare a written quote.",
+  "table": {
+    "head": [
+      "What to compare",
+      "Why it matters"
+    ],
+    "rows": [
+      [
+        "Drinks and ingredients",
+        "Check that the blender supports the ice, frozen fruit and other ingredients on your menu"
+      ],
+      [
+        "Jug capacity",
+        "Match jug size to single servings or larger orders"
+      ],
+      [
+        "Noise and counter space",
+        "Consider customers nearby and allow height to remove the jug"
+      ],
+      [
+        "Cleaning and replacement parts",
+        "Ask about daily cleaning and the availability of compatible jugs and blades"
+      ]
+    ]
+  },
+  "support": "Commercial blenders are quoted as Price on Request. Free Delivery & Installation in Lahore and Islamabad.",
+  "links": [
+    {
+      "label": "Commercial cold bar equipment guide 2027",
+      "path": "/blogs/commercial-cold-bar-equipment-guide-pakistan-2027"
+    },
+    {
+      "label": "Commercial espresso machines",
+      "path": "/category/commercial-coffee-machines"
+    },
+    {
+      "label": "Coffee machines in Lahore",
+      "path": "/commercial-coffee-machines-lahore"
+    },
+    {
+      "label": "Coffee machines in Islamabad",
+      "path": "/commercial-coffee-machines-islamabad"
+    }
+  ]
+};
+
 export const GUIDES_BY_PAGE = {
   home: ['machine-sizing', 'site-readiness'],
   shop: ['machine-sizing', 'grinder-guide', 'site-readiness'],
   'commercial-coffee-machines': ['machine-sizing', 'site-readiness'],
   grinders: ['grinder-guide'],
+  accessories: ['accessories-guide'],
+  blenders: ['blenders-guide'],
   'pre-owned': ['preowned-inspection'],
   services: ['maintenance-schedule', 'site-readiness'],
   'grinders-pakistan': ['grinder-guide'],
@@ -233,6 +345,8 @@ const GUIDES = {
   'site-readiness': SITE_READINESS_GUIDE,
   'maintenance-schedule': MAINTENANCE_GUIDE,
   'preowned-inspection': PREOWNED_GUIDE,
+  'accessories-guide': ACCESSORIES_GUIDE,
+  'blenders-guide': BLENDERS_GUIDE,
 };
 
 export const guideById = (id) => GUIDES[id] || null;

@@ -122,7 +122,7 @@ const Home: React.FC = () => {
               <span className="text-nomad-gold text-xs font-bold tracking-[0.22em] uppercase mb-3 block">Best Sellers</span>
               <h2 className="text-3xl md:text-5xl font-serif font-bold text-nomad-black tracking-tight">{homeText.featuredTitle}</h2>
             </div>
-            <Link to="/category/commercial-coffee-machines" className="text-[10px] md:text-xs font-bold uppercase tracking-widest border-b border-nomad-black pb-1 hover:text-nomad-gold transition-colors whitespace-nowrap">View all</Link>
+            <Link to="/category/commercial-coffee-machines" className="text-[10px] md:text-xs font-bold uppercase tracking-widest border-b border-nomad-black pb-1 hover:text-nomad-gold transition-colors text-right">View all commercial espresso machines</Link>
           </div>
 
           <div className="flex overflow-x-auto gap-5 md:gap-8 pb-4 no-scrollbar snap-x scroll-pl-6 -mx-6 px-6 md:mx-0 md:px-0">
@@ -241,6 +241,7 @@ const Home: React.FC = () => {
               <div className="absolute inset-0 bg-gradient-to-t from-nomad-black/90 via-nomad-black/35 to-transparent"></div>
               <h3 className="absolute inset-x-0 bottom-0 p-5 md:p-6 text-xl md:text-2xl font-serif font-bold text-white leading-snug">
                 Automatic coffee grinders and barista equipment
+                <span className="block mt-2 font-sans text-sm font-medium text-white/85">See commercial grinder prices →</span>
               </h3>
             </Link>
           </div>
@@ -268,6 +269,9 @@ const Home: React.FC = () => {
               ))}
             </div>
             <p className="mt-8 text-gray-600">
+              Equipping more than one café? Read our <Link to="/blogs/multi-branch-commercial-coffee-equipment-pakistan-2027" className="text-nomad-black underline decoration-nomad-gold underline-offset-4">2027 multi-branch café equipment guide</Link>. For a lower initial budget, compare <Link to="/category/pre-owned" className="text-nomad-black underline decoration-nomad-gold underline-offset-4">pre-owned commercial coffee machines</Link>.
+            </p>
+            <p className="mt-4 text-gray-600">
               Need installation, repair or barista training? See <Link to="/services" className="text-nomad-gold underline">services</Link>, <Link to="/coffee-academy-pakistan" className="text-nomad-gold underline">Coffee Academy Pakistan</Link>, <Link to="/espresso-machine-repair-islamabad" className="text-nomad-gold underline">Islamabad repair</Link>, <Link to="/cafe-setup-bundles-pakistan" className="text-nomad-gold underline">café setup bundles</Link>, <Link to="/office-coffee-machines-pakistan" className="text-nomad-gold underline">office coffee machines</Link>, the <Link to="/commercial-coffee-machines-lahore" className="text-nomad-gold underline">Lahore showroom</Link>, the <Link to="/commercial-coffee-machines-islamabad" className="text-nomad-gold underline">Islamabad showroom</Link>, or message <a href={contactWhatsApp} target="_blank" rel="noreferrer" className="text-nomad-gold underline">WhatsApp +92 310 4811011</a>.
             </p>
           </div>

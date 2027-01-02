@@ -51,7 +51,7 @@ const Services: React.FC = () => {
 
   return (
     <div className="animate-fade-in bg-nomad-paper min-h-screen">
-      <div className="bg-nomad-black text-white pt-32 pb-16 md:pt-40">
+      <div className="bg-nomad-black text-white pt-24 pb-10 md:pt-40 md:pb-16">
         <div className="container mx-auto px-6 md:px-12 max-w-5xl">
           <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Services', path: '/services' }]} tone="dark" />
           <p className="font-sans text-nomad-gold text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase mb-4">Lahore and Islamabad service hub</p>
@@ -68,20 +68,26 @@ const Services: React.FC = () => {
         </div>
       </div>
 
-      <div className="container mx-auto px-6 md:px-12 max-w-5xl py-16 space-y-14">
-        <section className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {HUB_LINKS.map((item) => (
-            <Link key={item.path} to={item.path} className="bg-white rounded-2xl border border-gray-100 p-6 hover:border-nomad-gold transition-colors">
-              <h2 className="font-serif font-bold text-2xl text-nomad-black mb-2">{item.title}</h2>
-              <p className="text-sm text-gray-600 leading-relaxed">{item.text}</p>
-            </Link>
-          ))}
-        </section>
-
+      <div className="container mx-auto px-6 md:px-12 max-w-5xl py-10 md:py-16 space-y-10 md:space-y-14">
         <section>
           <h2 className="text-3xl font-serif font-bold text-nomad-black mb-4">Repair, maintenance and installation</h2>
           <p className="text-gray-600 leading-relaxed mb-4">Coffee Machines Hub services commercial espresso machines for cafés, restaurants, hotels and offices. Work includes preventive maintenance, descaling, calibration, spare parts and installation. Free delivery and installation apply in Lahore and Islamabad. Delivery and installation charges apply for other cities across Pakistan.</p>
           <p className="text-gray-600 leading-relaxed">Read the <Link to="/blogs/espresso-machine-descaling-pakistan" className="text-nomad-gold underline">descaling and servicing guide</Link>, then book a technician on <a href="https://wa.me/923104811011" target="_blank" rel="noopener noreferrer" className="text-nomad-gold underline">WhatsApp {PHONE_DISPLAY}</a> or <a href="tel:+923104811011" className="text-nomad-gold underline">call {PHONE_DISPLAY}</a>.</p>
+          <div className="mt-5 flex flex-wrap gap-x-5 gap-y-3 text-sm">
+            <Link to="/blogs/commercial-coffee-machine-maintenance-schedule-pakistan" className="text-nomad-black underline decoration-nomad-gold underline-offset-4">Maintenance schedule</Link>
+            <Link to="/blogs/relocating-commercial-coffee-machine-new-cafe-2027" className="text-nomad-black underline decoration-nomad-gold underline-offset-4">Relocating a commercial coffee machine</Link>
+            <Link to="/category/accessories" className="text-nomad-black underline decoration-nomad-gold underline-offset-4">Barista accessories and spare parts</Link>
+            <Link to="/category/commercial-coffee-machines" className="text-nomad-black underline decoration-nomad-gold underline-offset-4">Commercial espresso machines</Link>
+          </div>
+        </section>
+
+        <section className="grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-5">
+          {HUB_LINKS.map((item) => (
+            <Link key={item.path} to={item.path} className="bg-white rounded-2xl border border-gray-100 p-4 md:p-6 hover:border-nomad-gold transition-colors">
+              <h2 className="font-serif font-bold text-xl md:text-2xl text-nomad-black mb-2">{item.title}</h2>
+              <p className="text-sm text-gray-600 leading-relaxed">{item.text}</p>
+            </Link>
+          ))}
         </section>
 
         <section id="amc">

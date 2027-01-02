@@ -180,8 +180,9 @@ const SearchSuggest: React.FC<Props> = ({ category, variant = 'page', placeholde
           </button>
         )}
         {variant === 'page' && (
-          <button type="submit" className="absolute right-1.5 top-1/2 -translate-y-1/2 bg-nomad-gold text-white rounded-full px-4 py-2 text-xs font-bold uppercase tracking-widest hover:opacity-90" aria-label="Search">
-            Search
+          <button type="submit" className="absolute right-1.5 top-1/2 -translate-y-1/2 bg-nomad-gold text-white rounded-full px-3 md:px-4 py-2 text-xs font-bold uppercase tracking-widest hover:opacity-90" aria-label="Search">
+            <Search size={16} className="md:hidden" aria-hidden="true" />
+            <span className="hidden md:inline">Search</span>
           </button>
         )}
       </form>

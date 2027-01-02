@@ -12,7 +12,7 @@ export const SEO_ROUTES = {
   "shop": {
     "path": "/shop",
     "title": "Shop Commercial Coffee Machines in Pakistan",
-    "description": "Shop commercial espresso machines, grinders and barista equipment. Lahore and Islamabad showrooms, free delivery and installation. WhatsApp for a quote.",
+    "description": "Compare coffee machine prices in Pakistan: commercial espresso machines, grinders and barista tools. Free delivery & installation in Lahore and Islamabad.",
     "h1": "Commercial Coffee Machines & Automatic Grinders in Pakistan",
     "intro": "Shop commercial coffee machines, commercial espresso machines, automatic coffee grinders and barista equipment. Ask for current coffee machine prices on WhatsApp +923104811011."
   },
@@ -39,7 +39,7 @@ export const SEO_ROUTES = {
   },
   "contact": {
     "path": "/contact",
-    "title": "Coffee Machines Hub Lahore & Islamabad Showrooms",
+    "title": "Contact Coffee Machines Hub | Lahore & Islamabad",
     "description": "Coffee Machines Hub showrooms: Lahore Model Town, Islamabad Lehtrar Road. Open daily 11:00 AM–11:00 PM. WhatsApp +92 310 4811011 for a commercial machine quote.",
     "h1": "Contact Our Coffee Machine Showrooms in Lahore & Islamabad",
     "intro": "Visit Coffee Machines Hub at our Lahore Showroom, 189/F, P Block, Model Town Extension, Lahore, or our Islamabad Showroom, Street 2, Al Jannat Garden, Lehtrar Road, Islamabad. Open daily 11 AM to 11 PM, or message +923104811011 on WhatsApp."

@@ -13,9 +13,9 @@ export const SHOP_CATEGORIES = [
   {
     name: 'Machines',
     slug: 'commercial-coffee-machines', // primary URL (was /category/machines, now a 301)
-    guides: [{ label: '2027 Pakistan price guide', path: '/commercial-coffee-machine-prices-pakistan' }, { label: 'La Marzocco', path: '/brands/la-marzocco' }, { label: 'Nuova Simonelli', path: '/brands/nuova-simonelli' }, { label: 'Rancilio', path: '/brands/rancilio' }, { label: 'Lahore showroom', path: '/commercial-coffee-machines-lahore' }, { label: 'Islamabad showroom', path: '/commercial-coffee-machines-islamabad' }, { label: '1-group vs 2-group vs 3-group machines', path: '/blogs/1-group-vs-2-group-vs-3-group-espresso-machine' }, { label: 'Commercial café bar layout & workflow', path: '/blogs/commercial-cafe-bar-layout-workflow-pakistan' }, { label: 'Espresso machine power & backup', path: '/blogs/commercial-espresso-machine-power-backup-pakistan' }, { label: 'Heat exchanger vs multi-boiler', path: '/blogs/heat-exchanger-vs-multi-boiler-commercial-espresso-machine-pakistan' }, { label: 'Buying mistakes to avoid in 2027', path: '/blogs/commercial-espresso-machine-buying-mistakes-2027-pakistan' }], // buying guides linked under the category intro
-    title: 'Commercial Espresso Machines Pakistan | Café Shop',
-    description: 'Shop Italian commercial espresso machines for cafés: La Marzocco, Nuova Simonelli, Faema, Rancilio. Free delivery in Lahore and Islamabad. WhatsApp a quote.',
+    guides: [{"label": "Equipping multiple café branches (2027)", "path": "/blogs/multi-branch-commercial-coffee-equipment-pakistan-2027"}, { label: '2027 Pakistan price guide', path: '/commercial-coffee-machine-prices-pakistan' }, { label: 'La Marzocco', path: '/brands/la-marzocco' }, { label: 'Nuova Simonelli', path: '/brands/nuova-simonelli' }, { label: 'Rancilio', path: '/brands/rancilio' }, { label: 'Lahore showroom', path: '/commercial-coffee-machines-lahore' }, { label: 'Islamabad showroom', path: '/commercial-coffee-machines-islamabad' }, { label: '1-group vs 2-group vs 3-group machines', path: '/blogs/1-group-vs-2-group-vs-3-group-espresso-machine' }, { label: 'Commercial café bar layout & workflow', path: '/blogs/commercial-cafe-bar-layout-workflow-pakistan' }, { label: 'Espresso machine power & backup', path: '/blogs/commercial-espresso-machine-power-backup-pakistan' }, { label: 'Heat exchanger vs multi-boiler', path: '/blogs/heat-exchanger-vs-multi-boiler-commercial-espresso-machine-pakistan' }, { label: 'Buying mistakes to avoid in 2027', path: '/blogs/commercial-espresso-machine-buying-mistakes-2027-pakistan' }], // buying guides linked under the category intro
+    title: 'Commercial Espresso Machines in Pakistan | Get a Quote',
+    description: 'Compare commercial espresso machines in Pakistan by size and brand. Get a quote from Coffee Machines Hub. Free delivery & installation in Lahore & Islamabad.',
     h1: 'Commercial Espresso Machines in Pakistan',
     intro: 'Commercial coffee machines and espresso machines for cafés, restaurants, hotels and offices, from brands such as La Marzocco, Victoria Arduino, Nuova Simonelli, Faema, La San Marco, Slayer, Conti, CAYE, Tempesta, FETCO and Bunn. Every machine is quoted on request, with Free Delivery & Installation in Lahore and Islamabad.',
     match: ['machines', 'espresso machine', 'commercial espresso machines', 'commercial coffee machine', 'coffee machine', 'multi group machines'],
@@ -32,7 +32,7 @@ export const SHOP_CATEGORIES = [
     guides: [{ label: 'Commercial coffee grinders in Pakistan', path: '/commercial-coffee-grinders-pakistan' }, { label: 'Commercial coffee grinder price in Pakistan', path: '/blogs/commercial-coffee-grinder-price-in-pakistan' }, { label: 'Burr vs blade grinders', path: '/blogs/burr-grinder-vs-blade-grinder-pakistan' }, { label: 'Automatic grinder burr size & dosing guide', path: '/blogs/automatic-coffee-grinder-burr-size-dosing-guide-pakistan' }], // buying guides linked under the category intro
     title: 'Commercial Coffee Grinders in Pakistan | Shop',
     description: 'Shop commercial coffee grinders in Pakistan. Manual from PKR 80,000, automatic from PKR 180,000. Free delivery and installation in Lahore and Islamabad.',
-    h1: 'Commercial Coffee Grinders',
+    h1: 'Commercial Coffee Grinders in Pakistan',
     intro: 'On-demand commercial grinders from Mazzer, Ceado, Ditting, Anfim, Compak, Fiorenzato, Sanremo, Eureka, La Cimbali, Obel, Cunill and other café grinders, plus PUQpress automatic tampers, matched to your espresso machine and daily volume. Tell us your machine and cups per day and we will recommend the right grinder and share a written quote.',
     match: ['grinders', 'grinder', 'automatic coffee grinders', 'commercial grinders', 'tampers & dosing'],
     chips: [
@@ -48,7 +48,7 @@ export const SHOP_CATEGORIES = [
     description: 'Commercial and bar blenders for cafés, juice bars and restaurants in Pakistan. Ask Coffee Machines Hub for models, prices and delivery on WhatsApp.',
     h1: 'Commercial Blenders',
     intro: 'High-performance commercial and bar blenders for frappés, smoothies and iced drinks on a busy café menu. Message us with your menu and volume and we will suggest a model and share a quote.',
-    guides: [{ label: 'Commercial blender buying guide for cafés', path: '/blogs/commercial-blender-for-cafe-pakistan' }, { label: 'Coffee shop equipment list for Pakistan', path: '/blogs/coffee-shop-equipment-list-pakistan' }], // buying guides linked under the category intro
+    guides: [{"label": "Commercial cold bar equipment guide 2027", "path": "/blogs/commercial-cold-bar-equipment-guide-pakistan-2027"}, { label: 'Commercial blender buying guide for cafés', path: '/blogs/commercial-blender-for-cafe-pakistan' }, { label: 'Coffee shop equipment list for Pakistan', path: '/blogs/coffee-shop-equipment-list-pakistan' }], // buying guides linked under the category intro
     match: ['blenders', 'blender', 'commercial blenders', 'bar blenders', 'high performance'],
     chips: [
       { label: 'Commercial Blenders', match: ['commercial blenders'] },
@@ -58,10 +58,10 @@ export const SHOP_CATEGORIES = [
   {
     name: 'Accessories',
     slug: 'accessories',
-    guides: [{ label: 'Barista tools & espresso accessories checklist', path: '/blogs/barista-tools-commercial-espresso-accessories-checklist-pakistan' }, { label: 'Daily cleaning & backflushing', path: '/blogs/espresso-machine-daily-cleaning-backflushing-tutorial' }, { label: 'Descaling & servicing', path: '/blogs/espresso-machine-descaling-pakistan' }], // buying guides linked under the category intro
+    guides: [{"label": "Commercial cold bar equipment guide 2027", "path": "/blogs/commercial-cold-bar-equipment-guide-pakistan-2027"}, { label: 'Barista tools & espresso accessories checklist', path: '/blogs/barista-tools-commercial-espresso-accessories-checklist-pakistan' }, { label: 'Daily cleaning & backflushing', path: '/blogs/espresso-machine-daily-cleaning-backflushing-tutorial' }, { label: 'Descaling & servicing', path: '/blogs/espresso-machine-descaling-pakistan' }], // buying guides linked under the category intro
     title: 'Barista Equipment & Accessories Pakistan | Coffee Machines Hub',
     description: 'Barista tools, tampers, pitchers, knock boxes, scales, cleaning supplies and spare parts for commercial espresso machines in Pakistan.',
-    h1: 'Barista Equipment & Accessories',
+    h1: 'Barista Equipment & Accessories in Pakistan',
     intro: 'Commercial barista tools for café espresso stations: tampers, WDT tools, dosing funnels, puck screens, milk pitchers, knock boxes, scales, cleaning supplies, parts and spares. Send us your machine model on WhatsApp and we will confirm what fits and what it costs.',
     match: ['accessories', 'accessory', 'barista tools', 'cleaning supplies', 'parts & spares', 'serveware'],
     chips: [

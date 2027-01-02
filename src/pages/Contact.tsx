@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { LAHORE_MAP_URL, ISLAMABAD_MAP_URL } from '../data/branchMaps';
-import { MapPin, Mail, Phone, Clock, Send, ChevronDown, Map, Instagram, Facebook } from 'lucide-react';
+import { MessageCircle, MapPin, Mail, Phone, Clock, Send, ChevronDown, Map, Instagram, Facebook } from 'lucide-react';
 import { resolveSocials, socialSameAs } from '../data/socialProfiles';
 import { useStore } from '../context/StoreContext';
 import { useToast } from '../context/ToastContext';
@@ -73,22 +73,34 @@ const Contact: React.FC = () => {
     <div className="animate-fade-in bg-nomad-paper min-h-screen">
       
       {/* 1. HERO HEADER */}
-      <div className="pt-32 md:pt-40 pb-12 md:pb-20 container mx-auto px-6 md:px-12 max-w-7xl">
+      <div className="pt-24 md:pt-36 pb-12 md:pb-20 container mx-auto px-6 md:px-12 max-w-7xl">
         <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }]} />
-        <div className="text-center mb-16 md:mb-32 fade-up">
+        <div className="text-center mb-10 md:mb-16 fade-up">
             <p className="font-sans text-nomad-gold text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase mb-4 md:mb-6">Coffee Machine Showrooms in Lahore & Islamabad</p>
-            <h1 className="font-serif font-bold mb-6 md:mb-8 text-nomad-black text-4xl md:text-6xl lg:text-7xl leading-[0.95]">Contact Our Coffee Machine Showrooms in Lahore &amp; Islamabad</h1>
+            <h1 className="font-serif font-bold mb-5 md:mb-6 text-nomad-black text-4xl md:text-6xl leading-[1.08] max-w-5xl mx-auto">Contact Our Coffee Machine Showrooms in Lahore &amp; Islamabad</h1>
             <div className="w-16 md:w-24 h-1 bg-nomad-gold mx-auto mb-6 md:mb-8 opacity-50"></div>
             <p className="text-base md:text-2xl font-serif italic text-gray-500 max-w-2xl mx-auto leading-relaxed px-4">
                 Questions about coffee machine prices, commercial coffee machines, automatic coffee grinders, repair or installation? Visit our <Link to="/commercial-coffee-machines-lahore" className="underline">Lahore</Link> or <Link to="/commercial-coffee-machines-islamabad" className="underline">Islamabad</Link> showroom or message us on WhatsApp +923104811011.
             </p>
+            <div className="mt-6 flex flex-wrap justify-center gap-3">
+                <a href={whatsAppUrl('+923104811011', 'Hello Coffee Machines Hub, I would like information about commercial coffee machines.')} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-nomad-black text-white px-6 py-3 rounded-full text-xs font-bold uppercase tracking-widest hover:bg-nomad-gold transition-colors">
+                    <MessageCircle size={16} /> WhatsApp us
+                </a>
+                <a href="tel:+923104811011" className="inline-flex items-center gap-2 border border-nomad-black/20 text-nomad-black px-6 py-3 rounded-full text-xs font-bold uppercase tracking-widest hover:border-nomad-gold transition-colors">
+                    <Phone size={16} /> Call +923104811011
+                </a>
+            </div>
+            <div className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-gray-600">
+                <span>Open daily 11:00 AM – 11:00 PM</span>
+                <Link to="/book-showroom-demo" className="underline decoration-nomad-gold underline-offset-4">Book a showroom demo</Link>
+            </div>
         </div>
 
-        <div className="flex flex-col lg:flex-row gap-16 lg:gap-24 mb-24 md:mb-48 fade-up">
+        <div className="flex flex-col lg:flex-row gap-10 lg:gap-24 mb-16 md:mb-24 fade-up">
             
             {/* Left Column: Contact Info */}
             <div className="w-full lg:w-1/3">
-                <h3 className="text-2xl md:text-3xl font-serif font-bold mb-6 md:mb-8 text-nomad-black">Contact Details</h3>
+                <h2 className="text-2xl md:text-3xl font-serif font-bold mb-6 md:mb-8 text-nomad-black">Contact Details</h2>
                 <div className="space-y-8 md:space-y-10">
                     <div className="flex items-start group">
                         <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-nomad-gold/10 flex items-center justify-center mr-4 md:mr-6 text-nomad-gold group-hover:bg-nomad-gold group-hover:text-white transition-colors shrink-0">

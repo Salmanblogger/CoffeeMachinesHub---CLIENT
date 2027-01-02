@@ -39,7 +39,7 @@ import { POLICY_PAGE_LIST } from '../src/data/policyPages.js';
 
 const SITE = 'https://www.coffeemachineshub.com';
 // Date of the last site-wide content/markup release (sitemap lastmod for non-blog pages).
-const SITE_UPDATED = '2027-01-01';
+const SITE_UPDATED = '2027-01-02';
 const dist = resolve(process.cwd(), 'dist');
 const indexPath = resolve(dist, 'index.html');
 if (!existsSync(indexPath)) {
@@ -190,6 +190,9 @@ const build = ({ path, title, description, h1, bodyHtml, type = 'website', image
   let homeHtml = readFileSync(homePath, 'utf8');
   const homeBody =
     '<p>' + escText(SEO_ROUTES.home.intro) + '</p>' +
+    '<h2>Shop commercial coffee equipment by category</h2><ul>' + SHOP_CATEGORIES.map((c) => '<li><a href="/category/' + c.slug + '">' + escText(c.h1) + '</a> – ' + escText(c.description) + '</li>').join('') + '</ul>' +
+    '<h2>Commercial coffee machines in Lahore and Islamabad</h2><p>Compare commercial espresso machines and grinders at our showrooms in <a href="/commercial-coffee-machines-lahore">Lahore</a> and <a href="/commercial-coffee-machines-islamabad">Islamabad</a>. See <a href="/services">commercial coffee machine installation, repair and training</a>.</p>' +
+    '<h2>Latest coffee machine guides</h2><ul>' + DEFAULT_BLOG_POSTS.slice(0, 4).map((p) => '<li><a href="/blogs/' + p.id + '">' + escText(p.title) + '</a></li>').join('') + '</ul>' +
     prerenderGuideHtml('home') +
     NAV +
     ADDRESS;
@@ -211,6 +214,7 @@ for (const [key, r] of Object.entries(SEO_ROUTES)) {
   let body = '<p>' + escText(r.intro) + '</p>';
   if (key === 'blogs') body += '<ul>' + DEFAULT_BLOG_POSTS.map((p) => '<li><a href="/blogs/' + p.id + '">' + escText(p.title) + '</a> – ' + escText(p.excerpt) + '</li>').join('') + '</ul>';
   if (key === 'shop') body += '<h2>Shop by category</h2><ul>' + SHOP_CATEGORIES.map((c) => '<li><a href="/category/' + c.slug + '">' + escText(c.name) + '</a> – ' + escText(c.h1) + '</li>').join('') + '</ul><h2>Buying guides</h2><ul><li><a href="/commercial-coffee-machine-prices-pakistan">Commercial coffee machine prices in Pakistan 2027</a></li><li><a href="/brands/la-marzocco">La Marzocco</a></li><li><a href="/brands/nuova-simonelli">Nuova Simonelli</a></li><li><a href="/brands/rancilio">Rancilio</a></li><li><a href="/commercial-coffee-machines-lahore">Commercial coffee machines in Lahore</a></li><li><a href="/commercial-coffee-machines-islamabad">Commercial coffee machines in Islamabad</a></li><li><a href="/commercial-coffee-grinders-pakistan">Commercial coffee grinders in Pakistan</a></li></ul><h2>Featured machines</h2>' + productLinks(PRODUCTS.filter((p) => !isDemoProduct(p))) + prerenderGuideHtml('shop');
+  if (key === 'services') body += '<p>Coffee Machines Hub services commercial espresso machines for cafés, restaurants, hotels and offices. Work includes preventive maintenance, descaling, calibration, spare parts and installation. Send the machine brand and model, your city and a description of the fault on WhatsApp +923104811011 to arrange support.</p><h2>Prepare for a service visit</h2><p>Read our <a href="/blogs/commercial-coffee-machine-maintenance-schedule-pakistan">commercial coffee machine maintenance schedule</a> or <a href="/blogs/relocating-commercial-coffee-machine-new-cafe-2027">guide to relocating a commercial coffee machine</a>. Browse <a href="/category/accessories">barista accessories and spare parts</a> or <a href="/category/commercial-coffee-machines">commercial espresso machines</a>.</p>';
   if (key === 'services') body += '<p>Repair desks: <a href="/espresso-machine-repair-lahore">Lahore repair</a> · <a href="/espresso-machine-repair-islamabad">Islamabad repair</a> · <a href="/coffee-machine-service-booking">service booking</a> · <a href="/warranty">warranty</a> · <a href="/coffee-academy-pakistan">Coffee Academy Pakistan</a> · <a href="/cafe-setup-bundles-pakistan">café setup bundles</a> · <a href="/office-coffee-machines-pakistan">office coffee machines</a>.</p><h2>' + escText(AMC_SECTION.h2) + '</h2><p>' + escText(AMC_SECTION.intro) + '</p><ul>' + AMC_SECTION.bullets.map((b) => '<li>' + escText(b) + '</li>').join('') + '</ul>' + prerenderGuideHtml('services');
   if (key === 'shop') body += '<p><a href="/cafe-setup-bundles-pakistan">Turnkey café and matcha / cold bar setup bundles</a></p>';
   if (key === 'contact') body += '<p>City pages: <a href="/commercial-coffee-machines-lahore">Lahore showroom</a> · <a href="/commercial-coffee-machines-islamabad">Islamabad showroom</a> · <a href="/commercial-coffee-machines-karachi">Karachi delivery</a> · <a href="/book-showroom-demo">book a showroom demo</a>.</p><p>Follow Coffee Machines Hub: <a href="https://www.instagram.com/coffeemachineshub/" target="_blank" rel="noopener" aria-label="Instagram">Instagram</a> · <a href="https://www.facebook.com/profile.php?id=61572351976078" target="_blank" rel="noopener" aria-label="Facebook">Facebook</a>.</p>';
@@ -221,7 +225,9 @@ for (const [key, r] of Object.entries(SEO_ROUTES)) {
 
 // ---------- categories ----------
 for (const c of SHOP_CATEGORIES) {
-  const list = PRODUCTS.filter((p) => productInCategory(p, c));
+  const all = PRODUCTS.filter((p) => productInCategory(p, c));
+  const list = all;
+  const realList = all.filter((p) => !isDemoProduct(p));
   const path = '/category/' + c.slug;
   const quote = 'https://wa.me/923104811011?text=' + encodeURIComponent('Hello Coffee Machines Hub, I am looking for ' + c.name.toLowerCase() + '. Could you please share what is available and a quote?\n\nRef: category-' + c.slug + ' | Quote');
   let body = '<p>' + escText(c.intro) + '</p>' + (c.guides && c.guides.length ? '<p>Buying guides: ' + c.guides.map((x) => '<a href="' + esc(x.path) + '">' + escText(x.label) + '</a>').join(' · ') + '</p>' : '') + '<p><strong>' + list.length + ' ' + (list.length === 1 ? 'product' : 'products') + '</strong></p>';
@@ -230,9 +236,15 @@ for (const c of SHOP_CATEGORIES) {
   }
   body += '<p><a href="' + esc(quote) + '" rel="noopener noreferrer">Ask for a quote on WhatsApp</a></p>';
   if (c.slug === 'commercial-coffee-machines') body += '<p>Brand new listing: <a href="/product/nuova-simonelli-appia-life">Nuova Simonelli Appia Life</a> commercial espresso machine in Black and White. Price on Request.</p>';
+  body += '<h2>Buy commercial coffee equipment in Lahore and Islamabad</h2><p>' + escText(c.h1) + ' from Coffee Machines Hub. Free Delivery &amp; Installation in Lahore and Islamabad. Visit our <a href="/commercial-coffee-machines-lahore">Lahore showroom</a> or <a href="/commercial-coffee-machines-islamabad">Islamabad showroom</a>, or learn about our <a href="/services">installation and servicing</a>.</p>';
   body += prerenderGuideHtml(c.slug);
   body += '<p>Other categories: ' + SHOP_CATEGORIES.filter((o) => o.slug !== c.slug).map((o) => '<a href="/category/' + o.slug + '">' + escText(o.name) + '</a>').join(' · ') + '</p>';
-  const jsonLd = list.length ? [{ '@context': 'https://schema.org', '@type': 'ItemList', name: c.h1, itemListElement: list.filter((p) => !isDemoProduct(p)).map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + productPath(p), name: p.title })) }] : [];
+  const jsonLd = realList.length ? [{
+    '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': SITE + path + '#collection',
+    name: c.h1, description: c.description, url: SITE + path,
+    mainEntity: { '@type': 'ItemList', name: c.h1, numberOfItems: realList.length,
+      itemListElement: realList.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + productPath(p), name: p.title })) },
+  }] : [];
   build({
     path, title: c.title, description: c.description, h1: c.h1, bodyHtml: body, jsonLd,
     image: list[0] ? list[0].image : undefined,

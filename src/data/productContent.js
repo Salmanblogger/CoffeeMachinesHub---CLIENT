@@ -273,3 +273,64 @@ export const breadcrumbJsonLd = (items) => ({
   '@type': 'BreadcrumbList',
   itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, item: abs(it.path) })),
 });
+
+/**
+ * Feature cards for the product page and the prerendered HTML.
+ *
+ * Some catalog entries were imported with a "title" that is just the first few words
+ * of the feature text (e.g. "The E98 UP is an"), or a label that the text itself
+ * repeats ("Dual boilers" / "Dual boilers: Separate boilers..."). This cleans those
+ * up for display only; the stored product data is not changed.
+ *  - A label that the text repeats before a colon is kept as the heading, and the
+ *    repeated label is removed from the text.
+ *  - A cut-off fragment is dropped as a heading, unless another card already shows
+ *    the same text under a proper heading, in which case the duplicate card is removed.
+ */
+const featureKey = (s) => String(s || '').replace(/\s+/g, ' ').trim().toLowerCase().replace(/[\s.:;,…]+$/g, '').replace(/…$/g, '').trim();
+
+const titleRepeatsContent = (f) => {
+  const t = featureKey(f && f.title);
+  const c = featureKey(f && f.content);
+  if (!t || !c || !c.startsWith(t)) return false;
+  const next = c.charAt(t.length);
+  return next === '' || /[\s:.,;!?|(\-–—]/.test(next);
+};
+
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+export const productFeatures = (p) => {
+  const list = (p && Array.isArray(p.features) ? p.features : []).filter(Boolean);
+  const clean = list.filter((f) => !titleRepeatsContent(f));
+  const out = [];
+  for (const f of list) {
+    if (!titleRepeatsContent(f)) { out.push(f); continue; }
+    const content = String(f.content || '').replace(/\s+/g, ' ').trim();
+    const title = String(f.title || '').replace(/\s+/g, ' ').trim();
+    // Same text already shown on this page under a proper heading: drop the duplicate card.
+    const dup = clean.some((g) => {
+      const a = featureKey(g.content);
+      const b = featureKey(content);
+      return a && b && (a === b || a.startsWith(b) || b.startsWith(a));
+    });
+    if (dup) continue;
+    // The title is a real label that the text repeats before a colon: keep it, show the rest.
+    const label = title.replace(/[\s:]+$/g, '');
+    const m = label ? content.match(new RegExp('^' + escapeRe(label) + '\\s*:\\s*(.+)$', 'i')) : null;
+    if (m && m[1].trim()) {
+      // "Conti MC Ultima MC Ultima :" repeats the model name; show it once.
+      // Drop a trailing phrase that immediately repeats the phrase before it.
+      const words = label.split(' ');
+      let dedup = label;
+      for (let k = Math.floor(words.length / 2); k >= 1; k--) {
+        const a = words.slice(words.length - 2 * k, words.length - k).join(' ').toLowerCase();
+        const b = words.slice(words.length - k).join(' ').toLowerCase();
+        if (a === b) { dedup = words.slice(0, words.length - k).join(' '); break; }
+      }
+      out.push({ ...f, title: dedup, content: m[1].trim() });
+      continue;
+    }
+    // Otherwise the title is a cut-off fragment of the text: show the text without a heading.
+    out.push({ ...f, title: '' });
+  }
+  return out;
+};

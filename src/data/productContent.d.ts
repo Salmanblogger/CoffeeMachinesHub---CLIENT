@@ -19,3 +19,4 @@ export function whatsAppIntents(p: P): Intent[];
 export function productJsonLd(p: P): Record<string, unknown>;
 export function faqJsonLd(faqs: { question: string; answer: string }[]): Record<string, unknown>;
 export function breadcrumbJsonLd(items: { name: string; path: string }[]): Record<string, unknown>;
+export function productFeatures(p: Pick<P, 'features'> | P): NonNullable<P['features']>;

@@ -14,7 +14,7 @@ import { useSeo, whatsAppUrl } from '../utils/seo';
 import { LEGACY_PRODUCT_IDS } from '../data/defaultProducts';
 import {
   isQuoteProduct, isPreOwnedProduct, isDemoProduct, isStudioCatalogImage, productSeoTitle, productSeoDescription, productImageAlt, productGlance,
-  productIdealFor, productIncluded, productFaq, productJsonLd, faqJsonLd, breadcrumbJsonLd, productPath,
+  productIdealFor, productIncluded, productFaq, productFeatures, productJsonLd, faqJsonLd, breadcrumbJsonLd, productPath,
   PHONE, BRANCHES, OFFER_TEXT,
 } from '../data/productContent';
 import { categoryByName, categoryPath } from '../data/categories';
@@ -148,7 +148,7 @@ const ProductDetail = () => {
     setTimeout(() => setShowToast(false), 3000);
   };
 
-  const features: Feature[] = product.features && product.features.length > 0 ? product.features : [];
+  const features: Feature[] = productFeatures(product);
   const isQuote = isQuoteProduct(product);
   const isPreOwned = isPreOwnedProduct(product);
   const tagsNorm = (product.tags || []).map(t => t.trim().toLowerCase());
@@ -433,7 +433,7 @@ const ProductDetail = () => {
                 return (
                   <div key={i} className="bg-white border border-gray-200 rounded-2xl p-6">
                     <div className="w-10 h-10 rounded-full bg-nomad-gold/10 text-nomad-gold flex items-center justify-center mb-4"><Icon size={20} strokeWidth={1.5} /></div>
-                    <h3 className="font-serif font-bold text-lg mb-2">{f.title}</h3>
+                    {f.title && <h3 className="font-serif font-bold text-lg mb-2">{f.title}</h3>}
                     <p className="text-sm text-gray-500 leading-relaxed">{f.content}</p>
                   </div>
                 );

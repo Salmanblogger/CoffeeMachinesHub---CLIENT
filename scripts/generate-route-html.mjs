@@ -18,7 +18,7 @@ import { DEFAULT_PRODUCTS } from '../src/data/productData.js';
 import { SHOP_CATEGORIES, productInCategory, categoryPath, categoryByName } from '../src/data/categories.js';
 import {
   productSeoTitle, productSeoDescription, productImageAlt, productGlance, productIdealFor, productIncluded,
-  productFaq, whatsAppIntents, productJsonLd, faqJsonLd, breadcrumbJsonLd, productPath, isPreOwnedProduct, isQuoteProduct, isDemoProduct,
+  productFaq, productFeatures, whatsAppIntents, productJsonLd, faqJsonLd, breadcrumbJsonLd, productPath, isPreOwnedProduct, isQuoteProduct, isDemoProduct,
 } from '../src/data/productContent.js';
 import { BRANCH_MAPS } from '../src/data/branchMaps.js';
 import { LANDING_PAGES } from '../src/data/landingPages.js';
@@ -334,7 +334,7 @@ for (const p of PRODUCTS) {
   if (p.buyerHeading && p.buyerCopy) body += '<h2>' + escText(p.buyerHeading) + '</h2><p>' + escText(p.buyerCopy) + '</p>';
   if (p.specs && p.specs.length) body += '<h2>Full specifications</h2><table><tbody>' + p.specs.map((r) => '<tr><th scope="row">' + escText(r.label) + '</th><td>' + escText(r.value) + '</td></tr>').join('') + '</tbody></table>';
   if (plainShowrooms) body += '<p><a href="https://wa.me/923104811011?text=' + encodeURIComponent((p.quoteMessage || '') + '\n\nRef: ' + p.id + ' | Price') + '" rel="noopener noreferrer">Get Price on WhatsApp</a></p>';
-  if (p.features && p.features.length) body += '<h2>' + escText(p.featuresHeading || 'Key features') + '</h2><ul>' + p.features.map((f) => '<li><strong>' + escText(f.title) + ':</strong> ' + escText(f.content) + '</li>').join('') + '</ul>';
+  if (p.features && p.features.length) body += '<h2>' + escText(p.featuresHeading || 'Key features') + '</h2><ul>' + productFeatures(p).map((f) => '<li>' + (f.title ? '<strong>' + escText(f.title) + ':</strong> ' : '') + escText(f.content) + '</li>').join('') + '</ul>';
   body += '<h2>Ideal for</h2><ul>' + productIdealFor(p).map((x) => '<li>' + escText(x) + '</li>').join('') + '</ul>';
   if (p.pairings && p.pairings.length) body += '<h2>Recommended grinder pairing</h2><ul>' + p.pairings.map((x) => '<li>' + escText(x) + '</li>').join('') + '</ul><p><a href="/category/grinders">Browse automatic coffee grinders</a></p>';
   body += "<h2>What's included</h2><ul>" + productIncluded(p).map((x) => '<li>' + escText(x) + '</li>').join('') + '</ul>';
